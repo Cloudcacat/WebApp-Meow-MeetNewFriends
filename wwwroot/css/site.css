@@ -1,31 +1,63 @@
-html {
-  font-size: 14px;
+:root {
+    /* ================= PRIMARY ================= */
+    --primary-subtle: #EAE6FA;
+    --primary-lighter: #C9BEF5;
+    --primary-default: #6C4ED9;
+    --primary-darker: #2C1E6F;
+
+    /* ================= Text ================= */
+    --primary-text-header: #2C1E6F;
+    --primary-text-body: #6C4ED9;
+
+
+    /* ================= GREYSCALE ================= */
+    --grey-subtle: #F8F9FB;
+    --grey-default: #EDEBED;
+    --grey-darker: #4E4749;
+
+    --text-header: #0B0B0B;
+    --text-body: #2C2628;
+    --text-subtitle: #5E5658;
+    --text-caption: #9A9396;
+
+
+    /* ================= ERROR ================= */
+    --error-default: #E24333;
+    
+    /* ================= WARNING ================= */
+    --warning-default: #F5C116;
+
+    /* ================= SUCCESS ================= */
+    --success-default: #27B67A;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* Default body font */
 body {
-  margin-bottom: 60px;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-subtle);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Headings */
+h1, h2, h3 {
+    font-family: 'Lexend Deca', sans-serif;
+    color: var(--primary-text-header);
+    font-weight: 600;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Logo / Brand Title */
+.navbar-brand {
+    font-family: 'Lilita One', cursive;
+    font-size: 1.6rem;
+}
+
+/* Buttons */
+.btn-primary {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+/* Card titles */
+.card-title {
+    font-family: 'Lexend Deca', sans-serif;
 }
