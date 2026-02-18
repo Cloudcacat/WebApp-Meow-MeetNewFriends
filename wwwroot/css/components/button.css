@@ -1,12 +1,24 @@
-.btn {
+    .btn {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: inherit;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     padding: 10px 15px;
     border-radius: 8px;
-    font-weight: bold;
     border: none;
+
+    font-weight: bold;
     cursor: pointer;
-    text-decoration: none; 
-  }
-  
+    text-decoration: none;
+
+    box-sizing: border-box;
+    }
+
   .btn-purple {
     background: #614EB2;
     color: white;
@@ -22,5 +34,5 @@
   }
 
   .btn-white:hover{
-    background: var(--primary-lighter);
+    background: var(--grey-default);
   }
