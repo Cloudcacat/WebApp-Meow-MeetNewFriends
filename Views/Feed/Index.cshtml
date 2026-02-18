@@ -1,0 +1,82 @@
+﻿
+@{
+    ViewData["Title"] = "Feed Page";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/feed/feed.css" asp-append-version="true" />
+}
+
+<div class="page">
+    <div class="header-container">
+        <div class="logo-main">
+            <img src="~/assets/icon/logo-white.svg" alt="main-icon" />
+            <h1 style="margin:0; ">Meow</h1>
+        </div>
+        <div >
+            <h3 style="text-align:center;">Create your own activity or join others near you.</br>
+            Meet new friends and make your time more meaningful.</h3>
+        </div>
+    </div>
+    <div class="middle-bar">
+        <div class="filter-button">
+            <img src="~/assets/icon/rivet-icons_filter-solid.svg" alt="filter-icon" />
+        </div>
+        <div class="search-div">
+            <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
+            <input class="search-bar" type="search" id="search-input" name="interest-filter" placeholder="Search...">
+        </div>
+
+    </div>
+    <div class="feed-post">
+        <div class="card-post">
+            <div class="left-detail">
+                <div class="status">
+                    <div class="empty-circle"></div>
+                    <p>Pending</p>
+                </div>
+                <img src="~/assets/icon/example_post.svg" alt="post-pic" />
+            </div>
+            <div class="middle-detail">
+                <h2 class="event-header">Painting Workshop</h2>
+                <div class="description">
+                    <p class="creator">by Username</p>
+                <div class="category-tag">
+                    <p class="tag">Movie</p>
+                </div>
+                <div class="deadline">
+                    <p>Sign-up Deadline</p>
+                    <p class="deadline-date">10/02/2026</p>
+                </div>
+                </div>
+                
+            </div>
+            <div class="right-detail">
+                <div class="description2">
+                    <div class="group-size">
+                        <img  src="~/assets/icon/People.svg" alt="people-icon"/>
+                        <p >Group size</p>
+                        <p class="size-require">0/2</p>
+                    </div>
+                    <div class="date">
+                        <img  src="~/assets/icon/Calendar.svg" alt="people-icon"/>
+                        <p >activity Date</p>
+                        <p class="activity-date">14/02/2026</p>
+                    </div>
+                    <div class="place">
+                        <img  src="~/assets/icon/location.svg" alt="people-icon"/>
+                        <p >Place</p>
+                        <p class="location">Siam</p>
+                    </div>
+                </div >
+                <div class="see-detail">
+                    <a href="/Home" class="see-detail-text">see details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
