@@ -1,0 +1,26 @@
+.btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    text-decoration: none; 
+  }
+  
+  .btn-purple {
+    background: #614EB2;
+    color: white;
+  }
+
+  .btn-purple:hover{
+    background: var(--primary-darker);
+  }
+  
+  .btn-white {
+    background: white;
+    color: #614EB2;
+  }
+
+  .btn-white:hover{
+    background: var(--primary-lighter);
+  }
