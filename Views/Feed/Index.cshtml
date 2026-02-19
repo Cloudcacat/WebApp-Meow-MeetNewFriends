@@ -39,13 +39,17 @@
         </div>
         <div class="feed-post">
             @foreach (var item in Model)
-                {
-                    @await Html.PartialAsync("_ActivityCard", item)
-                }
+            {
+                <partial name="_ActivityCard" model="item" />
+            }
+            
         </div>
         <div class="add-post">
-            <div class="add-circle">
-                <img src="~/assets/icon/add.svg" alt="plus-icon" />
-            </div>
+
+            <a href="/Home" class="add-circle">
+                <img src="~/assets/icon/add.svg" alt="plus-icon" /> @*link ไป create activity*@
+
+            </a>
+
         </div>
     </div>

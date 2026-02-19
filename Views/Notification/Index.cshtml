@@ -20,7 +20,7 @@
     <div class="feed-post">
         @foreach (var item in Model)
         {
-            @await Html.PartialAsync("_NotificationCard", item)
+            <partial name="_NotificationCard" model="item" />
         }
     </div>
     

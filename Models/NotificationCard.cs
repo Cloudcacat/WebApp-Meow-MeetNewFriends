@@ -14,9 +14,9 @@ namespace WebApp_Meow_MeetNewFriends.Models
             return new List<NotificationCard>
             {
                 new NotificationCard { Status = "Pending", Title = "Painting Workshop", Creator = "Username" },
-                new NotificationCard { Status = "Pending", Title = "Movie Night", Creator = "JohnDoe"},
+                new NotificationCard { Status = "Pending", Title = "Movie Night", Creator = "janjan"},
                 new NotificationCard { Status = "Pending", Title = "Painting Workshop", Creator = "Username" },
-                new NotificationCard { Status = "Pending", Title = "Movie Night", Creator = "JohnDoe"}
+                new NotificationCard { Status = "Pending", Title = "Movie Night", Creator = "แจนแจน"}
             };
         }
     }

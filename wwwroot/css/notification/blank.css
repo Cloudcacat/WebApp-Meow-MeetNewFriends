@@ -1,7 +1,9 @@
 .blank{
     background-color: white;
     padding:3rem 5rem;
-    border-radius: 20px;;
+    border-radius: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 .blank img{
     flex: 1;
@@ -10,4 +12,13 @@
     object-fit: contain;
     min-height: 0;
     margin:0 0 0 2rem;
+}
+
+@media (max-width: 768px) {
+    .blank {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+
 }
