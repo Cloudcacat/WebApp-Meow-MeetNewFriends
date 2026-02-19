@@ -87,10 +87,6 @@
         margin: 0 1rem;
     }
 
-    .card-post {
-        flex-direction: column;
-        padding: 1rem;
-    }
 
     .middle-bar {
         flex-direction: column; 
