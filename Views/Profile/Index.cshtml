@@ -1,0 +1,62 @@
+@model List<ActivityCard>
+@{
+    ViewData["Title"] = "Profile Page";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="~/css/profile/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
+}
+
+<div class="page">
+    <div class="profile-div">
+        <div class="profile-card">
+            <div class="profile-pic">
+                <img src="~/assets/icon/profile.svg" alt="post-pic" />
+            </div>
+            <div class="profile-detail">
+                <div class="username-header">
+                    <img src="~/assets/icon/gender.svg" alt="post-pic" />
+                    <h2 class="username">Username</h2>
+                </div>
+                <div class="user-birthday">
+                    <p class="header">Birthday</p>
+                    <p>05 May 2006</p>
+                </div>
+                <div class="user-phone">
+                    <p class="header">Phone</p>
+                    <p>0917595508</p>
+                </div>
+                <div class="user-tag">
+                    <div class="category-tag">
+                        <p class="tag">Movie</p>
+                    </div>
+                    <div class="category-tag">
+                        <p class="tag">Movie</p>
+                    </div>
+                    <div class="category-tag">
+                        <p class="tag">Movie</p>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-edit">
+                <img src="~/assets/icon/edit.svg" alt="post-pic" />
+            </div>
+        </div>
+    </div>
+    <div class="filter">
+        <p class="filter-tag selected">My Activity</p>
+        <p class="filter-tag">Other's Activity</p>
+    </div>
+    <div class="feed-post">
+        @foreach (var item in Model)
+            {
+                @await Html.PartialAsync("_activitycard", item)
+            }
+    </div>
+</div>

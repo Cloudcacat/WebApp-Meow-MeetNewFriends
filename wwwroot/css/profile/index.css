@@ -1,0 +1,147 @@
+.page {
+    margin: 0 auto;        /* ← replace 0 10em */
+    padding: 0 1.5rem;     /* ← use padding instead */
+    max-width: 1440px;     /* ← optional max width */
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+.profile-div{
+    gap:1.5rem;
+    display: flex;
+    flex-direction: column;
+    padding-left: 0.8rem;
+}
+.profile-card{
+    display: flex;
+    padding: 2rem;
+    border-radius: 20px;
+    background: white;
+    box-sizing: border-box;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+}
+
+.profile-pic{
+    flex: 0 0 25%;
+}
+
+.profile-pic img{
+    width:  auto;
+    max-width: 50%; 
+    height: auto;
+}
+
+.profile-detail{
+    margin: 1rem 0 0 0;
+    flex: 0 0 45%;
+    display: flex;              /* ← add */
+    flex-direction: column;     /* ← add */
+    justify-content: space-between; /* ← add */
+}
+
+.profile-edit{
+    flex: 0 0 30%;
+    margin:1rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    
+}
+
+.profile-edit img{
+    width: 1.5rem; 
+    height: auto;
+    margin:0 1rem 0 0;
+}
+.username-header{
+    display:flex;
+    flex-direction: row;
+    gap:1.5rem;
+}
+
+.header{
+    color: #2C1E6F;
+    margin-right: 0.5rem;
+}
+.user-birthday{
+    display:flex;
+    flex-direction: row;
+    gap:1.5rem;
+    margin:1rem 0;
+}
+
+.user-phone{
+    display:flex;
+    flex-direction: row;
+    gap:1.5rem;
+}
+
+.filter{
+    display: flex;
+    flex-direction:row;
+    gap:1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.8rem 0 0 0.8rem;
+}
+
+.filter-tag{
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background-color: #ffffff;
+    color:#614EB2;
+}
+
+.filter-tag.selected{
+    background-color: #614EB2;
+    color:white
+}
+
+.user-tag{
+    display: flex;
+    flex-direction: row;
+    margin:1rem 1rem 1rem 0;
+    gap:5px;
+}
+
+@media (max-width: 768px) {
+    .page {
+        margin: 0 1rem;
+    }
+
+    .profile-card, .card-post {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .profile-pic,
+    .profile-detail,
+    .profile-edit,
+    .left-detail,
+    .middle-detail,
+    .right-detail {
+        flex: 1 1 100%;
+    }
+
+    .profile-edit {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .user-tag {
+        align-self: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .filter {
+        padding: 0.5rem;
+    }
+
+    .see-detail {
+        align-self: flex-start;
+    }
+}
