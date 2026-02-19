@@ -6,9 +6,7 @@ public class Participant
     public required Event Event { get; set; }
 
     public required string UserId { get; set; }
-    public required Application User { get; set; }
+    public required ApplicationUser User { get; set; }
 
-    public string Status { get; set; } = "Pending";
-
-    public DateTime JoinedAt { get; set; } = DateTime.UtcNow;
+    public required string Status { get; set; } // Pending / Approved
 }
