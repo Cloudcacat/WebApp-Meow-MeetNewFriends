@@ -1,0 +1,147 @@
+@{
+    ViewData["Title"] = "Participants";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/participants/participants.css" asp-append-version="true" />
+}
+
+<script>
+function updateStatus(button, status) {
+
+    const container = button.closest(".participants-user");
+    const actionBox = container.querySelector(".action-buttons");
+
+    if (status === "Approved") {
+        actionBox.innerHTML = `
+            <button class="approved-state" onclick="resetStatus(this)">
+                Approved
+            </button>
+        `;
+    }
+
+    if (status === "Rejected") {
+        actionBox.innerHTML = `
+            <button class="rejected-state" onclick="resetStatus(this)">
+                Rejected
+            </button>
+        `;
+    }
+}
+
+function resetStatus(button) {
+
+    const container = button.closest(".participants-user");
+    const actionBox = container.querySelector(".action-buttons");
+
+    actionBox.innerHTML = `
+        <button class="reject-but" onclick="updateStatus(this, 'Rejected')">
+            Reject
+        </button>
+        <button class="approve-but" onclick="updateStatus(this, 'Approved')">
+            Approve
+        </button>
+    `;
+}
+</script>
+
+<div class='participants'>
+    <div class='nav'>
+    </div>
+    <div class='participants-container'>
+        <h2 class='text-head'>Activity Detail</h2>
+        @* <div class='detail-container'> *@
+            <div class='activity-box'>
+                <div class='left-side'>
+                    <img class="act-pic"src="~/assets/image/ex-act-pic.png" alt="ex-act-pic"/>
+                </div>
+                <div class='right-side'>
+                    <img src="~/assets/icon/edit.svg" alt="edit-icon"/>
+                    <div class='activity-info'>
+                        <div class='left-side'>
+                            <h4 class='text-p0'>Activity name</h4>
+                            <p class='text-p2'>by Username</p>
+                            <div class='cat-tag'>
+                                <p class='text-cat-tag'>Tag</p>
+                            </div>
+                            <div class='date-contain'>
+                                <p class='text-p1'>Sign-up deadline</p>
+                                <p class='text-p2'>dd/mm/yyy</p>
+                            </div>
+                        </div>
+                        <div class='right-side'>
+                            <div class='info-contain'>
+                                <img src="~/assets/icon/group-size.svg" alt="group-size-icon" />
+                                <p class='text-p1'>Groupsize</p>
+                                <p class='text-p2'>xx</p>
+                            </div>
+                            <div class='date-contain'>
+                                <img src="~/assets/icon/date.svg" alt="date-icon" />
+                                <p class='text-p1'>Activity date</p>
+                                <p class='text-p2'>dd/mm/yy</p>
+                            </div>
+                            <div class='info-contain'>
+                                <img src="~/assets/icon/place.svg" alt="place-icon" />
+                                <p class='text-p1'>Place</p>
+                                <p class=text-p2>xxx</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class='activity-detail'>
+                        <p class='text-p1'>Detail</p>
+                        <div class='detail-container'>
+                            <p class=text-p2>Activity Detail...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @* </div> *@
+        <div class='participants-content'>
+            <div class='approved-container'>
+                <div class='info-contain'>
+                    <h4 class='text-head'>Participants</h4>
+                    <h4 class='text-head'>1/2</h4>
+                </div>
+                <div class='approved-list'>
+                    <div class='participants-user'>
+                        <div class='user-request'>
+                            <img class="profile-pic"src="~/assets/image/ex-profile.png" alt="ex-profile"/>
+                            <div class='user-detail'>
+                                <p class='text-p1'>UserName</p>
+                                <p class='text-p2'>Answer for joining request</p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">                                
+                             <button type="button" class='reject-but'onclick="updateStatus(this,'Rejected')">Reject</button>
+                            <button type="button" class='approve-but'onclick="updateStatus(this, 'Approved')">Approve</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class='request-container'>
+                <div class='info-contain'>
+                    <h4 class='text-head'>Join Request</h4>
+                    <h4 class='text-head'>1</h4>
+                </div>
+                <div class='request-list'>
+                    <div class='participants-user'>
+                        <div class='user-request'>
+                            <img class="profile-pic"src="~/assets/image/ex-profile.png" alt="ex-profile"/>
+                            <div class='user-detail'>
+                                <p class='text-p1'>UserName</p>
+                                <p class='text-p2'>Answer for joining request</p>
+                            </div>
+                        </div>
+                        <div class="action-buttons">                                
+                            <button type="button" class='reject-but'onclick="updateStatus(this,'Rejected')">Reject</button>
+                            <button type="button" class='approve-but'onclick="updateStatus(this, 'Approved')">Approve</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
