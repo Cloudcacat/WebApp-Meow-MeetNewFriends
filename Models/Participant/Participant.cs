@@ -2,11 +2,12 @@ public class Participant
 {
     public int Id { get; set; }
 
-    public int EventId { get; set; }
-    public required Event Event { get; set; }
+    public int ActivityId { get; set; }
+    public required Activity Activity { get; set; }
 
     public required string UserId { get; set; }
     public required ApplicationUser User { get; set; }
-
-    public required string Status { get; set; } // Pending / Approved
+    public List<string>? Answers { get; set; }
+    public DateTime JoinedAt { get; set; } = DateTime.UtcNow;
+    public required string Status { get; set; } // Pending / Approved /rejected
 }
