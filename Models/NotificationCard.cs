@@ -7,7 +7,6 @@ namespace WebApp_Meow_MeetNewFriends.Models
         public string? Title { get; set; }
         public string? Creator { get; set; }
 
-
         public static List<NotificationCard> Notificationdata()
         {
             

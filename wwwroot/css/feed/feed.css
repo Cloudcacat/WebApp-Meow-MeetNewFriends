@@ -80,6 +80,27 @@
     height: 1.5rem;
     object-fit: contain;
 }
+.filter{
+    display: flex;
+    flex-direction:row;
+    gap:0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin:1rem 0;
+}
+
+.filter-tag{
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    padding: 0.4rem 1rem;
+    background-color: #ffffff;
+}
+
+.filter-tag.selected{
+    background-color: #DAD0FF;
+}
 
 .popup-overlay {
     position: fixed;
