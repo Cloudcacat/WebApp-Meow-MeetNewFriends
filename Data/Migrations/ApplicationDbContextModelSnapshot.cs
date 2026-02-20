@@ -2,21 +2,18 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using WebApp_Meow_MeetNewFriends.Data;
 
 #nullable disable
 
-namespace WebApp_Meow_MeetNewFriends.Migrations
+namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260219084551_AddImageFields")]
-    partial class AddImageFields
+    partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -33,8 +30,8 @@ namespace WebApp_Meow_MeetNewFriends.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime?>("BirthDay")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly?>("BirthDay")
+                        .HasColumnType("date");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
@@ -47,7 +44,16 @@ namespace WebApp_Meow_MeetNewFriends.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("FirstName")
+                        .HasColumnType("text");
+
                     b.Property<string>("Gender")
+                        .HasColumnType("text");
+
+                    b.PrimitiveCollection<string[]>("Interests")
+                        .HasColumnType("text[]");
+
+                    b.Property<string>("LastName")
                         .HasColumnType("text");
 
                     b.Property<bool>("LockoutEnabled")
@@ -73,7 +79,7 @@ namespace WebApp_Meow_MeetNewFriends.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("ProfilePictureUrl")
+                    b.Property<string>("ProfilePicture")
                         .HasColumnType("text");
 
                     b.Property<string>("SecurityStamp")
@@ -249,12 +255,10 @@ namespace WebApp_Meow_MeetNewFriends.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("ProviderKey")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("ProviderDisplayName")
                         .HasColumnType("text");
@@ -291,12 +295,10 @@ namespace WebApp_Meow_MeetNewFriends.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("LoginProvider")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
-                        .HasMaxLength(128)
-                        .HasColumnType("character varying(128)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Value")
                         .HasColumnType("text");
@@ -385,7 +387,7 @@ namespace WebApp_Meow_MeetNewFriends.Migrations
             modelBuilder.Entity("Event", b =>
                 {
                     b.HasOne("ApplicationUser", "Creator")
-                        .WithMany("CreatedEvents")
+                        .WithMany("Events")
                         .HasForeignKey("CreatorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -484,7 +486,7 @@ namespace WebApp_Meow_MeetNewFriends.Migrations
 
             modelBuilder.Entity("ApplicationUser", b =>
                 {
-                    b.Navigation("CreatedEvents");
+                    b.Navigation("Events");
 
                     b.Navigation("Participations");
                 });

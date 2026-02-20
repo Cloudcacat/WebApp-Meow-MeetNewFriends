@@ -12,7 +12,7 @@ public class S3Service
         var accessKey = config["AWS_ACCESS_KEY"];
         var secretKey = config["AWS_SECRET_KEY"];
         var region = config["AWS_REGION"];
-        _bucketName = config["AWS_BUCKET_NAME"];
+        _bucketName = config["AWS_BUCKET_NAME"] ?? throw new ArgumentNullException(nameof(config), "AWS_BUCKET_NAME is not configured");
 
         _s3Client = new AmazonS3Client(
             accessKey,
