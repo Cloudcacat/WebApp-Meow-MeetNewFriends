@@ -1,7 +1,7 @@
-﻿@{
+﻿@model HomeViewModel
+@{
     ViewData["Title"] = "Home Page";
 }
-
 @section Styles {
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,12 @@
             <h1>Meet new friends</h1>
             <p>Create your own activity or join others near you. Meet new friends and make your time more meaningful.</p>
             <a class="landing-button" asp-area="" asp-controller="Activity" asp-action="Index">GET STARTED</a>
+            <a asp-controller="Home" asp-action="Test">Try me</a> @* เรียก method Message จาก class : HomeViewModel ที่อยู่ในไฟล์ test.cs เรียกมาจาก workspace เดียวกัน : WebApp_Meow_MeetNewFriends *@
+            <h3>@Model?.Message</h3> @* ใส่ ? เพื่อป้องกัน when model = null *@
         </div>
         <div class="landing-image-container">
+            <partial name="_component"/>
+            <partial name="../Shared/component/com"/>
             <img src="~/assets/image/cat-landing.svg" alt="Landing Image" />
         </div>
     </div>
