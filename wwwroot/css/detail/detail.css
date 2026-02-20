@@ -1,0 +1,242 @@
+* {
+    box-sizing: border-box;
+    font-size: 1.25 rem;
+    color: var(--primary-text-body);
+    margin-top: 0px;
+  }
+
+  h2 {
+    font-size: 1.5 rem;
+    /* margin-top: 20px; */
+  }
+
+  h3 {
+    font-size: 1.25 rem;
+    color: var(--primary-text-header);
+  }
+
+  body {
+    margin: 0;
+    overflow-y: scroll;
+    /* background: #ebe6fa; */
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 40px auto; 
+    padding: 0 20px;
+  }
+  
+  /* card */
+  .card {
+    background: var(--grey-subtle);
+    border-radius: 20px;
+    padding: 20px 40px;
+    box-shadow: 0 0 8px var(--primary-default);
+    margin-bottom: 30px;
+  }
+
+.card h2 {
+  margin-top: auto; 
+}
+
+  
+  /* ===== Activity Layout (DESKTOP DEFAULT) ===== */
+  .activity {
+    display: flex;
+    gap: 40px;
+    /* justify-content: space-between; */
+    align-items: center;
+    padding: 20px 0px;
+  }
+
+
+  /* LEFT */
+  .activity-left {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .activity-img {
+    width: 250px;
+  }
+  
+  /* RIGHT */
+
+  .activity-right {
+    flex: 1;
+    display: flex;
+    /* align-content: flex-start; */
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  /* TOP (title + meta) */
+  .activity-top {
+    display: flex;
+    justify-content: space-between;
+    align-content: flex-start;
+    gap: 20px;
+  }
+  
+  /* BOTTOM (detail) */
+  .activity-bottom {
+    margin-top: 4px;
+  }
+  
+  .detail-box {
+    min-height: 80px; 
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: 1px solid #b5aef7;
+    margin-top: -10px;
+  }
+  
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+  }
+  
+  .label {
+    color: var(--primary-text-header);
+    font-weight: 500;
+  }
+    
+  .tag {
+    display: inline-block;
+    background: var(--primary-subtle);
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  
+  /* ===== MOBILE ===== */
+  @media (max-width: 767px) {
+  
+    .activity {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .activity-right {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .activity-left {
+      display: flex;
+      justify-content: center;
+    }
+  
+    .activity-top {
+      flex-direction: column;
+      gap: 16px;
+    }
+  
+    .detail-box {
+      text-align: center;
+    }
+    
+  }
+ 
+
+  /* Comment */
+  .comment-item {
+      padding: 12px 0;
+  }
+  
+  .comment-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+  }
+  
+  .comment-box .detail {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+  }
+  
+  .comment-box p {
+      margin: 0;
+  }
+  
+  .comment-box .avatar {
+      height: 50px;
+      border-radius: 50%;
+      border: solid 1px var(--primary-default);
+  }
+  
+ 
+  .comment-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cfcaff;
+    background: transparent;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+  .comment-box input::placeholder {
+    color: var(--primary-text-body);
+  }
+  
+  .replies {
+      margin-left: 48px;
+      padding-left: 12px;
+  }
+  
+  .replies .comment-box {
+      padding-top: 10px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .toggle-replies,
+  .detail .label {
+    /* font-size: 0.85rem; */
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  
+  .replies {
+    margin-left: 48px; /* เยื้องจาก avatar */
+    margin-top: 6px;
+  }
+  
+  .replies .comment-box {
+    margin-bottom: 8px;
+  }
+  
+  
+  .reply-item {
+    margin-top: 6px;
+  }
+
+  .owner-activity {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .edit-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    align-self: flex-end;
+    margin-bottom: 8px;
+  }

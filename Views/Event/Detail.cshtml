@@ -1,0 +1,225 @@
+@{
+    ViewData["Title"] = "Detail"; // เอาเป็นชื่อกิจกรรม
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/detail/detail.css" asp-append-version="true" />
+}
+
+<!-- Main -->
+<main class="container">
+@* @model EventModel *@
+@* <h1>@Model.Name</h1> *@
+
+<!-- Activity Detail -->
+<h2>Activity Detail</h2>
+<section class="card">
+  <div class="owner-activity">
+    <img src="../assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
+  </div>
+  <div class="activity">
+
+    <!-- LEFT -->
+    <div class="activity-left">
+      <img src= "@Model.Picture"
+           alt="activity pic"
+           class="activity-img" />
+    </div>
+
+    <!-- RIGHT -->
+    <div class="activity-right">
+
+        <!-- TOP -->
+        <div class="activity-top">
+
+        <!-- LEFT : main info -->
+        <div class="activity-info">
+
+            <h2>@Model.Name</h2>
+
+            <p>by @Model.CreatorUsername</p>
+
+            <span class="tag">@Model.Category</span>
+
+            <p class="meta">
+            <span class="label">Sign-up Deadline</span>
+            <span class="value">@Model.ClosedDate?.ToString("dd/MM/yyyy")</span>
+            </p>
+
+        </div>
+
+        <!-- RIGHT : meta info -->
+        <div class="activity-meta">
+
+            <p class="meta">
+            <img src="..\assets\icon\people.svg" alt="Group size"/>
+            <span class="label">Group size</span>
+            <span class="value">@Model.CurrentParticipant/@Model.MaxParticipant</span>
+            </p>
+
+            <p class="meta">
+            <img src="..\assets\icon\calendar.svg" alt="Date"/>
+            <span class="label">Activity Date</span>
+            <span class="value">@Model.EventDate.ToString("dd/MM/yyyy")</span>
+            </p>
+
+            <p class="meta">
+            <img src="..\assets\icon\place.svg" alt="Location"/>
+            <span class="label">Place</span>
+            <span class="value">@Model.Place</span>
+            </p>
+
+        </div>
+
+    </div>
+
+      <!-- BOTTOM -->
+      <div class="activity-bottom">
+        <p class="meta"><span class="label">Detail</span></p>
+        <div class="detail-box">
+          @Model.Description
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Comment -->
+<section class="card">
+    <h2>Comment</h2>
+    
+    <!-- input box -->
+    <div class="comment-box">
+        <img src="..\assets\image\profile-0.png" alt="avatar" class="avatar" />
+        <div class="detail">
+            <p class="label">Owner</p>
+            <input type="text" placeholder="Add your comment here ..." />
+        </div>
+    </div>
+
+    <!-- comment 1 -->
+    <div class="comment-item">
+        <div class="comment-box">
+            <img src="..\assets\image\profile-1.png" alt="avatar" class="avatar" />
+            <div class="detail">
+                <p class="label">NPC1</p>
+                <p>Commenting example if it soooo longgg Commenting example if it soooo longgg Commenting example if it soooo longgg Commenting example if it soooo longgg </p>
+                <p class="label reply-btn">Reply</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- comment 2 -->
+    <div class="comment-item">
+        <div class="comment-box">
+            <img src="..\assets\image\profile-2.png" alt="avatar" class="avatar" />
+            <div class="detail">
+                <p class="label">NPC2</p>
+                <p>What do I need to prepare?</p>
+                <p class="label reply-btn">Reply</p>
+                <p class="label toggle-replies">↪ Show replies</p>
+            </div>
+        </div>
+        <!-- replies -->
+        <div class="replies hidden">
+            <div class="comment-box">
+                <img src="..\assets\image\profile-0.png" alt="avatar" class="avatar" />
+                <div class="detail">
+                    <p class="label">Owner</p>
+                    <p>You don't have to prepare anything!</p>
+                    <p class="label reply-btn">Reply</p>
+                </div>
+            </div>
+            <div class="comment-box">
+                <img src="..\assets\image\profile-2.png" alt="avatar" class="avatar" />
+                <div class="detail">
+                    <p class="label">NPC2</p>
+                    <p>Thanks!</p>
+                    <p class="label reply-btn">Reply</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- extra comments -->
+    <div class="comment-item extra-comment hidden">
+        <div class="comment-box">
+            <img src="..\assets\image\profile-1.png" alt="avatar" class="avatar" />
+            <div class="detail">
+                <p class="label">NPC3</p>
+                <p>See you there!</p>
+                <p class="label reply-btn">Reply</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="comment-item extra-comment hidden">
+        <div class="comment-box">
+            <img src="..\assets\image\profile-2.png" alt="avatar" class="avatar" />
+            <div class="detail">
+                <p class="label">NPC4</p>
+                <p>Can't wait!</p>
+                <p class="label reply-btn">Reply</p>
+            </div>
+        </div>
+    </div>
+
+    <p class="label toggle-more">More comments...</p>
+</section>
+
+<!-- Buttons -->
+<div class="actions">
+    @if (Model.ClosedDate > DateTime.Now)
+{
+    <form method="post"
+          asp-action="CloseSignUp"
+          asp-controller="Event">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="eventId" value="@Model.Id" />
+
+        <partial name="Components/_Button"
+                 model='("Close Sign-up", "btn-white", (string?)null, "submit")' />
+    </form>
+    }
+    @* <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Participants/Index", "")' /> *@ <!--real-->
+    <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Event/ParticipantView", "")' /> <!--just for testing-->
+</div>
+
+</main>
+
+@section Scripts {
+    <script>
+        // toggle replies
+        document.querySelectorAll('.toggle-replies').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const commentItem = this.closest('.comment-item');
+                const replies = commentItem.querySelector('.replies');
+
+                replies.classList.toggle('hidden');
+
+                this.textContent =
+                    replies.classList.contains('hidden')
+                        ? '↪ Show replies'
+                        : '↩ Hide replies';
+            });
+        });
+        // toggle more comments
+        const toggleMore = document.querySelector('.toggle-more');
+        if (toggleMore) {
+            toggleMore.addEventListener('click', function () {
+                document.querySelectorAll('.extra-comment').forEach(el => {
+                    el.classList.toggle('hidden');
+                });
+                this.textContent = this.textContent.includes('More')
+                    ? 'Hide comments'
+                    : 'More comments...';
+            });
+        }
+    </script>
+}
