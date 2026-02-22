@@ -11,8 +11,6 @@
 
 <!-- Main -->
 <main class="container">
-@* @model EventModel *@
-@* <h1>@Model.Name</h1> *@
 
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
@@ -37,11 +35,8 @@
 
         <!-- LEFT : main info -->
         <div class="activity-info">
-
             <h2>@Model.Name</h2>
-
             <p>by @Model.CreatorUsername</p>
-
             <span class="tag">@Model.Category</span>
 
             <p class="meta">
@@ -97,7 +92,7 @@
         <img src="..\assets\image\profile-0.png" alt="avatar" class="avatar" />
         <div class="detail">
             <p class="label">Owner</p>
-            <input type="text" placeholder="Add your comment here ..." />
+            <input type="text" id="mainCommentInput" placeholder="Add your comment here ..." />
         </div>
     </div>
 
@@ -221,5 +216,18 @@
                     : 'More comments...';
             });
         }
+
+        document.querySelectorAll('.reply-btn').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        const inputField = document.getElementById('mainCommentInput');
+
+                        const detailContainer = this.closest('.detail');
+                        const username = detailContainer.querySelector('.label').textContent.trim();
+
+                        inputField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        inputField.focus();
+                        inputField.value = '@@' + username + ' ';
+                    });
+                });
     </script>
 }
