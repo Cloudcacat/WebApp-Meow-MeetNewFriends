@@ -11,12 +11,26 @@ builder.Configuration.AddEnvironmentVariables();
 // Add services to the container.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite(connectionString));
+    options.UseNpgsql(connectionString));
+
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders();
+
+
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<S3Service>();
+
+// builder.Services.AddHttpsRedirection(options =>
+// {
+//     options.HttpsPort = 7286;
+// });
 
 var app = builder.Build();
 
@@ -32,9 +46,22 @@ else
     app.UseHsts();
 }
 
+// app.UseHttpsRedirection();
+
+if (app.Environment.IsDevelopment())
+{
+app.UseMigrationsEndPoint();
+}
+else
+{
+app.UseExceptionHandler("/Home/Error");
+app.UseHsts();
 app.UseHttpsRedirection();
+}
+
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -44,7 +71,7 @@ app.MapControllerRoute(
     pattern: "{controller=Event}/{action=Detail}/{id?}")
     .WithStaticAssets();
 
-app.MapRazorPages()
-   .WithStaticAssets();
+// app.MapRazorPages()
+//    .WithStaticAssets();
 
 app.Run();
