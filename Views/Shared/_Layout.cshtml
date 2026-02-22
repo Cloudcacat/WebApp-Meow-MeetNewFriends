@@ -11,7 +11,7 @@
 </head>
 <body>    
  
-    <header>
+    @* <header>
         <nav class="navbar">
             <div class="container-fluid">
                 <a class="navbar-brand" asp-controller="Home" asp-action="Index">
@@ -23,24 +23,24 @@
                             <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link" asp-controller="Detail" asp-action="Index">Privacy</a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
-    </header>
+    </header> *@
 
     <main role="main">
         @RenderBody()
     </main>
 
-    <footer class="footer">
+    @* <footer class="footer">
         <div class="container">
             &copy; @DateTime.Now.Year - WebApp_Meow_MeetNewFriends
         </div>
-    </footer>
+    </footer> *@
 
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
