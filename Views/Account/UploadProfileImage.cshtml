@@ -1,0 +1,10 @@
+@{
+    ViewData[index: "Title"] = "Upload Profile Image";
+}
+
+<h2>Upload Profile Image</h2>
+
+<form asp-action="UploadProfileImage" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" />
+    <button type="submit">Upload</button>
+</form>
