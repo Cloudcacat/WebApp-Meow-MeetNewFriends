@@ -1,76 +1,113 @@
 @model RegisterViewModel
 
 @{
-    ViewData[index: "Title"] = "Register";
+    ViewData["Title"] = "Register";
 }
 
-<h2>Register</h2>
+@section Styles {
+    <link rel="stylesheet" href="~/css/Account/register.css" asp-append-version="true" />
+}
 
-<form asp-action="Register" method="post">
+<div class="register-container">
+    <div class="auth-card">
+        <h1>Register</h1>
 
-    <p>
-        Username:
-        <input asp-for="Username" />
-        <span asp-validation-for="Username"></span>
-    </p>
+        <form asp-action="Register" method="post">
 
-    <p>
-        First Name:
-        <input asp-for="FirstName" />
-        <span asp-validation-for="FirstName"></span>
-    </p>
+            <div class="form-group">
+                <label asp-for="Username">Username</label>
+                <input asp-for="Username" class="form-input" placeholder="Username" />
+                <span asp-validation-for="Username" class="field-error"></span>
+            </div>
 
-    <p>
-        Last Name:
-        <input asp-for="LastName" />
-        <span asp-validation-for="LastName"></span>
-    </p>
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="FirstName">First name</label>
+                    <input asp-for="FirstName" class="form-input" placeholder="First name" />
+                    <span asp-validation-for="FirstName" class="field-error"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="LastName">Last name</label>
+                    <input asp-for="LastName" class="form-input" placeholder="Last name" />
+                    <span asp-validation-for="LastName" class="field-error"></span>
+                </div>
+            </div>
 
-    <p>
-        Gender:
-        <select asp-for="Gender">
-            <option value="">Select</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Not defined</option>
-        </select>
-    </p>
+            <div class="form-row form-row-three">
+                <div class="form-group">
+                    <label asp-for="Gender">Gender</label>
+                    <select asp-for="Gender" class="form-input form-select">
+                        <option value="">Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Not defined</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="BirthDay">Birth date</label>
+                    <input asp-for="BirthDay" class="form-input" type="date" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="PhoneNumber">Phone number</label>
+                    <input asp-for="PhoneNumber" class="form-input" placeholder="Phone number" />
+                    <span asp-validation-for="PhoneNumber" class="field-error"></span>
+                </div>
+            </div>
 
-    <p>
-        BirthDay:
-        <input asp-for="BirthDay" type="date" />
-    </p>
+            <div class="form-group">
+                <label asp-for="Email">E-mail</label>
+                <input asp-for="Email" class="form-input" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
 
-    <p>
-        Phone Number:
-        <input asp-for="PhoneNumber" />
-    </p>
+            <div class="form-group">
+                <label asp-for="Password">Password</label>
+                <div class="password-wrapper">
+                    <input asp-for="Password" id="passwordInput" class="form-input" type="password"
+                           placeholder="Enter your password" />
+                    <button type="button" class="toggle-password" onclick="togglePassword('passwordInput', 'eyeIcon1')">
+                        <img id="eyeIcon1" src="~/assets/icon/eye-close.svg" alt="toggle" />
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
 
-    <p>
-        Email:
-        <input asp-for="Email" />
-    </p>
+            <div class="form-group">
+                <label asp-for="ConfirmPassword">Confirm Password</label>
+                <div class="password-wrapper">
+                    <input asp-for="ConfirmPassword" id="confirmPasswordInput" class="form-input" type="password"
+                           placeholder="Confirm your password" />
+                    <button type="button" class="toggle-password"
+                            onclick="togglePassword('confirmPasswordInput', 'eyeIcon2')">
+                        <img id="eyeIcon2" src="~/assets/icon/eye-close.svg" alt="toggle" />
+                    </button>
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+            </div>
 
-    <p>
-        Password:
-        <input asp-for="Password" type="password" />
-    </p>
+            <div class="form-group">
+                <label>Pick your interest</label>
+                <div class="interest-grid">
+                    @foreach (var interest in new[] { "Photography", "Sport", "Education", "Music", "Drama", "Game",
+                    "Movie", "Mental Health", "Traveling", "Health", "Make Friend", "Food", "Workout", "Art", "Chitchat" })
+                    {
+                        <label class="interest-tag">
+                            <input type="checkbox" name="SelectedInterests" value="@interest" hidden />
+                            <span>@interest</span>
+                        </label>
+                    }
+                </div>
+            </div>
 
-    <p>
-        Confirm Password:
-        <input asp-for="ConfirmPassword" type="password" />
-    </p>
+            <div class="form-actions">
+                <button type="submit" class="auth-button next-button">Next</button>
+            </div>
 
-    <p>
-        Interests:
-        <input type="checkbox" name="SelectedInterests" value="Photography" /> Photography
-        <input type="checkbox" name="SelectedInterests" value="Sport" /> Sport
-        <input type="checkbox" name="SelectedInterests" value="Music" /> Music
-        <input type="checkbox" name="SelectedInterests" value="Art" /> Art
-    </p>
+        </form>
+    </div>
+</div>
 
-    <div asp-validation-summary="All"></div>
-
-    <button type="submit">Register</button>
-
-</form>
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/js/Account/register.js" asp-append-version="true"></script>
+}
