@@ -115,7 +115,7 @@ public class AccountController : Controller
         if (!ModelState.IsValid)
             return View(model);
 
-        // 1️⃣ Find user by email
+        //Find user by email
         var user = await _userManager.FindByEmailAsync(model.Email);
 
         if (user == null)
@@ -124,7 +124,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        // 2️⃣ Sign in using username
+        //Sign in using username
         var result = await _signInManager.PasswordSignInAsync(
             user.UserName,
             model.Password,
