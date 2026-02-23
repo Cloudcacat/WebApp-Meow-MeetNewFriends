@@ -15,16 +15,18 @@
     <div class="navbar-nav">
     @if (SignInManager.IsSignedIn(User))
     {
-        <a class="nav-icon text-dark" asp-controller="Notifications" asp-action="Index">
+        <a class="nav-icon" asp-controller="Notifications" asp-action="Index">
             <img src="~/assets/icon/notification.svg" alt="Notification" />
         </a>
-        <a class="nav-icon text-dark" asp-controller="Account" asp-action="Index">
-            <img src="~/assets/icon/profile.svg" alt="account" />
-        </a>
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="nav-icon">
+                <img src="~/assets/icon/profile.svg" alt="account" />
+            </button>
+        </form>
     }
     else
     {
-        <a class="nav-button text-dark" asp-controller="Account" asp-action="Login">
+        <a class="nav-button" asp-controller="Account" asp-action="Login">
             Login
         </a>
     }

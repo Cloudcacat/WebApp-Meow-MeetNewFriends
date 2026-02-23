@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json.Linq;
 using WebApp_Meow_MeetNewFriends.Models;
 
 public class AccountController : Controller
@@ -115,7 +116,23 @@ public class AccountController : Controller
         if (!ModelState.IsValid)
             return View(model);
 
-        //Find user by email
+        // Example of adding a password to an existing user (for testing purposes)
+        // var user = await _userManager.FindByEmailAsync("user@email.com");
+
+        // var result = await _userManager.AddPasswordAsync(
+        //     user,
+        //     "P@ss1234"
+        // );
+
+        // if (result.Succeeded)
+        //     Console.WriteLine("Password added!");
+        // else
+        // {
+        //     foreach (var error in result.Errors)
+        //         Console.WriteLine(error.Description);
+        // }
+
+        //find user by email first, then sign in using username
         var user = await _userManager.FindByEmailAsync(model.Email);
 
         if (user == null)
@@ -124,7 +141,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        //Sign in using username
+        // Sign in using username
         var result = await _signInManager.PasswordSignInAsync(
             user.UserName,
             model.Password,
@@ -135,6 +152,8 @@ public class AccountController : Controller
         {
             return RedirectToAction("Index", "Home");
         }
+        else
+            Console.WriteLine("Failed");
 
         ModelState.AddModelError("", "Invalid email or password");
         return View(model);

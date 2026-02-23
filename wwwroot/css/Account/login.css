@@ -1,0 +1,161 @@
+.auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    min-height: calc(100vh - 60px);
+    padding: 40px;
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 4px 24px rgba(108, 78, 217, 0.08);
+}
+
+.auth-card h1 {
+    font-family: 'Lilita One', cursive;
+    font-size: 2.5em;
+    color: var(--primary-text);
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.95em;
+    font-weight: 500;
+    color: var(--text-body);
+    margin-bottom: 0.4rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1em;
+    border: 1.5px solid #c9bef5;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: var(--primary-default);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .form-input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-password img {
+    height: 1.2em;
+    width: auto;
+    opacity: 0.5;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+input::-webkit-credentials-auto-fill-button {
+    display: none;
+}
+
+.field-error {
+    display: block;
+    color: var(--error-default);
+    font-size: 0.82em;
+    margin-top: 0.3rem;
+}
+
+.forgot-link {
+    display: block;
+    text-align: right;
+    font-size: 0.85em;
+    color: var(--text-subtitle);
+    margin-top: 0.4rem;
+    text-decoration: underline;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #fff;
+    background-color: var(--primary-default);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.auth-button:hover {
+    background-color: var(--primary-darker);
+    transform: translateY(-1px);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9em;
+}
+
+.auth-switch a {
+    color: var(--text-subtitle);
+    text-decoration: underline;
+}
+
+/* Cat image */
+.auth-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    max-width: 420px;
+}
+
+.auth-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .auth-image {
+        display: none;
+    }
+}
