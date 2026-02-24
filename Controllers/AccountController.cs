@@ -50,7 +50,7 @@ public class AccountController : Controller
         };
 
         var result = await _userManager.CreateAsync(user, model.Password);
-
+    
         if (result.Succeeded)
         {
             if (model.SelectedInterests != null)
