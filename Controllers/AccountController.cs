@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -143,8 +144,8 @@ public class AccountController : Controller
 
         // Sign in using username
         var result = await _signInManager.PasswordSignInAsync(
-            user.UserName,
-            model.Password,
+            user.UserName!,
+            model.Password!,
             model.RememberMe,
             lockoutOnFailure: false);
 
@@ -157,6 +158,71 @@ public class AccountController : Controller
 
         ModelState.AddModelError("", "Invalid email or password");
         return View(model);
+    }
+
+    [AllowAnonymous]
+    [HttpGet]
+    public IActionResult ExternalLogin(string provider, string? returnUrl = null)
+    {
+        var redirectUrl = Url.Action(nameof(ExternalLoginCallback), "Account", new { returnUrl });
+        var properties = _signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl);
+        return Challenge(properties, provider);
+    }
+
+    [AllowAnonymous]
+    public async Task<IActionResult> ExternalLoginCallback(string? returnUrl = null, string? remoteError = null)
+    {
+        if (remoteError != null)
+        {
+            return RedirectToAction(nameof(Login));
+        }
+
+        var info = await _signInManager.GetExternalLoginInfoAsync();
+        if (info == null)
+        {
+            return RedirectToAction(nameof(Login));
+        }
+
+        // ลอง sign in ด้วย external login ก่อน
+        var signInResult = await _signInManager.ExternalLoginSignInAsync(
+            info.LoginProvider,
+            info.ProviderKey,
+            isPersistent: false);
+
+        if (signInResult.Succeeded)
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+        // ถ้าไม่มี account → เอา email จาก Google
+        var email = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Email);
+
+        if (email == null)
+            return RedirectToAction(nameof(Login));
+
+        // เช็คว่ามี user ด้วย email นี้ไหม
+        var user = await _userManager.FindByEmailAsync(email);
+
+        if (user == null)
+        {
+            // สร้าง user ใหม่ (auto register)
+            user = new ApplicationUser
+            {
+                UserName = email,
+                Email = email
+            };
+
+            var createResult = await _userManager.CreateAsync(user);
+            if (!createResult.Succeeded)
+                return RedirectToAction(nameof(Login));
+        }
+
+        // ผูก Google เข้ากับ account
+        await _userManager.AddLoginAsync(user, info);
+
+        await _signInManager.SignInAsync(user, isPersistent: false);
+
+        return RedirectToAction("Index", "Home");
     }
 
 }

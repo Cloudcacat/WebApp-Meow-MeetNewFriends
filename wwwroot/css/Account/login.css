@@ -149,6 +149,18 @@ input::-webkit-credentials-auto-fill-button {
     object-fit: contain;
 }
 
+.auth-card h1 {
+    line-height: 1.15;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--text-subtitle);
+    font-size: 0.95em;
+    margin-top: -0.5rem;
+    margin-bottom: 1.5rem;
+}
+
 @media (max-width: 768px) {
     .auth-container {
         flex-direction: column;
