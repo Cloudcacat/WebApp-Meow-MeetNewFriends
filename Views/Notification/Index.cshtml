@@ -1,4 +1,3 @@
-@model List<NotificationCard>
 @{
     ViewData["Title"] = "Notification Page";
 }
@@ -18,9 +17,6 @@
         <h1>Notifications</h1>
     </div>
     <div class="feed-post">
-        @foreach (var item in Model)
-        {
-            <partial name="_NotificationCard" model="item" />
-        }
+        <partial name="_Activityfilter" />
     </div>
 </div>
