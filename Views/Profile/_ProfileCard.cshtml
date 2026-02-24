@@ -1,0 +1,38 @@
+@model ViewUserModelActivity
+@using Microsoft.AspNetCore.Identity
+@using WebApp_Meow_MeetNewFriends.Models;
+@inject UserManager<ApplicationUser> UserManager
+<div class="profile-pic">
+    <img src="@Model?.User?.ProfilePicture" alt="post-pic" />
+</div>
+<div class="profile-detail">
+    <div class="username-header">
+        @if(@Model?.User?.Gender != null) {
+            @if(@Model.User.Gender == "Female"){
+                <img src="~/assets/icon/gender.svg" alt="post-pic" />
+            }
+            else if(@Model.User.Gender == "Female"){
+                <img src="~/assets/icon/gender.svg" alt="post-pic" />
+            }
+            else if(@Model.User.Gender == "Female"){
+                <img src="~/assets/icon/gender.svg" alt="post-pic" />
+            }
+        }
+        
+        <h2 class="username">@Model?.User?.UserName</h2>
+    </div>
+    <div class="user-birthday">
+        <p class="header">Birthday</p>
+        <p>@Model?.User?.BirthDay</p>
+    </div>
+    <div class="user-phone">
+        <p class="header">Phone</p>
+        <p>@Model?.User?.PhoneNumber</p>
+    </div>
+    <div class="user-tag">
+        <p>@Model?.User?.Interests</p>
+    </div>
+</div>
+<div class="profile-edit">
+    <img src="~/assets/icon/edit.svg" alt="post-pic" />
+</div>

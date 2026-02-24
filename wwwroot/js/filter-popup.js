@@ -4,6 +4,7 @@ function openPopup() {
 
 function closePopup() {
     $("#filterPopup").fadeOut();
+
 }
 
 $(document).ready(function () {
@@ -26,6 +27,14 @@ $(document).ready(function () {
                 $(".feed-post").html(result);
 
                 closePopup();
+
+                $(".filter-tag").removeClass("selected");
+
+                var selectedTags = categories.map(function (cat) {
+                    return $("#tag-" + cat).addClass("selected").detach();
+                });
+
+                $(".filter").prepend(selectedTags);
             },
             error: function () {
                 alert("Error loading data");

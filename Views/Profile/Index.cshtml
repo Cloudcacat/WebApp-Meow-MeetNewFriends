@@ -1,4 +1,3 @@
-@model List<ActivityCard>
 @{
     ViewData["Title"] = "Profile Page";
 }
@@ -16,37 +15,7 @@
 <div class="page">
     <div class="profile-div">
         <div class="profile-card">
-            <div class="profile-pic">
-                <img src="~/assets/icon/profile.svg" alt="post-pic" />
-            </div>
-            <div class="profile-detail">
-                <div class="username-header">
-                    <img src="~/assets/icon/gender.svg" alt="post-pic" />
-                    <h2 class="username">Username</h2>
-                </div>
-                <div class="user-birthday">
-                    <p class="header">Birthday</p>
-                    <p>05 May 2006</p>
-                </div>
-                <div class="user-phone">
-                    <p class="header">Phone</p>
-                    <p>0917595508</p>
-                </div>
-                <div class="user-tag">
-                    <div class="category-tag">
-                        <p class="tag">Movie</p>
-                    </div>
-                    <div class="category-tag">
-                        <p class="tag">Movie</p>
-                    </div>
-                    <div class="category-tag">
-                        <p class="tag">Movie</p>
-                    </div>
-                </div>
-            </div>
-            <div class="profile-edit">
-                <img src="~/assets/icon/edit.svg" alt="post-pic" />
-            </div>
+            <partial name="_ProfileCard" />
         </div>
     </div>
     <div class="filter">
@@ -54,10 +23,7 @@
         <p class="filter-tag">Other's Activity</p>
     </div>
     <div class="feed-post">
-        @foreach (var item in Model)
-            {
-                @await Html.PartialAsync("_activitycard", item)
-            }
+        <partial name="_ActivityFilter" />
     </div>
     
 </div>

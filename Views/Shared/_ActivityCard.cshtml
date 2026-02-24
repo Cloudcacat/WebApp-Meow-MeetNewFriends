@@ -1,28 +1,27 @@
-@model ActivityCard
-
+@model ActivityCardModel
 <div class="card-post">
     <div class="left-detail">
         <div class="status">
             <div class="empty-circle"></div>
-            <p>@Model.Status</p>
+            <p>@Model.Activity?.Status</p>
         </div>
         <img src="~/assets/image/HBB7efQbEAAGkGv.jpg" alt="post-pic" />
     </div>
 
     <div class="middle-detail">
-        <h2 class="event-header">@Model.Name</h2>
+        <h2 class="event-header">@Model.Activity?.Name</h2>
 
         <div class="description">
-            <p class="creator">by @Model.Creator</p>
+            <p class="creator">by @Model.ApplicationUser?.FirstName</p>
 
             <div class="category-tag">
-                <p class="tag">@Model.Category</p>
+                <p class="tag">@Model.Activity?.Category</p>
             </div>
 
             <div class="deadline">
                 <p>Sign-up Deadline</p>
                 <p class="deadline-date">
-                    @Model.Deadline.ToString("dd/MM/yyyy")
+                    @Model.Activity?.CloseDate
                 </p>
             </div>
         </div>
@@ -35,7 +34,7 @@
                 <img src="~/assets/icon/People.svg" />
                 <p>Group size</p>
                 <p class="size-require">
-                    @Model.CurrentSize/@Model.MaxSize
+                    @Model.Activity?.Participants/@Model.Activity?.MaxParticipants
                 </p>
             </div>
 
@@ -43,14 +42,14 @@
                 <img src="~/assets/icon/Calendar.svg" />
                 <p>Activity Date</p>
                 <p class="activity-date">
-                    @Model.ActivityDate.ToString("dd/MM/yyyy")
+                    @Model.Activity?.ActivityDate
                 </p>
             </div>
 
             <div class="place">
                 <img src="~/assets/icon/location.svg" />
                 <p>Place</p>
-                <p class="location">@Model.Location</p>
+                <p class="location">@Model.Activity?.Place</p>
             </div>
         </div>
         <div class="see-detail">

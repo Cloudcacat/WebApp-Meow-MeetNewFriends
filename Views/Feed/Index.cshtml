@@ -1,5 +1,18 @@
 ﻿@{
     ViewData["Title"] = "Feed Page";
+    List<string>? category_list = new List<string> {"Sport",
+"Education",
+"Music",
+"Drama",
+"Game",
+"Movie",
+"Mental Healing",
+"Traveling",
+"Photography",
+"Health",
+"Make Friend",
+"Food & Cafe",
+"ECT"};
 }
 
 @section Styles {
@@ -13,6 +26,7 @@
     <link rel="stylesheet" href="~/css/feed/category_tag.css" asp-append-version="true" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script type="text/javascript" src="/js/filter-popup.js"></script>
+    <script type="text/javascript" src="/js/search.js"></script>
 }
 
 <div class="page">
@@ -34,7 +48,7 @@
         </button>
         <div class="search-div">
             <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
-            <input class="search-bar" type="search" id="search-input" name="interest-filter" placeholder="Search...">
+            <input class="search-bar" type="search" id="search-input" name="search-input" placeholder="Search...">
         </div>
     </div>
     <div id="filterPopup" class="popup-overlay" style="display:none;">
@@ -42,22 +56,10 @@
             <h3 style="margin:0.5rem 0 0.5rem 0;">Filter Activity</h3>
             <div class="categorySelect" id="categorySelect">
                 <div class="checkbox-wrapper-46">
-                    <div class="checkbox-item">
-                        <input class="inp-cbx" type="checkbox" id="all" value="all">
-                        <label class="cbx" for="all"> <span>ALL</span> </label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input class="inp-cbx" type="checkbox" id="Sport" value="Sport">
-                        <label class="cbx" for="Sport"> <span>Sport</span> </label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input class="inp-cbx" type="checkbox" id="Movie" value="Movie">
-                        <label class="cbx" for="Movie"> <span>Movie</span> </label>
-                    </div>
-                    <div class="checkbox-item">
-                        <input class="inp-cbx" type="checkbox" id="Music" value="Music">
-                        <label class="cbx" for="Music"> <span>Music</span> </label>
-                    </div>
+                    @foreach (dynamic item in category_list)
+                    {
+                        <partial name="_Popupcheckbox" model="(item)" />
+                    }
                 </div>
             </div>
         </div>
@@ -68,9 +70,12 @@
 
     </div>
     <div class="filter">
-            <p class="filter-tag selected">ALL</p>
-            <p class="filter-tag">Movie</p>
-        </div>
+        @foreach (dynamic item in category_list)
+        {
+            <partial name="_Filterbutton" model="(item)" />
+        }
+    </div>
+
     <div class="feed-post">
         <partial name="_ActivityFilter" />
     </div>

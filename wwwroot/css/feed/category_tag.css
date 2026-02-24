@@ -1,13 +1,14 @@
-.filter{
+.filter {
     display: flex;
-    flex-direction:row;
-    gap:0.5rem;
+    flex-direction: row;
+    gap: 0.5rem;
     overflow-x: auto;
     overflow-y: hidden;
-    margin:1rem 0;
+    margin: 1rem 0;
+    padding: 0;
 }
 
-.filter-tag{
+.filter-tag {
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -15,7 +16,17 @@
     padding: 0.4rem 1rem;
     background-color: #ffffff;
 }
+.filter-tag.selected {
+    background-color: #E1DBF6;
+}
 
-.filter-tag.selected{
-    background-color: #DAD0FF;
+@media (max-width: 768px) {
+    .filter-tag {
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        width: 90%;
+        padding: 0.2rem 1rem;
+        background-color: #ffffff;
+    }
 }
