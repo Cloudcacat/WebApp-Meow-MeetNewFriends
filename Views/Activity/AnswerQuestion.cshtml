@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "ParticipantView"; // เอาเป็นชื่อกิจกรรม
+    ViewData["Title"] = "Answer Question";
 }
 
 @section Styles {
@@ -19,7 +19,7 @@
 
     <!-- LEFT -->
     <div class="activity-left">
-      <img src= "@Model.Picture"
+      <img src= "@Model.CoverImageUrl"
            alt="activity pic"
            class="activity-img" />
     </div>
@@ -35,13 +35,13 @@
 
             <h2>@Model.Name</h2>
 
-            <p>by @Model.CreatorUsername</p>
+            <p>by @Model.Creator hi</p>
 
             <span class="tag">@Model.Category</span>
 
             <p class="meta">
             <span class="label">Sign-up Deadline</span>
-            <span class="value">@Model.ClosedDate?.ToString("dd/MM/yyyy")</span>
+            <span class="value">@Model.CloseDate</span>
             </p>
 
         </div>
@@ -50,19 +50,19 @@
         <div class="activity-meta">
 
             <p class="meta">
-            <img src="..\assets\icon\people.svg" alt="Group size"/>
+            <img src="/assets/icon/people.svg" alt="Group size"/>
             <span class="label">Group size</span>
-            <span class="value">@Model.CurrentParticipant/@Model.MaxParticipant</span>
+            <span class="value">ii /@Model.MaxParticipants</span>
             </p>
 
             <p class="meta">
-            <img src="..\assets\icon\calendar.svg" alt="Date"/>
+            <img src="/assets/icon/calendar.svg" alt="Date"/>
             <span class="label">Activity Date</span>
-            <span class="value">@Model.EventDate.ToString("dd/MM/yyyy")</span>
+            <span class="value">@Model.ActivityDate</span>
             </p>
 
             <p class="meta">
-            <img src="..\assets\icon\place.svg" alt="Location"/>
+            <img src="/assets/icon/place.svg" alt="Location"/>
             <span class="label">Place</span>
             <span class="value">@Model.Place</span>
             </p>
@@ -100,7 +100,7 @@
 <!-- Buttons -->
 <div class="actions">
     @* <partial name="Components/_Button" model='("Join", "btn-purple", Url.Action("AnswerQuestion","Event"), "")' /> *@
-    <a href="/Event/AnswerQuestion" class="btn btn-purple">Submit</a>
+    <a href="/Activity/AnswerQuestion" class="btn btn-purple">Submit</a>
 </div>
 
 </main>

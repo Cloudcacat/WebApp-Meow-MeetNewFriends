@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Detail"; // เอาเป็นชื่อกิจกรรม
+    ViewData["Title"] = "ParticipantView"; // เอาเป็นชื่อกิจกรรม
 }
 
 @section Styles {
@@ -15,9 +15,6 @@
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
 <section class="card">
-  <div class="owner-activity">
-    <img src="../assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
-  </div>
   <div class="activity">
 
     <!-- LEFT -->
@@ -35,8 +32,11 @@
 
         <!-- LEFT : main info -->
         <div class="activity-info">
+
             <h2>@Model.Name</h2>
+
             <p>by @Model.CreatorUsername</p>
+
             <span class="tag">@Model.Category</span>
 
             <p class="meta">
@@ -92,7 +92,7 @@
         <img src="..\assets\image\profile-0.png" alt="avatar" class="avatar" />
         <div class="detail">
             <p class="label">Owner</p>
-            <input type="text" id="mainCommentInput" placeholder="Add your comment here ..." />
+            <input type="text" placeholder="Add your comment here ..." />
         </div>
     </div>
 
@@ -168,22 +168,8 @@
 
 <!-- Buttons -->
 <div class="actions">
-    @if (Model.ClosedDate > DateTime.Now)
-{
-    <form method="post"
-          asp-action="CloseSignUp"
-          asp-controller="Event">
-
-        @Html.AntiForgeryToken()
-
-        <input type="hidden" name="eventId" value="@Model.Id" />
-
-        <partial name="Components/_Button"
-                 model='("Close Sign-up", "btn-white", (string?)null, "submit")' />
-    </form>
-    }
-    @* <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Participants/Index", "")' /> *@ <!--real-->
-    <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Event/ParticipantView", "")' /> <!--just for testing-->
+    @* <partial name="Components/_Button" model='("Join", "btn-purple", Url.Action("AnswerQuestion","Event"), "")' /> *@
+    <a href="/Activity/AnswerQuestion" class="btn btn-purple">Join</a>
 </div>
 
 </main>
@@ -216,18 +202,5 @@
                     : 'More comments...';
             });
         }
-
-        document.querySelectorAll('.reply-btn').forEach(btn => {
-                    btn.addEventListener('click', function () {
-                        const inputField = document.getElementById('mainCommentInput');
-
-                        const detailContainer = this.closest('.detail');
-                        const username = detailContainer.querySelector('.label').textContent.trim();
-
-                        inputField.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        inputField.focus();
-                        inputField.value = '@@' + username + ' ';
-                    });
-                });
     </script>
 }
