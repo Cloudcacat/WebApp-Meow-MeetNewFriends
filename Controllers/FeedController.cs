@@ -83,17 +83,21 @@ public class FeedController : Controller
     }
     public async Task<IActionResult> Search(String search_input)
     {
-
+        var user = await _userManager.GetUserAsync(HttpContext.User);
         var activities = await _context.Activities
             .Include(a => a.Creator)
             .ToListAsync();
         if (search_input == null)
         {
-            return PartialView("_ActivityFilter", activities.Select(a => new ActivityCardModel
+            return PartialView("_ActivityFilter", new ViewUserModelActivity
             {
-                ApplicationUser = a.Creator,
-                Activity = a
-            }).ToList());
+                User = user,
+                ActivityCardModel = activities.Select(a => new ActivityCardModel
+                {
+                    ApplicationUser = a.Creator,
+                    Activity = a
+                }).ToList()
+            });
         }
         else
         {
@@ -108,7 +112,11 @@ public class FeedController : Controller
             ApplicationUser = a.Creator,
             Activity = a
         }).ToList();
-        return PartialView("_ActivityFilter", model);
+        return PartialView("_ActivityFilter", new ViewUserModelActivity
+        {
+            User = user,
+            ActivityCardModel = model
+        });
 
     }
 
