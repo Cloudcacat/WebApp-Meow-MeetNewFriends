@@ -171,7 +171,7 @@ input[type="checkbox"] {
     border-color: var(--error-default);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 750px) {
     .col_item, .col_small, .half_width {
         width: 100%;
         flex: none;

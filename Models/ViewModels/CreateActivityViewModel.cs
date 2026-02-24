@@ -1,0 +1,37 @@
+using Microsoft.AspNetCore.Http;
+using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace WebApp_Meow_MeetNewFriends.Models.ViewModels
+{
+    public class CreateActivityViewModel
+    {
+       
+        [Required]
+        public string Name { get; set; } = null!;
+
+        [Required]
+        public string Category { get; set; } = null!;
+
+        [Required]
+        public DateOnly ActivityDate { get; set; }
+
+        [Required]
+        public int MaxParticipants { get; set; }
+
+        [Required]
+        public string Place { get; set; } = null!;
+
+        [Required]
+        public DateOnly CloseDate { get; set; }
+
+        [Required]
+        public string Description { get; set; } = null!;
+
+
+        public string? QuestionText { get; set; }
+
+
+        public IFormFile? CoverImage { get; set; }
+    }
+}
