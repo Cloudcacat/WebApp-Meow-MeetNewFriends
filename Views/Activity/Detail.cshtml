@@ -1,3 +1,4 @@
+@using System.Security.Claims
 @{
     ViewData["Title"] = Model.Activity.Name;
 }
@@ -155,20 +156,49 @@
 
 <!-- Buttons -->
 <div class="actions">
-    @if (Model.Activity.CloseDate > DateOnly.FromDateTime(DateTime.Now)) {
-    <form method="post"
-          asp-action="CloseSignUp"
-          asp-controller="Activity">
-
-        @Html.AntiForgeryToken()
-
-        <input type="hidden" name="ActivityId" value="@Model.Activity.Id" />
-
-        <partial name="Components/_Button"
-                 model='("Close Sign-up", "btn-white", (string?)null, "submit")' />
-    </form>
+    @{
+        var currentUserId = User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier);
+        bool isOwner = Model.Activity.Creator.UserName == Model.CurrentUserName; 
+        bool isJoined = Model.Activity.Participants != null && 
+                        ((IEnumerable<dynamic>)Model.Activity.Participants).Any(p => p.UserId == currentUserId);
+        bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now);
     }
-    <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Participants/Index", "")' />
+
+    @if (isOwner)
+    {
+        @if (!isClosed) 
+        {
+            <form method="post" asp-action="CloseSignUp" asp-controller="Activity">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ActivityId" value="@Model.Activity.Id" />
+                <partial name="Components/_Button" model='("Close Sign-up", "btn-white", (string?)null, "submit")' />
+            </form>
+        }
+        <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Activity/ParticipantView", "")' />
+    }
+    else
+    {
+        @if (isJoined && !isClosed)
+        {
+            <form method="post" asp-action="Leave" asp-controller="Activity" onsubmit="return confirm('คุณแน่ใจหรือไม่ที่จะยกเลิกการเข้าร่วมกิจกรรมนี้?');">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ActivityId" value="@Model.Activity.Id" />
+                <partial name="Components/_Button" model='("Leave", "btn-white", (string?)null, "submit")' />
+            </form>
+        }
+        else if (!isClosed)
+        {
+            <form method="post" asp-action="Join" asp-controller="Activity">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ActivityId" value="@Model.Activity.Id" />
+                <partial name="Components/_Button" model='("Join", "btn-purple", (string?)null, "submit")' />
+            </form>
+        }
+        else
+        {
+            <button class="btn btn-white" disabled style="opacity: 0.5; cursor: not-allowed;">Closed</button>
+        }
+    }
 </div>
 
 </main>
