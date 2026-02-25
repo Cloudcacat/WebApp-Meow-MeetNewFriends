@@ -54,6 +54,11 @@ h1, h2, h3 {
     color: #FAF8FF;
     display: flex;
     justify-content: space-between;
+    position: relative;
+    z-index: 1000;
+    position: fixed;
+    width: 100%;
+    box-sizing: border-box; 
 }
 
 /* Logo / Brand Title */
