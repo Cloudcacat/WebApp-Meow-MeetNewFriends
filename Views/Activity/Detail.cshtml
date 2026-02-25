@@ -99,8 +99,8 @@
                 <p class="label">@Model.CurrentUserName</p>
                 <input type="text"
                     id="mainCommentInput"
-                    placeholder="Add your comment here ..." />
-            </div>
+                    placeholder="Add your comment here ..." 
+                    data-activity-id="@Model.Activity.Id" /> </div>
         </div>
     }
     else
@@ -183,23 +183,30 @@ document.addEventListener('click', async function (e) {
             `/Comment/LoadMore?activityId=${activityId}&skip=${skip}`
         );
 
-        const comments = await res.json();
+        // รับข้อมูลแบบใหม่ที่ประกอบด้วย { comments, hasMore }
+        const data = await res.json();
+        const comments = data.comments;
 
         comments.forEach(comment => {
+            // ใช้ Ternary Operator เช็คว่าถ้ามี Reply ค่อยสร้างปุ่ม Show replies
+            const showRepliesHtml = comment.replyCount > 0 
+                ? `<p class="label toggle-replies"
+                    data-comment-id="${comment.id}"
+                    data-count="${comment.replyCount}">
+                    ↪ Show replies (${comment.replyCount})
+                </p>` 
+                : '';
+
             const html = `
                 <div class="comment-item" data-comment-id="${comment.id}">
                     <div class="comment-box">
                         <img src="${comment.profilePicture ?? '/images/default.png'}"
-                             class="avatar"/>
+                            class="avatar"/>
                         <div class="detail">
                             <p class="label">${comment.userName}</p>
                             <p>${comment.content}</p>
                             <p class="label reply-btn">Reply</p>
-                            <p class="label toggle-replies"
-                            data-comment-id="${comment.id}"
-                            data-count="${comment.replyCount}">
-                            ↪ Show replies (${comment.replyCount})
-                            </p>
+                            ${showRepliesHtml}
                         </div>
                     </div>
                     <div class="replies hidden"></div>
@@ -211,9 +218,8 @@ document.addEventListener('click', async function (e) {
 
         btn.dataset.skip = skip + comments.length;
 
-        if (comments.length < 3) {
+        if (!data.hasMore) {
             btn.remove();
-            return;
         }
     }
 
@@ -253,6 +259,63 @@ document.addEventListener('click', async function (e) {
         ? `↪ Show replies (${count})`
         : '↩ Hide replies';
 });
+document.addEventListener("DOMContentLoaded", function () {
+            const commentInput = document.getElementById("mainCommentInput");
+
+            if (commentInput) {
+                commentInput.addEventListener("keypress", function (e) {
+                    // เช็คว่าปุ่มที่กดคือปุ่ม Enter (keyCode 13)
+                    if (e.key === "Enter" || e.keyCode === 13) {
+                        e.preventDefault(); // ป้องกันไม่ให้เกิดพฤติกรรม default (เช่น การ submit ฟอร์มถ้ามี)
+
+                        const content = commentInput.value.trim();
+                        const activityId = commentInput.getAttribute("data-activity-id");
+
+                        // ถ้าช่องว่างเปล่า ไม่ต้องทำอะไร
+                        if (content === "") return;
+
+                        // ปิดการพิมพ์ชั่วคราวระหว่างรอส่งข้อมูล
+                        commentInput.disabled = true;
+
+                        // ยิง AJAX Request ไปที่ CommentController -> Create
+                        fetch('/Comment/Create', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            // แปลงข้อมูลเป็น format ฟอร์มปกติ (activityId=...&content=...)
+                            body: new URLSearchParams({
+                                activityId: activityId,
+                                content: content
+                            })
+                        })
+                        .then(response => {
+                            if (response.ok) {
+                                commentInput.value = ""; // เคลียร์ช่องแชท
+                                
+                                // วิธีที่ง่ายที่สุดคือรีเฟรชหน้าเพื่อแสดงคอมเมนต์ใหม่
+                                location.reload(); 
+                                
+                                // (หรือถ้าไม่อยากให้หน้ารีเฟรช คุณสามารถเขียน JS เพิ่มเพื่อเอาข้อความไปต่อท้าย DOM (Append) ได้เลย)
+                            } else if (response.status === 401) {
+                                alert("กรุณาเข้าสู่ระบบก่อนคอมเมนต์");
+                            } else {
+                                alert("เกิดข้อผิดพลาดในการส่งคอมเมนต์");
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert("ไม่สามารถติดต่อเซิร์ฟเวอร์ได้");
+                        })
+                        .finally(() => {
+                            // เปิดช่องพิมพ์กลับมาใหม่
+                            commentInput.disabled = false;
+                            commentInput.focus();
+                        });
+                    }
+                });
+            }
+        });
 </script>
 }
     

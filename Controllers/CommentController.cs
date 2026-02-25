@@ -17,12 +17,14 @@ public class CommentController : Controller
     [HttpGet]
     public async Task<IActionResult> LoadMore(int activityId, int skip)
     {
-        var comments = await _context.Comments
-            .Where(c => c.ActivityId == activityId)
+        var query = _context.Comments
+            .Where(c => c.ActivityId == activityId);
+
+        var comments = await query
             .Include(c => c.User)
             .OrderByDescending(c => c.CreatedAt)
             .Skip(skip)
-            .Take(3)
+            .Take(4) 
             .Select(c => new
             {
                 c.Id,
@@ -33,7 +35,11 @@ public class CommentController : Controller
             })
             .ToListAsync();
 
-        return Json(comments);
+        bool hasMore = comments.Count > 3;
+
+        var commentsToReturn = comments.Take(3).ToList();
+
+        return Json(new { comments = commentsToReturn, hasMore = hasMore });
     }
 
     [HttpPost]
