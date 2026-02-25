@@ -50,7 +50,7 @@ h1, h2, h3 {
 .navbar {
     background-color: #614EB2;
     margin: 0px;
-    padding: 1rem;
+    padding: 1rem 2rem;
     color: #FAF8FF;
     display: flex;
     justify-content: space-between;

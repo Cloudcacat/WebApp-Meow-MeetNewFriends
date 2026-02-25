@@ -2,8 +2,10 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding: 40px 20px 80px;
-    min-height: calc(100vh - 60px);
+    padding-top: 4rem;
+    margin: auto;
+    box-sizing: border-box; 
+    height: 100vh;
 }
 
 .register-container .auth-card {

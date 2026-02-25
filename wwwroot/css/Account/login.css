@@ -1,17 +1,18 @@
 .auth-container {
-    display: flex;
+    display: flex ;
     align-items: center;
-    justify-content: space-around;
-    height: 100vh;
-    padding-top: 60px;
+    justify-content: space-between;
     margin: auto;
+    padding-top: 4rem;
     box-sizing: border-box; 
+    height: 100vh;
 }
 
 .auth-card {
     background: #fff;
     border-radius: 20px;
     padding: 2em 3em;
+    margin: auto;
     width: 100%;
     max-width: 460px;
     box-shadow: 0 4px 24px rgba(108, 78, 217, 0.08);
@@ -201,7 +202,9 @@ input::-webkit-credentials-auto-fill-button {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    max-width: 600px;
+    margin: auto;
+    max-width: 44vw;
+    
 }
 
 .auth-image img {
