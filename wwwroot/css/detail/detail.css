@@ -168,6 +168,7 @@
   
   .comment-box .avatar {
       height: 50px;
+      width: 50px;
       border-radius: 50%;
       border: solid 1px var(--primary-default);
   }
@@ -207,8 +208,7 @@
     display: none;
   }
   
-  .toggle-replies,
-  .detail .label {
+  .toggle-replies, .toggle-more, .edit-icon, .avatar, .detail .label {
     /* font-size: 0.85rem; */
     cursor: pointer;
     align-self: flex-start;
