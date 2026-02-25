@@ -1,52 +1,64 @@
-using Microsoft.AspNetCore.Mvc;
-
 namespace WebApp_Meow_MeetNewFriends.Data;
+
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using WebApp_Meow_MeetNewFriends.Models;
 
 public class ActivityController : Controller
 {
 
-    // 1. ประกาศตัวแปรสำหรับเก็บ Database Context
     private readonly ApplicationDbContext _context;
-
-    // 2. สร้าง Constructor เพื่อรับค่า context จากระบบ (Dependency Injection)
     public ActivityController(ApplicationDbContext context)
     {
         _context = context;
     }
 
-    public async Task<IActionResult> Detail(int? id)
+    public async Task<IActionResult> Detail(int id)
     {
-        if (id == null) return NotFound();
-
         var activity = await _context.Activities
             .Include(a => a.Creator)
-            .FirstOrDefaultAsync(m => m.Id == id);
+            .FirstOrDefaultAsync(a => a.Id == id);
 
         if (activity == null) return NotFound();
 
-        return View(activity);
-    }
+        var commentsQuery = _context.Comments
+            .Where(c => c.ActivityId == id)
+            .OrderByDescending(c => c.CreatedAt);
 
-    public IActionResult ParticipantView()
-    {
-        // var model = new ActivityModel
-        // {
-        //     Id = 1,
-        //     Name = "Painting Workshop",
-        //     CreatorUsername = "Ink",
-        //     ActivityDate = new DateTime(2026, 2, 14),
-        //     Place = "Siam", 
-        //     MaxParticipant = 2,
-        //     CurrentParticipant = 0, 
-        //     Description = "Activity’s Detail .....need this need that blah blah",
-        //     Picture = "../assets/image/cat-landing.svg",
-        //     Category = "Study",
-        // };
+        var topComments = await commentsQuery
+            .Take(2)
+            .Select(c => new CommentViewModel
+            {
+                Id = c.Id,
+                Content = c.Content,
+                CreatedAt = c.CreatedAt,
+                UserName = c.User.UserName!,
+                ProfilePicture = c.User.ProfilePicture,
+                ReplyCount = c.Replies.Count()
+            })
+            .ToListAsync();
 
-        // return View(model);
-        return View();
+        var totalCommentCount = await commentsQuery.CountAsync();
+
+        ApplicationUser? currentUser = null;
+
+        if (User.Identity!.IsAuthenticated)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            currentUser = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == userId);
+        }
+        var vm = new ActivityDetailViewModel
+        {
+            Activity = activity,
+            TopComments = topComments,
+            ExtraCommentCount = totalCommentCount - topComments.Count,
+            CurrentUserName = currentUser?.UserName,
+            CurrentUserProfilePicture = currentUser?.ProfilePicture
+        };
+        return View(vm);
     }
 
 // --- หน้า AnswerQuestion (หน้าตอบคำถามเพื่อขอเข้าร่วม) ---
@@ -62,11 +74,9 @@ public class ActivityController : Controller
         return View(activity);
     }
 
-    // --- หน้า CloseSignUp ---
     [HttpPost]
     public async Task<IActionResult> CloseSignUp(int ActivityId)
     {
-        // แก้ไขให้ Redirect กลับไปที่หน้า Detail ของกิจกรรมนั้นๆ
         TempData["Closed"] = true;
         return RedirectToAction("Detail", new { id = ActivityId });
     }
