@@ -1,0 +1,76 @@
+@model RegisterViewModel
+
+@{
+    ViewData[index: "Title"] = "Register";
+}
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+
+    <p>
+        Username:
+        <input asp-for="Username" />
+        <span asp-validation-for="Username"></span>
+    </p>
+
+    <p>
+        First Name:
+        <input asp-for="FirstName" />
+        <span asp-validation-for="FirstName"></span>
+    </p>
+
+    <p>
+        Last Name:
+        <input asp-for="LastName" />
+        <span asp-validation-for="LastName"></span>
+    </p>
+
+    <p>
+        Gender:
+        <select asp-for="Gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Not defined</option>
+        </select>
+    </p>
+
+    <p>
+        BirthDay:
+        <input asp-for="BirthDay" type="date" />
+    </p>
+
+    <p>
+        Phone Number:
+        <input asp-for="PhoneNumber" />
+    </p>
+
+    <p>
+        Email:
+        <input asp-for="Email" />
+    </p>
+
+    <p>
+        Password:
+        <input asp-for="Password" type="password" />
+    </p>
+
+    <p>
+        Confirm Password:
+        <input asp-for="ConfirmPassword" type="password" />
+    </p>
+
+    <p>
+        Interests:
+        <input type="checkbox" name="SelectedInterests" value="Photography" /> Photography
+        <input type="checkbox" name="SelectedInterests" value="Sport" /> Sport
+        <input type="checkbox" name="SelectedInterests" value="Music" /> Music
+        <input type="checkbox" name="SelectedInterests" value="Art" /> Art
+    </p>
+
+    <div asp-validation-summary="All"></div>
+
+    <button type="submit">Register</button>
+
+</form>
