@@ -22,13 +22,14 @@ public class CommentController : Controller
             .Include(c => c.User)
             .OrderByDescending(c => c.CreatedAt)
             .Skip(skip)
-            .Take(5)
+            .Take(3)
             .Select(c => new
             {
                 c.Id,
                 c.Content,
                 UserName = c.User.UserName,
-                c.User.ProfilePicture
+                ProfilePicture = c.User.ProfilePicture,
+                ReplyCount = c.Replies.Count()
             })
             .ToListAsync();
 

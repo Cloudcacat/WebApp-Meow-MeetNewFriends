@@ -125,8 +125,9 @@
                     @if (comment.ReplyCount > 0)
                     {
                         <p class="label toggle-replies"
-                           data-comment-id="@comment.Id">
-                           ↪ Show replies (@comment.ReplyCount)
+                            data-comment-id="@comment.Id"
+                            data-count="@comment.ReplyCount">
+                            ↪ Show replies (@comment.ReplyCount)
                         </p>
                     }
                 </div>
@@ -185,9 +186,8 @@ document.addEventListener('click', async function (e) {
         const comments = await res.json();
 
         comments.forEach(comment => {
-
             const html = `
-                <div class="comment-item">
+                <div class="comment-item" data-comment-id="${comment.id}">
                     <div class="comment-box">
                         <img src="${comment.profilePicture ?? '/images/default.png'}"
                              class="avatar"/>
@@ -196,8 +196,9 @@ document.addEventListener('click', async function (e) {
                             <p>${comment.content}</p>
                             <p class="label reply-btn">Reply</p>
                             <p class="label toggle-replies"
-                               data-comment-id="${comment.id}">
-                               ↪ Show replies
+                            data-comment-id="${comment.id}"
+                            data-count="${comment.replyCount}">
+                            ↪ Show replies (${comment.replyCount})
                             </p>
                         </div>
                     </div>
@@ -210,46 +211,48 @@ document.addEventListener('click', async function (e) {
 
         btn.dataset.skip = skip + comments.length;
 
-        if (comments.length === 0) {
-            btn.style.display = 'none';
+        if (comments.length < 3) {
+            btn.remove();
+            return;
         }
     }
 
     // ===== LOAD REPLIES =====
-    if (e.target.classList.contains('toggle-replies')) {
+    if (!e.target.classList.contains('toggle-replies')) return;
 
-        const btn = e.target;
+    const btn = e.target;
+    const count = btn.dataset.count;
+    const container = btn.closest('.comment-item')
+                         .querySelector('.replies');
+
+    // โหลด replies ครั้งแรก
+    if (!container.classList.contains('loaded')) {
+
         const commentId = btn.dataset.commentId;
-        const container = btn.closest('.comment-item')
-                             .querySelector('.replies');
+        const res = await fetch(`/Reply/GetByComment?commentId=${commentId}`);
+        const replies = await res.json();
 
-        if (!container.classList.contains('loaded')) {
-
-            const res = await fetch(
-                `/Reply/GetByComment?commentId=${commentId}`
-            );
-
-            const replies = await res.json();
-
-            replies.forEach(reply => {
-                container.innerHTML += `
-                    <div class="comment-box reply">
-                        <img src="${reply.profilePicture ?? '/images/default.png'}"
-                             class="avatar"/>
-                        <div class="detail">
-                            <p class="label">${reply.userName}</p>
-                            <p>${reply.content}</p>
-                        </div>
+        replies.forEach(r => {
+            container.insertAdjacentHTML('beforeend', `
+                <div class="comment-box reply">
+                    <img src="${r.profilePicture ?? '/images/default.png'}"
+                         class="avatar" />
+                    <div class="detail">
+                        <p class="label">${r.userName}</p>
+                        <p>${r.content}</p>
                     </div>
-                `;
-            });
+                </div>
+            `);
+        });
 
-            container.classList.add('loaded');
-        }
-
-        container.classList.toggle('hidden');
+        container.classList.add('loaded');
     }
 
+    container.classList.toggle('hidden');
+    btn.textContent = container.classList.contains('hidden')
+        ? `↪ Show replies (${count})`
+        : '↩ Hide replies';
 });
 </script>
 }
+    

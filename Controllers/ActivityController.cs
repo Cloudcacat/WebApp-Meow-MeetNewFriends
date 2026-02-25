@@ -61,7 +61,7 @@ public class ActivityController : Controller
         return View(vm);
     }
 
-// --- หน้า AnswerQuestion (หน้าตอบคำถามเพื่อขอเข้าร่วม) ---
+    // --- หน้า AnswerQuestion (หน้าตอบคำถามเพื่อขอเข้าร่วม) ---
     public async Task<IActionResult> AnswerQuestion(int? id)
     {
         if (id == null) return NotFound();
