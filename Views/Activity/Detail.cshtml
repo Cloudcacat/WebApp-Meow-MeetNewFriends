@@ -172,36 +172,27 @@
 <script>
 document.addEventListener('click', async function (e) {
 
-    // ===== LOAD MORE COMMENTS =====
+    // =====================================
+    // 1. LOAD MORE COMMENTS
+    // =====================================
     if (e.target.classList.contains('toggle-more')) {
-
         const btn = e.target;
         const activityId = btn.dataset.activityId;
         let skip = parseInt(btn.dataset.skip);
 
-        const res = await fetch(
-            `/Comment/LoadMore?activityId=${activityId}&skip=${skip}`
-        );
-
-        // รับข้อมูลแบบใหม่ที่ประกอบด้วย { comments, hasMore }
+        const res = await fetch(`/Comment/LoadMore?activityId=${activityId}&skip=${skip}`);
         const data = await res.json();
         const comments = data.comments;
 
         comments.forEach(comment => {
-            // ใช้ Ternary Operator เช็คว่าถ้ามี Reply ค่อยสร้างปุ่ม Show replies
             const showRepliesHtml = comment.replyCount > 0 
-                ? `<p class="label toggle-replies"
-                    data-comment-id="${comment.id}"
-                    data-count="${comment.replyCount}">
-                    ↪ Show replies (${comment.replyCount})
-                </p>` 
+                ? `<p class="label toggle-replies" data-comment-id="${comment.id}" data-count="${comment.replyCount}">↪ Show replies (${comment.replyCount})</p>` 
                 : '';
 
             const html = `
                 <div class="comment-item" data-comment-id="${comment.id}">
                     <div class="comment-box">
-                        <img src="${comment.profilePicture ?? '/images/default.png'}"
-                            class="avatar"/>
+                        <img src="${comment.profilePicture ?? '/images/default.png'}" class="avatar"/>
                         <div class="detail">
                             <p class="label">${comment.userName}</p>
                             <p>${comment.content}</p>
@@ -212,110 +203,254 @@ document.addEventListener('click', async function (e) {
                     <div class="replies hidden"></div>
                 </div>
             `;
-
             btn.insertAdjacentHTML('beforebegin', html);
         });
 
         btn.dataset.skip = skip + comments.length;
-
         if (!data.hasMore) {
             btn.remove();
         }
+        
+        return; 
     }
 
-    // ===== LOAD REPLIES =====
-    if (!e.target.classList.contains('toggle-replies')) return;
+    // =====================================
+    // 2. CLICK REPLY BUTTON
+    // =====================================
+    if (e.target.classList.contains('reply-btn')) {
+        const btn = e.target;
+        const commentItem = btn.closest('.comment-item');
+        if (!commentItem) return;
 
-    const btn = e.target;
-    const count = btn.dataset.count;
-    const container = btn.closest('.comment-item')
-                         .querySelector('.replies');
-
-    // โหลด replies ครั้งแรก
-    if (!container.classList.contains('loaded')) {
-
-        const commentId = btn.dataset.commentId;
-        const res = await fetch(`/Reply/GetByComment?commentId=${commentId}`);
-        const replies = await res.json();
-
-        replies.forEach(r => {
-            container.insertAdjacentHTML('beforeend', `
-                <div class="comment-box reply">
-                    <img src="${r.profilePicture ?? '/images/default.png'}"
-                         class="avatar" />
-                    <div class="detail">
-                        <p class="label">${r.userName}</p>
-                        <p>${r.content}</p>
-                    </div>
-                </div>
-            `);
-        });
-
-        container.classList.add('loaded');
-    }
-
-    container.classList.toggle('hidden');
-    btn.textContent = container.classList.contains('hidden')
-        ? `↪ Show replies (${count})`
-        : '↩ Hide replies';
-});
-document.addEventListener("DOMContentLoaded", function () {
-            const commentInput = document.getElementById("mainCommentInput");
-
-            if (commentInput) {
-                commentInput.addEventListener("keypress", function (e) {
-                    // เช็คว่าปุ่มที่กดคือปุ่ม Enter (keyCode 13)
-                    if (e.key === "Enter" || e.keyCode === 13) {
-                        e.preventDefault(); // ป้องกันไม่ให้เกิดพฤติกรรม default (เช่น การ submit ฟอร์มถ้ามี)
-
-                        const content = commentInput.value.trim();
-                        const activityId = commentInput.getAttribute("data-activity-id");
-
-                        // ถ้าช่องว่างเปล่า ไม่ต้องทำอะไร
-                        if (content === "") return;
-
-                        // ปิดการพิมพ์ชั่วคราวระหว่างรอส่งข้อมูล
-                        commentInput.disabled = true;
-
-                        // ยิง AJAX Request ไปที่ CommentController -> Create
-                        fetch('/Comment/Create', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            // แปลงข้อมูลเป็น format ฟอร์มปกติ (activityId=...&content=...)
-                            body: new URLSearchParams({
-                                activityId: activityId,
-                                content: content
-                            })
-                        })
-                        .then(response => {
-                            if (response.ok) {
-                                commentInput.value = ""; // เคลียร์ช่องแชท
-                                
-                                // วิธีที่ง่ายที่สุดคือรีเฟรชหน้าเพื่อแสดงคอมเมนต์ใหม่
-                                location.reload(); 
-                                
-                                // (หรือถ้าไม่อยากให้หน้ารีเฟรช คุณสามารถเขียน JS เพิ่มเพื่อเอาข้อความไปต่อท้าย DOM (Append) ได้เลย)
-                            } else if (response.status === 401) {
-                                alert("กรุณาเข้าสู่ระบบก่อนคอมเมนต์");
-                            } else {
-                                alert("เกิดข้อผิดพลาดในการส่งคอมเมนต์");
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                            alert("ไม่สามารถติดต่อเซิร์ฟเวอร์ได้");
-                        })
-                        .finally(() => {
-                            // เปิดช่องพิมพ์กลับมาใหม่
-                            commentInput.disabled = false;
-                            commentInput.focus();
-                        });
-                    }
-                });
+        // [เพิ่มใหม่] ลบช่องพิมพ์ Reply ของคอมเมนต์อื่นที่เปิดค้างอยู่ทิ้งไป
+        document.querySelectorAll('.reply-input-container').forEach(container => {
+            if (container.closest('.comment-item') !== commentItem) {
+                container.remove();
             }
         });
+
+        const mainCommentId = commentItem.dataset.commentId;
+        let tagPrefix = "";
+
+        // เช็คว่ากดจากคอมเมนต์ย่อยไหม
+        if (btn.classList.contains('nested-reply')) {
+            const nameElement = btn.closest('.detail').querySelector('.username-text');
+            if (nameElement) {
+                const username = nameElement.innerText.trim();
+                tagPrefix = `@@${username} `; 
+            }
+        }
+
+        let replyInputBox = commentItem.querySelector('.reply-input-container');
+        
+        if (!replyInputBox) {
+            const repliesContainer = commentItem.querySelector('.replies');
+            if (!repliesContainer) return;
+            
+            // เปิดโชว์กล่อง replies เผื่อมันถูกซ่อนอยู่ จะได้เห็นช่องพิมพ์
+            repliesContainer.classList.remove('hidden');
+            
+            replyInputBox = document.createElement('div');
+            // ⭐ ใช้ Class ล้วนๆ ไม่ต้องมี style แล้ว
+            replyInputBox.className = 'comment-box reply-input-container reply-item'; 
+            
+            replyInputBox.innerHTML = `
+                <img src="@(Model.CurrentUserProfilePicture ?? "/images/default.png")" class="avatar" />
+                <div class="detail" style="width: 100%;">
+                    <input type="text" class="sub-reply-input" placeholder="Write a reply..." data-main-comment-id="${mainCommentId}" style="width: 100%;" />
+                </div>
+            `;
+            
+            // ⭐ เปลี่ยนจาก afterend เป็น beforeend เพื่อยัดกล่องพิมพ์เข้าไป "ข้างใน" .replies (ต่อท้ายสุด)
+            repliesContainer.insertAdjacentElement('beforeend', replyInputBox);
+        }
+
+        const inputField = replyInputBox.querySelector('.sub-reply-input');
+        if (tagPrefix) {
+            inputField.value = tagPrefix;
+        }
+        
+        setTimeout(() => inputField.focus(), 50);
+        return;
+    }
+
+    // =====================================
+    // 3. LOAD REPLIES
+    // =====================================
+    if (e.target.classList.contains('toggle-replies')) {
+        const btn = e.target;
+        const count = btn.dataset.count;
+        const container = btn.closest('.comment-item').querySelector('.replies');
+
+        if (!container.classList.contains('loaded')) {
+            const commentId = btn.dataset.commentId;
+            const res = await fetch(`/Reply/GetByComment?commentId=${commentId}`);
+            const replies = await res.json();
+
+            replies.forEach(r => {
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="comment-box reply">
+                        <img src="${r.profilePicture ?? '/images/default.png'}" class="avatar" />
+                        <div class="detail">
+                            <p class="label username-text">${r.userName}</p>
+                            <p>${r.content}</p>
+                            <p class="label reply-btn nested-reply">Reply</p> 
+                        </div>
+                    </div>
+                `);
+            });
+
+            container.classList.add('loaded');
+        }
+
+        container.classList.toggle('hidden');
+        btn.textContent = container.classList.contains('hidden') ? `↪ Show replies (${count})` : '↩ Hide replies';
+        return; // [เพิ่มใหม่] คืนค่าออกจากฟังก์ชัน เพื่อไม่ให้ทะลุไปโดนโค้ดปิดช่องพิมพ์ด้านล่าง
+    }
+
+    // =====================================
+    // 4. CLICK OUTSIDE (ปิดช่องพิมพ์เมื่อคลิกพื้นที่อื่น)
+    // =====================================
+    // โค้ดจะมาถึงบรรทัดนี้ได้แปลว่า ไม่ได้กดปุ่มโหลดเพิ่ม, ไม่ได้กดปุ่ม Reply, และไม่ได้กดปุ่ม Show Replies
+    // เราเลยมาเช็คว่า สิ่งที่กดอยู่มัน "ไม่ใช่" กล่องพิมพ์ Reply ใช่ไหม ถ้าใช่ก็ลบกล่อง Reply ทิ้งให้หมด
+    if (!e.target.closest('.reply-input-container')) {
+        document.querySelectorAll('.reply-input-container').forEach(el => el.remove());
+    }
+
+});
+
+document.addEventListener("keypress", function (e) {
+
+    // =====================================
+    // 1. จัดการตอนพิมพ์ REPLY ย่อย (Sub-reply)
+    // =====================================
+    if (e.target.classList.contains('sub-reply-input')) {
+        if (e.key === "Enter" || e.keyCode === 13) {
+            e.preventDefault();
+
+            const inputField = e.target;
+            const content = inputField.value.trim();
+            const mainCommentId = inputField.getAttribute("data-main-comment-id");
+
+            if (content === "") return;
+            inputField.disabled = true;
+
+            fetch('/Reply/Create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    commentId: mainCommentId,
+                    content: content
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    // ดึงชื่อและรูปโปรไฟล์ของผู้ใช้ปัจจุบันจากกล่อง Comment หลักด้านบนมาใช้ชั่วคราว
+                    const currentUserAvatar = document.querySelector('#mainCommentInput').closest('.comment-box').querySelector('.avatar').src;
+                    const currentUserName = document.querySelector('#mainCommentInput').closest('.comment-box').querySelector('.label').innerText;
+
+                    // สร้าง HTML ของ Reply ใหม่
+                    const newReplyHtml = `
+                        <div class="comment-box reply">
+                            <img src="${currentUserAvatar}" class="avatar" />
+                            <div class="detail">
+                                <p class="label username-text">${currentUserName}</p>
+                                <p>${content}</p>
+                                <p class="label reply-btn nested-reply">Reply</p> 
+                            </div>
+                        </div>
+                    `;
+
+                    // หาคอนเทนเนอร์ replies ของคอมเมนต์นี้ แล้วยัด HTML ใหม่ต่อท้าย
+                    const container = inputField.closest('.comment-item').querySelector('.replies');
+                    container.classList.remove('hidden'); // เปิดโชว์เผื่อโดนซ่อนอยู่
+                    container.insertAdjacentHTML('beforeend', newReplyHtml);
+
+                    // ลบช่องพิมพ์ทิ้งไปเลยเพราะพิมพ์เสร็จแล้ว
+                    inputField.closest('.reply-input-container').remove();
+                } else if (response.status === 401) {
+                    alert("กรุณาเข้าสู่ระบบก่อนตอบกลับ");
+                    inputField.disabled = false;
+                } else {
+                    alert("เกิดข้อผิดพลาด");
+                    inputField.disabled = false;
+                }
+            })
+            .catch(() => {
+                alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
+                inputField.disabled = false;
+            });
+        }
+    }
+
+    // =====================================
+    // 2. จัดการตอนพิมพ์ COMMENT หลัก (Main Comment)
+    // =====================================
+    if (e.target.id === 'mainCommentInput') {
+        if (e.key === "Enter" || e.keyCode === 13) {
+            e.preventDefault();
+
+            const inputField = e.target;
+            const content = inputField.value.trim();
+            const activityId = inputField.getAttribute("data-activity-id");
+
+            if (content === "") return;
+            inputField.disabled = true;
+
+            fetch('/Comment/Create', {  // สมมติว่า URL ของคุณคือ /Comment/Create
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    activityId: activityId,
+                    content: content
+                })
+            })
+            .then(async response => { 
+                if (response.ok) {
+                    // ⭐ ดึงค่า ID ที่ C# ส่งมาให้
+                    const data = await response.json(); 
+                    const newCommentId = data.id;
+
+                    const currentUserAvatar = inputField.closest('.comment-box').querySelector('.avatar').src;
+                    const currentUserName = inputField.closest('.comment-box').querySelector('.label').innerText;
+
+                    // ⭐ เติม data-comment-id="${newCommentId}" เข้าไป
+                    const newCommentHtml = `
+                        <div class="comment-item" data-comment-id="${newCommentId}">
+                            <div class="comment-box">
+                                <img src="${currentUserAvatar}" class="avatar" />
+                                <div class="detail">
+                                    <p class="label">${currentUserName}</p>
+                                    <p>${content}</p>
+                                    <p class="label reply-btn">Reply</p>
+                                </div>
+                            </div>
+                            <div class="replies hidden"></div>
+                        </div>
+                    `;
+
+                    // หาคอมเมนต์อันแรกสุดเพื่อแทรกคอมเมนต์ใหม่ไว้ด้านบนสุด
+                    const firstComment = document.querySelector('.comment-item');
+                    if (firstComment) {
+                        firstComment.insertAdjacentHTML('beforebegin', newCommentHtml);
+                    } else {
+                        inputField.closest('.comment-box').insertAdjacentHTML('afterend', newCommentHtml);
+                    }
+
+                    inputField.value = ""; 
+                } else if (response.status === 401) {
+                    alert("กรุณาเข้าสู่ระบบก่อนคอมเมนต์");
+                } else {
+                    alert("เกิดข้อผิดพลาด");
+                }
+            })
+            .finally(() => {
+                inputField.disabled = false;
+                inputField.focus();
+            });
+        }
+    }
+});
 </script>
 }
     

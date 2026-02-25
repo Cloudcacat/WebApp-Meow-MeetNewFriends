@@ -62,6 +62,6 @@ public class CommentController : Controller
         _context.Comments.Add(comment);
         await _context.SaveChangesAsync();
 
-        return Ok();
+        return Json(new { id = comment.Id });
     }
 }
