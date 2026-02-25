@@ -32,6 +32,12 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     
@@ -70,8 +76,10 @@ form {
 .full_width {
     width: 100%;
 }
+
+
 .half_width {
-    width: 50%;
+    width: calc(50% - 10px);
 }
 
 .col_item {
@@ -171,9 +179,29 @@ input[type="checkbox"] {
     border-color: var(--error-default);
 }
 
-@media (max-width: 750px) {
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .form_card {
+        padding: 25px 20px;
+    }
+
     .col_item, .col_small, .half_width {
-        width: 100%;
-        flex: none;
+        width: 100% ;
+        flex: none ;
+    }
+
+   
+    .action_buttons {
+        gap: 10px; 
+    }
+
+    .btn {
+        width: 48%; 
+        padding: 12px 0; 
+        text-align: center; 
     }
 }
