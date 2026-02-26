@@ -12,13 +12,13 @@
 <div class="main_container">
     <h1 class="page_title">Create Activity</h1>
     
-
-    <form asp-action="UploadPicture" asp-controller="Activity" method="post" enctype="multipart/form-data">
-     
-        <input type="hidden" name="id" value="@ViewBag.ActivityId" />
+    <div class="form_card upload_card">
         
-        <div class="form_card upload_card">
-            <h2 class="upload_title">Upload your activity picture</h2>
+        <form asp-action="UploadPicture" asp-controller="Activity" method="post" enctype="multipart/form-data">
+         
+            <input type="hidden" name="id" value="@ViewBag.ActivityId" />
+            
+            <h2 class="upload_title" style="text-align: center; margin-bottom: 20px; color: var(--primary-text-header);">Upload your activity picture</h2>
             
             <label for="file_upload" class="upload_box">
                 <img id="image_preview" src="" alt="Image Preview" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
@@ -28,18 +28,18 @@
                     <p class="highlight_text">png, jpeg</p>
                 </div>
 
-                <input type="file" id="file_upload" name="CoverImage" class="hidden_file_input" accept="image/png, image/jpeg">
+                <input type="file" id="file_upload" name="CoverImage" class="hidden_file_input" accept="image/png, image/jpeg" style="display: none;">
             </label>
             
-        </div> 
-        
-        <div class="action_buttons">
-            <button type="button" class="btn btn_cancel" id="btn_back">Back</button>
-            <button type="submit" class="btn btn_next" id="btn_create">Create</button>
-        </div>
-    </form>
-</div>
+            <div class="action_buttons">
+                <button type="button" class="btn btn_cancel" id="btn_back">Back</button>
+                <button type="submit" class="btn btn_next" id="btn_create">Create</button>
+            </div>
 
+        </form>
+
+    </div> 
+</div>
 @section Scripts {
     <script>
         const fileUpload = document.getElementById('file_upload');

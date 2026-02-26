@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Http;
 using System;
+using System.Collections.Generic; 
 using System.ComponentModel.DataAnnotations;
 
 namespace WebApp_Meow_MeetNewFriends.Models.ViewModels
 {
     public class CreateActivityViewModel
     {
-       
         [Required]
         public string Name { get; set; } = null!;
 
@@ -28,10 +28,11 @@ namespace WebApp_Meow_MeetNewFriends.Models.ViewModels
         [Required]
         public string Description { get; set; } = null!;
 
-
-        public string? QuestionText { get; set; }
-
+        public List<string>? QuestionTexts { get; set; }
 
         public IFormFile? CoverImage { get; set; }
+    
+       
+
     }
 }

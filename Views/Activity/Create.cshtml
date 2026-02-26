@@ -4,7 +4,6 @@
     ViewData["Title"] = "Create Activity";
 }
 
-
 @section Styles {
     <link rel="stylesheet" href="~/css/create_activity/create_activity.css">
 }
@@ -13,15 +12,14 @@
     <h1 class="page_title">Create Activity</h1>
     
     <div class="form_card">
-       
-        <form asp-action="Create" asp-controller="Activity" method="post" enctype="multipart/form-data" id="activity_form">
+        <form id="activity_form" asp-action="Create" asp-controller="Activity" method="post" enctype="multipart/form-data">
             
-            <div class="full_width">
+            <div class="full_width" style="margin-bottom: 15px;">
                 <label>Activity Name <span class="error_star" id="star_activity_name">*</span></label>
                 <input type="text" id="activity_name" name="Name" class="form_control" placeholder="Activity name">
             </div>
             
-            <div class="col_item">
+            <div class="col_item" style="margin-bottom: 15px;">
                 <label>Category <span class="error_star" id="star_category">*</span></label>
                 <select id="category" name="Category" class="form_control">
                     <option value="">Select Category</option> 
@@ -40,22 +38,22 @@
                 </select>
             </div>
                 
-            <div class="col_item">
+            <div class="col_item" style="margin-bottom: 15px;">
                 <label>Activity date <span class="error_star" id="star_date">*</span></label>
                 <input type="date" id="activity_date" name="ActivityDate" class="form_control">
             </div>
 
-            <div class="col_item">
+            <div class="col_item" style="margin-bottom: 15px;">
                 <label>Group size</label>
                 <input type="number" id="group_size" name="MaxParticipants" class="form_control" value="1" min="1">
             </div>
 
-            <div class="full_width">
+            <div class="full_width" style="margin-bottom: 15px;">
                 <label>Place<span class="error_star" id="star_place">*</span></label>
                 <input type="text" id="place" name="Place" class="form_control" placeholder="Place">
             </div>
 
-            <div class="half_width">
+            <div class="full_width" style="margin-bottom: 15px;">
                 <label>Sign-up deadline <span class="error_star" id="star_deadline">*</span></label>
                 <input type="date" id="signup_deadline" name="CloseDate" class="form_control">
             </div>
@@ -65,15 +63,18 @@
                 <textarea class="form_control" name="Description" placeholder="Describe the activity..."></textarea>
             </div>
 
-            <div class="full_width">
-                <div class="radio_header">
-                    <input type="checkbox" id="q_check" name="HasQuestion">
-                    <label for="q_check" class="radio_label">Questions for Applicants</label>
-                </div>
-                <textarea class="form_control" name="QuestionText" rows="3" placeholder="Enter a question for people who want to join..."></textarea>
+            <div class="full_width checkbox_section" style="margin-bottom: 15px;">
+                <input type="checkbox" id="q_check" name="HasQuestion" value="true">
+                <label for="q_check" style="display: inline-block; margin-left: 5px;">Ask a question to applicants (Max 5)</label>
+            </div>
+
+            <div id="questions_container" class="full_width" style="display: none; margin-bottom: 20px;">
+                <div id="questions_list">
+                    </div>
+                <button type="button" id="btn_add_question" class="btn btn_cancel" style="padding: 8px 16px; font-size: 0.9em; margin-top: 10px;">+ Add Question</button>
             </div>
             
-            <div class="action_buttons">
+            <div class="action_buttons" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
                 <button type="button" class="btn btn_cancel">Cancel</button>
                 <button type="submit" class="btn btn_next" id="btn_next">Next</button>
             </div>
@@ -81,7 +82,6 @@
         </form>
     </div> 
 </div> 
-
 
 @section Scripts {
     <script src="~/js/create_activity.js"></script>

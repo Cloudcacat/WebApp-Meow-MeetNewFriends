@@ -1,34 +1,3 @@
-/* ================= THEME VARIABLES ================= */
-:root {
-    /* ================= PRIMARY ================= */
-    --primary-subtle: #EAE6FA;
-    --primary-lighter: #C9BEF5;
-    --primary-default: #6C4ED9;
-    --primary-darker: #2C1E6F;
-
-    /* ================= Text ================= */
-    --primary-text-header: #2C1E6F;
-    --primary-text-body: #6C4ED9;
-
-    /* ================= GREYSCALE ================= */
-    --grey-subtle: #F8F9FB;
-    --grey-default: #EDEBED;
-    --grey-darker: #4E4749;
-
-    --text-header: #0B0B0B;
-    --text-body: #2C2628;
-    --text-subtitle: #5E5658;
-    --text-caption: #9A9396;
-
-    /* ================= ERROR ================= */
-    --error-default: #E24333;
-    
-    /* ================= WARNING ================= */
-    --warning-default: #F5C116;
-
-    /* ================= SUCCESS ================= */
-    --success-default: #27B67A;
-}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -42,14 +11,14 @@ body {
     font-family: 'Inter', sans-serif;
     
     background-color: var(--primary-subtle);
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px;
+
+
 }
 
 .main_container {
     width: 100%;
     max-width: 800px;
+    margin: 40px auto;
 }
 
 .page_title {
@@ -181,10 +150,7 @@ input[type="checkbox"] {
 
 
 @media (max-width: 768px) {
-    body {
-        padding: 20px 10px;
-    }
-
+  
     .form_card {
         padding: 25px 20px;
     }

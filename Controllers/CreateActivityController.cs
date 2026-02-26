@@ -41,26 +41,39 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
         {
             if (ModelState.IsValid)
             {
-               
+               var correctActivityDate = model.ActivityDate;
+                if (correctActivityDate.Year < 2000) correctActivityDate = correctActivityDate.AddYears(543);
+                else if (correctActivityDate.Year > 2500) correctActivityDate = correctActivityDate.AddYears(-543);
+
+                
+                var correctCloseDate = model.CloseDate;
+                if (correctCloseDate.Year < 2000) correctCloseDate = correctCloseDate.AddYears(543);
+                else if (correctCloseDate.Year > 2500) correctCloseDate = correctCloseDate.AddYears(-543);
                 var user = await _userManager.GetUserAsync(User);
                 if (user == null) 
                 {
-                    return Unauthorized(); // ถ้าไม่ได้ Login ให้เตะออก
+                    return Unauthorized(); 
                 }
 
                 var newActivity = new Activity
-                {
+               {
                     Name = model.Name,
                     Category = model.Category,
-                    ActivityDate = model.ActivityDate,
+                    
+
+                    ActivityDate = correctActivityDate,
                     MaxParticipants = model.MaxParticipants,
                     Place = model.Place,
-                    CloseDate = model.CloseDate,
+                    
+
+                    CloseDate = correctCloseDate,
                     Description = model.Description,
                     
-                    Question = string.IsNullOrEmpty(model.QuestionText) ? null : new List<string> { model.QuestionText },
-                    
-                
+                  
+
+            Question = (model.QuestionTexts != null && model.QuestionTexts.Any()) 
+           ? model.QuestionTexts.Where(q => !string.IsNullOrWhiteSpace(q)).ToList() 
+           : null,
                     CreatorId = user.Id, 
                     Creator = user 
                 };
