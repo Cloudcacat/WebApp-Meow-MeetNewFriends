@@ -1,0 +1,99 @@
+.drop-zone {
+    border: 2px dashed var(--primary-lighter);
+    border-radius: 12px;
+    padding: 2rem;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-subtle);
+    cursor: pointer;
+    transition: border-color 0.2s;
+    position: relative;
+}
+
+.drop-zone.drag-over {
+    border-color: var(--primary-default);
+    background: #ddd8f7;
+}
+
+.drop-zone-default {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    color: var(--text-body);
+}
+
+.upload-icon {
+    height: 2.5rem;
+    width: auto;
+    margin-bottom: 0.5rem;
+}
+
+.choose-file {
+    color: var(--primary-default);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.file-hint {
+    font-size: 0.85em;
+    color: var(--primary-default);
+    margin: 0;
+}
+
+.drop-zone-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+}
+
+.preview-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.remove-image {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--primary-default);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 0.85em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-actions-spread {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.back-button {
+    padding: 0.6rem 1.8rem;
+    border: 1.5px solid var(--primary-lighter);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text-body);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.back-button:hover {
+    background: var(--primary-subtle);
+}

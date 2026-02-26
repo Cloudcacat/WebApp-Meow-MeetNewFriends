@@ -2,76 +2,72 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WebApp_Meow_MeetNewFriends.Data;
 
-DotNetEnv.Env.Load();
-
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Configuration.AddEnvironmentVariables();
-
-// Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(connectionString));
-
-builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+public partial class Program
 {
-    options.User.RequireUniqueEmail = true;
-})
-.AddEntityFrameworkStores<ApplicationDbContext>()
-.AddDefaultTokenProviders();
+    private static void Main(string[] args)
+    {
+        DotNetEnv.Env.Load();
 
+        var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+        builder.Configuration.AddEnvironmentVariables();
 
-builder.Services.AddScoped<S3Service>();
+        // Database
+        var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-// builder.Services.AddHttpsRedirection(options =>
-// {
-//     options.HttpsPort = 7286;
-// });
+        builder.Services.AddDbContext<ApplicationDbContext>(options =>
+            options.UseNpgsql(connectionString));
 
-var app = builder.Build();
+        builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseMigrationsEndPoint();
-}
-else
-{
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
+        // Identity
+        builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+        {
+            options.User.RequireUniqueEmail = true;
+        })
+        .AddEntityFrameworkStores<ApplicationDbContext>()
+        .AddDefaultTokenProviders();
 
-// app.UseHttpsRedirection();
+        // External Authentication (Google)
+        builder.Services.AddAuthentication()
+            .AddGoogle(options =>
+            {
+                options.ClientId = builder.Configuration["Google_ClientId"]
+                    ?? throw new InvalidOperationException("Google ClientId not found.");
 
-if (app.Environment.IsDevelopment())
-{
-app.UseMigrationsEndPoint();
-}
-else
-{
-app.UseExceptionHandler("/Home/Error");
-app.UseHsts();
-app.UseHttpsRedirection();
-}
+                options.ClientSecret = builder.Configuration["Google_ClientSecret"]
+                    ?? throw new InvalidOperationException("Google ClientSecret not found.");
+            });
 
-app.UseRouting();
+        // MVC
+        builder.Services.AddControllersWithViews();
 
-app.UseAuthentication();
-app.UseAuthorization();
+        // Custom Services
+        builder.Services.AddScoped<S3Service>();
 
-app.MapStaticAssets();
+        var app = builder.Build();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+        // Middleware
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseMigrationsEndPoint();
+        }
+        else
+        {
+            app.UseExceptionHandler("/Home/Error");
+            app.UseHsts();
+            app.UseHttpsRedirection();
+        }
 
-// app.MapRazorPages()
-//    .WithStaticAssets();
+        app.UseStaticFiles();
+        app.UseRouting();
+
+        app.UseAuthentication();
+        app.UseAuthorization();
+
+        app.MapControllerRoute(
+            name: "default",
+            pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace WebApp_Meow_MeetNewFriends.Controllers
 {
-    [Authorize] // บังคับว่าต้อง Login ก่อนถึงจะเข้ามาสร้างกิจกรรมได้
+    [Authorize] 
     public class ActivityController : Controller
     {
         private readonly ApplicationDbContext _context;
