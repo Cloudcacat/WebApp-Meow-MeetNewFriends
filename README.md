@@ -1,1 +1,5 @@
-# WebApp-Meow-MeetNewFriends
+# Meow - Meet New Friends
+
+run on local
+$ dotnet run
+
