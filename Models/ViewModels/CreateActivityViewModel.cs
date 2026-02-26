@@ -25,9 +25,10 @@ namespace WebApp_Meow_MeetNewFriends.Models.ViewModels
         [Required]
         public DateOnly CloseDate { get; set; }
 
-        [Required]
+        
         public string Description { get; set; } = null!;
 
+        public bool optionCloseByMax { get; set; }
         public List<string>? QuestionTexts { get; set; }
 
         public IFormFile? CoverImage { get; set; }

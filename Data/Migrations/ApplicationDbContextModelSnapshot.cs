@@ -72,6 +72,9 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     b.Property<string>("Status")
                         .HasColumnType("text");
 
+                    b.Property<bool>("optionCloseByMax")
+                        .HasColumnType("boolean");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ApplicationUserId");

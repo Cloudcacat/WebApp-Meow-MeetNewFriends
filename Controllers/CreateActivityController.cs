@@ -65,7 +65,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
                     MaxParticipants = model.MaxParticipants,
                     Place = model.Place,
                     
-
+                    optionCloseByMax = model.optionCloseByMax,
                     CloseDate = correctCloseDate,
                     Description = model.Description,
                     

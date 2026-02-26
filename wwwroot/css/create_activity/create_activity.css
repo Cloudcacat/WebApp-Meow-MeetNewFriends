@@ -9,7 +9,7 @@ html, body {
 
 body {
     font-family: 'Inter', sans-serif;
-    
+    padding: 0px 0px 0px 0px;
     background-color: var(--primary-subtle);
 
 
@@ -17,6 +17,8 @@ body {
 
 .main_container {
     width: 100%;
+   
+
     max-width: 800px;
     margin: 40px auto;
 }
@@ -25,6 +27,7 @@ body {
     font-family: 'Lexend Deca', sans-serif;
     color: var(--primary-text-header);
     margin-bottom: 25px;
+    padding-top: 4rem;
 }
 
 .form_card {

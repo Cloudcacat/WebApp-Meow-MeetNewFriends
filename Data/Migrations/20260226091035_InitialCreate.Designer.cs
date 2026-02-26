@@ -13,7 +13,7 @@ using WebApp_Meow_MeetNewFriends.Data;
 namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260220153555_InitialCreate")]
+    [Migration("20260226091035_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -74,6 +74,9 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 
                     b.Property<string>("Status")
                         .HasColumnType("text");
+
+                    b.Property<bool>("optionCloseByMax")
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 

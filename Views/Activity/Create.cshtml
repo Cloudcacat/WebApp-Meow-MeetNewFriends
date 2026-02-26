@@ -6,6 +6,16 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/create_activity/create_activity.css">
+    
+    <style>
+        .toggle_switch { position: relative; display: inline-block; width: 44px; height: 24px; margin-right: 10px;}
+        .toggle_switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+       
+        input:checked + .slider { background-color: #6C4ED9; } 
+        input:checked + .slider:before { transform: translateX(20px); }
+    </style>
 }
 
 <div class="main_container">
@@ -46,6 +56,15 @@
             <div class="col_item" style="margin-bottom: 15px;">
                 <label>Group size</label>
                 <input type="number" id="group_size" name="MaxParticipants" class="form_control" value="1" min="1">
+            </div>
+            <div class="full_width" style="margin-bottom: 15px; display: flex; align-items: center;">
+                <label class="toggle_switch">
+                    <input type="checkbox" name="optionCloseByMax" value="true">
+                    <span class="slider"></span>
+                </label>
+                <label style="margin: 0; cursor: pointer; color: #555;">
+                    Close sign-ups automatically when participants reach the limit
+                </label>
             </div>
 
             <div class="full_width" style="margin-bottom: 15px;">
