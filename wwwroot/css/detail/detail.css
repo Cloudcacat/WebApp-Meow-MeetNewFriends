@@ -1,12 +1,12 @@
 * {
     box-sizing: border-box;
-    font-size: 1.25 rem;
+    font-size: 1.25rem;
     color: var(--primary-text-body);
-    margin-top: 0px;
+    padding: 0px;
   }
 
   h2 {
-    font-size: 1.5 rem;
+    font-size: 1.5rem;
     /* margin-top: 20px; */
   }
 
@@ -23,8 +23,8 @@
 
   .container {
     max-width: 1000px;
-    margin: 40px auto; 
-    padding: 0 20px;
+    margin: 0px auto; 
+    padding-top: 4rem;
   }
   
   /* card */
