@@ -44,7 +44,7 @@ body {
 h1, h2, h3 {
     font-family: 'Lexend Deca', sans-serif;
     color: var(--primary-text-header);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .navbar {

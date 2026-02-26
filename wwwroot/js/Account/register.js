@@ -1,6 +1,6 @@
-function togglePassword() {
-    const input = document.getElementById('passwordInput');
-    const icon = document.getElementById('eyeIcon');
+function togglePassword(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
     if (input.type === 'password') {
         input.type = 'text';
         icon.src = '/assets/icon/eye-open.svg';
@@ -18,3 +18,6 @@ document.querySelectorAll('.interest-tag').forEach(tag => {
         tag.classList.toggle('selected', checkbox.checked);
     });
 });
+
+togglePassword('passwordInput', 'eyeIcon1')
+togglePassword('confirmPasswordInput', 'eyeIcon2')

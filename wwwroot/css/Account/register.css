@@ -11,19 +11,20 @@
 .register-container .auth-card {
     width: 100%;
     max-width: 680px;
+    margin: auto;
 }
 
 .register-container h1 {
     font-family: 'Lexend Deca', sans-serif;
-    font-size: 2em;
+    font-size: 2.5em;
     font-weight: 700;
     color: var(--primary-text);
     text-align: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .form-group {
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
 }
 
 .form-group label {
@@ -36,7 +37,7 @@
 
 .form-input {
     width: 100%;
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 0.5rem;
     font-size: 1em;
     border: 1.5px solid #c9bef5;
     border-radius: 8px;
@@ -143,7 +144,7 @@ input[type="password"]::-ms-clear {
 .auth-card {
     background: #fff;
     border-radius: 20px;
-    padding: 48px 40px;
+    padding: 1em 3em;
     box-shadow: 0 4px 24px rgba(108, 78, 217, 0.08);
 }
 

@@ -19,11 +19,11 @@
 }
 
 .auth-card h1 {
-    font-family: 'Lilita One', cursive;
+    /* font-family: 'Lilita One', cursive; */
     font-size: 2.5em;
     color: var(--primary-text);
     text-align: center;
-    letter-spacing: 0.05em;
+    font-weight: 700;
     line-height: 1.15;
 }
 
