@@ -1,6 +1,6 @@
 .page {
-    margin: 0 auto;        
-    padding: 0 1.5rem;     
+    margin: 0 auto 0 auto;        
+    padding: 4rem 0 1.5rem 1.5rem;     
     max-width: 1440px;     
     gap: 1rem;
     display: flex;
@@ -11,6 +11,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    margin-top:1.5rem;
 }
 
 .logo-main {
@@ -153,7 +154,9 @@
     }
   }
 
-
+  button{
+    border:none;
+  }
 .popupbutton{
     appearance: none;
     -webkit-appearance: none;
@@ -176,10 +179,13 @@
 }
 @media (max-width: 768px) {
     .page {
-        margin: 0 1rem;
+        margin: 4rem 1rem 0 1rem; 
+        padding-top: 4rem;
     }
 
-
+    .header-container{
+        margin-top:1.5rem;
+    }
     .middle-bar {
         flex-direction: column; 
     }

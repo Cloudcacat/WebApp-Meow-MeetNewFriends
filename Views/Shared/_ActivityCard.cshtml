@@ -21,7 +21,7 @@
             <div class="deadline">
                 <p>Sign-up Deadline</p>
                 <p class="deadline-date">
-                    @Model.Activity?.CloseDate
+                    @Model.Activity?.CloseDate.ToString("dd/MM/yyyy")
                 </p>
             </div>
         </div>
@@ -42,7 +42,7 @@
                 <img src="~/assets/icon/Calendar.svg" />
                 <p>Activity Date</p>
                 <p class="activity-date">
-                    @Model.Activity?.ActivityDate
+                    @Model.Activity?.ActivityDate.ToString("dd/MM/yyyy")
                 </p>
             </div>
 

@@ -29,9 +29,14 @@ public class FeedController : Controller
         var model = activities.Select(a => new ActivityCardModel
         {
             ApplicationUser = a.Creator,
-            Activity = a
+            Activity = a,
+
         }).ToList();
 
+        foreach (var activity in activities)
+        {
+            Console.WriteLine(activity.ActivityDate);
+        }
         var ViewModel = new ViewUserModelActivity
         {
             User = user,
@@ -50,25 +55,25 @@ public class FeedController : Controller
         if (category != null)
         {
             if (!category.Any())
-        {
-            return PartialView("_ActivityFilter", new ViewUserModelActivity
             {
-                User = user,
-                ActivityCardModel = activities.Select(a => new ActivityCardModel
+                return PartialView("_ActivityFilter", new ViewUserModelActivity
                 {
-                    ApplicationUser = a.Creator,
-                    Activity = a
-                }).ToList()
-            });
+                    User = user,
+                    ActivityCardModel = activities.Select(a => new ActivityCardModel
+                    {
+                        ApplicationUser = a.Creator,
+                        Activity = a
+                    }).ToList()
+                });
+            }
+            else
+            {
+                activities = activities
+                    .Where(card => category.Contains(card.Category))
+                    .ToList();
+            }
         }
-        else
-        {
-            activities = activities
-                .Where(card => category.Contains(card.Category))
-                .ToList();
-        }
-        }
-        
+
         var model = activities.Select(a => new ActivityCardModel
         {
             ApplicationUser = a.Creator,
