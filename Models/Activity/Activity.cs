@@ -13,6 +13,7 @@ public class Activity
     public required string Description { get; set; }
     public string? Status { get; set; } // Open / Closed
     public string? CoverImageUrl  { get; set; }
+    public Boolean optionCloseByMax {get;set; }
     public ICollection<Participant>? Participants { get; set; }
     public ICollection<Comment>? Comments { get; set; }
 }
