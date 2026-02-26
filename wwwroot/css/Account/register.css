@@ -1,0 +1,173 @@
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 4rem;
+    margin: auto;
+    box-sizing: border-box; 
+    height: 100vh;
+}
+
+.register-container .auth-card {
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+}
+
+.register-container h1 {
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--primary-text);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.95em;
+    font-weight: 500;
+    color: var(--text-body);
+    margin-bottom: 0.4rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 0.5rem;
+    font-size: 1em;
+    border: 1.5px solid #c9bef5;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    background: #fff;
+}
+
+.form-input:focus {
+    border-color: var(--primary-default);
+}
+
+.form-select {
+    appearance: auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-row-three {
+    grid-template-columns: 1fr 1fr 1.5fr;
+}
+
+.field-error {
+    display: block;
+    color: var(--error-default);
+    font-size: 0.82em;
+    margin-top: 0.3rem;
+}
+
+/* Password toggle */
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .form-input {
+    padding-right: 3rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    opacity: 0.6;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Interest tags */
+.interest-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+}
+
+.interest-tag {
+    cursor: pointer;
+}
+
+.interest-tag span {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--primary-lighter);
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: var(--text-body);
+    background: #fff;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+}
+
+.interest-tag.selected span {
+    background: var(--primary-default);
+    color: #fff;
+    border-color: var(--primary-default);
+}
+
+/* Next button — bottom right */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.next-button {
+    width: auto;
+    padding: 0.75rem 2.5rem;
+}
+
+/* Reuse from login */
+.auth-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1em 3em;
+    box-shadow: 0 4px 24px rgba(108, 78, 217, 0.08);
+}
+
+.auth-button {
+    display: inline-block;
+    font-size: 1em;
+    font-weight: 700;
+    color: #fff;
+    background-color: var(--primary-default);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.auth-button:hover {
+    background-color: var(--primary-darker);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .form-row,
+    .form-row-three {
+        grid-template-columns: 1fr;
+    }
+}

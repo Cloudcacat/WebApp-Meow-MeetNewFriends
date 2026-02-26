@@ -10,6 +10,7 @@
     /* ================= Text ================= */
     --primary-text-header: #2C1E6F;
     --primary-text-body: #6C4ED9;
+    --primary-text: #614EB2;
 
 
     /* ================= GREYSCALE ================= */
@@ -33,24 +34,86 @@
     --success-default: #27B67A;
 }
 
-
 /* Default body font */
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--primary-subtle);
+    padding: 0px;
+    margin: 0px;
 }
 
 /* Headings */
 h1, h2, h3 {
     font-family: 'Lexend Deca', sans-serif;
     color: var(--primary-text-header);
-    font-weight: 600;
+    font-weight: 700;
+}
+
+.navbar {
+    background-color: #614EB2;
+    margin: 0px;
+    padding: 1rem 2rem;
+    color: #FAF8FF;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1000;
+    position: fixed;
+    width: 100%;
+    box-sizing: border-box; 
 }
 
 /* Logo / Brand Title */
 .navbar-brand {
     font-family: 'Lilita One', cursive;
-    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    column-gap: 0.5rem;
+}
+
+.navbar-brand a{
+    font-family: 'Lilita One', cursive;
+    text-decoration: none;
+    color: #FAF8FF;
+    font-size: 1.5em;
+}
+
+.logo {
+    height: 1.5em;
+    width: auto;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    column-gap: 1rem;
+}
+
+.navbar-nav button{
+    background-color: transparent;
+    border: none;
+    color: #FAF8FF;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.nav-button {
+    background-color: #FAF8FF;
+    border-radius: 1rem;
+    padding: 0.5rem 1.5rem;
+    text-decoration: none;
+    font-weight: 1000;
+}
+
+.nav-icon {
+    font-size: 1rem;
+    color: #FAF8FF;
+    text-decoration: none;
+}
+
+.nav-icon img {
+    height: 1.5em;
+    width: auto;
 }
 
 /* Buttons */
