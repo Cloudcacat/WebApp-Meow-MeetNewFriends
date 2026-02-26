@@ -48,8 +48,13 @@ function toggleAnswer(id) {
 <div class='participants'>
     <h3 class='text-head'>Activity Detail</h3>
     <div class='activity-detail-container'>
-
-        <img class='edit-button'src="~/assets/icon/edit.svg" alt="edit-icon"/>
+        <a asp-controller="Product" 
+        asp-action="Edit" 
+        asp-route-id="@Model.Id">
+        <img class="edit-button" 
+            src="~/assets/icon/edit.svg" 
+            alt="edit-icon" />
+        </a>
         <div class='activity-detail-i'>
             <img class="act-pic"src="@(Model.CoverImageUrl ?? "~/assets/images/act-default-pic.jpg")"alt="activity image" />
             <div class='activity-detail-ii'>
@@ -102,20 +107,23 @@ function toggleAnswer(id) {
             @foreach (var p in approved)
             {
             <div class="participant-card">
-
+                <div class='participant-info'>
                 <img src="@p.User.ProfilePicture" class="profile-img" />
-                <span>@p.User.UserName</span>
+                <span class='text-p1'>@p.User.UserName</span>
+                </div>
+                <p class='status'>@p.Status</p>
 
-                <button id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
 
                 <div id="answer-@p.Id" style="display:none;">
                     @if (Model.Question != null && p.Answers != null)
                     {
+                        <button id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
                         for (int i = 0; i < Model.Question.Count; i++)
                         {
                             <p><strong>@Model.Question[i]</strong><br />@p.Answers[i]</p>
                         }
                     }
+                   
                 </div>
             </div>
             }
@@ -135,31 +143,36 @@ function toggleAnswer(id) {
             @foreach (var p in others)
             {
                 <div class="participant-card">
-
+                    <div class='participant-info'>
                     <img src="@p.User.ProfilePicture" class="profile-img" />
-                    <span>@p.User.UserName</span>
-
-                    <button id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
+                    <span class='text-p1'>@p.User.UserName</span>
+                    </div>
 
                     <div id="answer-@p.Id" style="display:none;">
                         @if (Model.Question != null && p.Answers != null)
-                        {
+                        {   
+                            <button id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
                             for (int i = 0; i < Model.Question.Count; i++)
                             {
                                 <p><strong>@Model.Question[i]</strong><br />@p.Answers[i]</p>
                             }
                         }
                     </div>
-
+                    @if (p.Status == "Pending")
+                    {
                     <form asp-action="Approve" method="post">
                         <input type="hidden" name="participantId" value="@p.Id" />
-                        <button type="submit">@(p.Status == "Approved" ? "Undo Approve" : "Approve")</button>
+                        <button type="submit" class='approve-btn'>Approve</button>
                     </form>
-
                     <form asp-action="Reject" method="post">
                         <input type="hidden" name="participantId" value="@p.Id" />
-                        <button type="submit">@(p.Status == "Rejected" ? "Undo Reject" : "Reject")</button>
+                        <button type="submit" class='reject-btn'>Reject</button>
                     </form>
+                    }
+                    else
+                    {
+                        <p class='status'>@p.Status</p>
+                    }
                 </div>
             }
         }
@@ -172,14 +185,6 @@ function toggleAnswer(id) {
     </div>
     <div class='end-button'>
         <a asp-controller="Detail"asp-action="Index"asp-route-id="@Model.Id"class="btn-back">Back</a>
-        @* @if (!Model.IsConfirmed)
-        {
-            <form asp-action="ConfirmActivity" method="post">
-                <input type="hidden" name="activityId" value="@Model.Id" />
-                <button type="submit" class="btn-confirm">Confirm</button>
-            </form>
-        } *@
-        <a class="btn-confirm">Confirm</a>
     </div>
 </div>
 </div>

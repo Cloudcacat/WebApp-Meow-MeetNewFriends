@@ -184,10 +184,74 @@
     width: 100%;
     padding: 10px 10px;
 }
-.end-button {
+.participant-card {
     display: flex;
     width: 100%;
     justify-content: space-between;
+}
+.participant-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.participant-info .text-p1 {
+    font-weight: 600;
+}
+.profile-img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.approve-btn {
+    padding: 10px 10px;
+
+    border-radius: 10px;
+    background: #614EB2;
+
+    color: #FAF8FF;
+    font-family: "Lexend Deca";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 120% */
+    letter-spacing: -0.26px;
+}
+.reject-btn {
+    padding: 10px 10px;
+
+    border-radius: 10px;
+    border: 2px solid #614EB2;
+    background: #FAF8FF;
+
+    color: #614EB2;
+    font-family: "Lexend Deca";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 120% */
+    letter-spacing: -0.26px;
+}
+
+.status {
+    padding: 10px 10px;
+
+    border-radius: 10px;
+    border: 2px solid #614EB2;
+    background: #FAF8FF;
+
+    color: #614EB2;
+    font-family: "Lexend Deca";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 120% */
+    letter-spacing: -0.26px;
+}
+.end-button {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
 }
 .btn-back {
     display: flex;

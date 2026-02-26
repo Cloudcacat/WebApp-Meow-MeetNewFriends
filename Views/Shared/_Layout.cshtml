@@ -4,28 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Meow</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
     @RenderSection("Styles", required: false)
 </head>
-<body>    
- 
+<body>
+
     <header>
         <nav class="navbar">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    Meow
-                </a>
-                <div class="navbar-collapse">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
+            <div class="navbar-brand" >
+                <img src="~/assets/icon/logo-white.svg" alt="Logo" class="logo" />
+                <a asp-controller="Home" asp-action="Index">Meow</a>
             </div>
+            <partial name="_LoginPartial" />
         </nav>
     </header>
 
@@ -33,14 +29,15 @@
         @RenderBody()
     </main>
 
-    <footer class="footer">
+    @* <footer class="footer">
         <div class="container">
             &copy; @DateTime.Now.Year - WebApp_Meow_MeetNewFriends
         </div>
-    </footer>
+    </footer> *@
 
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

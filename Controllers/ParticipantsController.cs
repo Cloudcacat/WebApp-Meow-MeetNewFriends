@@ -30,15 +30,8 @@ public class ParticipantsController : Controller
     {
         var p = _context.Participants.FirstOrDefault(x => x.Id == participantId);
         if (p != null)
-        {
-           if (p.Status == "Approved")
-            {
-                p.Status = "Pending";
-            }
-            else
-            {
+        {   
             p.Status = "Approved";
-            }
             _context.SaveChanges();
         }
         return RedirectToAction("Index", new { activityId = p.ActivityId });
@@ -50,14 +43,7 @@ public class ParticipantsController : Controller
         var p = _context.Participants.FirstOrDefault(x => x.Id == participantId);
         if (p != null)
         {
-            if (p.Status == "Approved")
-            {
-                p.Status = "Pending";
-            }
-            else
-            {
-                p.Status = "Approved";
-            }
+            p.Status = "Rejected";
             _context.SaveChanges();
         }
         return RedirectToAction("Index", new { activityId = p.ActivityId });
