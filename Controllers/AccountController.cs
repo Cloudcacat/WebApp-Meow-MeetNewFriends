@@ -21,7 +21,6 @@ public class AccountController : Controller
         _s3Service = s3Service;
     }
 
-
     public IActionResult Register()
     {
         return View();
@@ -51,6 +50,12 @@ public class AccountController : Controller
             PhoneNumber = model.PhoneNumber,
             Interests = model.SelectedInterests?.ToList()
         };
+
+        if (model.Password != model.ConfirmPassword)
+        {
+            ModelState.AddModelError("ConfirmPassword", "Passwords do not match.");
+            return View(model);
+        }
 
         var result = await _userManager.CreateAsync(user, model.Password);
 
