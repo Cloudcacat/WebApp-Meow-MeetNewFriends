@@ -30,7 +30,10 @@ button{
 .profile-pic img{
     width:  auto;
     max-width: 50%; 
-    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
 }
 
 .profile-detail{
