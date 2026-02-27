@@ -18,6 +18,3 @@ document.querySelectorAll('.interest-tag').forEach(tag => {
         tag.classList.toggle('selected', checkbox.checked);
     });
 });
-
-togglePassword('passwordInput', 'eyeIcon1')
-togglePassword('confirmPasswordInput', 'eyeIcon2')

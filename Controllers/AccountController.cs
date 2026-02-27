@@ -21,7 +21,6 @@ public class AccountController : Controller
         _s3Service = s3Service;
     }
 
-
     public IActionResult Register()
     {
         return View();
@@ -48,8 +47,15 @@ public class AccountController : Controller
             LastName = model.LastName,
             Gender = model.Gender,
             BirthDay = model.BirthDay,
-            PhoneNumber = model.PhoneNumber
+            PhoneNumber = model.PhoneNumber,
+            Interests = model.SelectedInterests?.ToList()
         };
+
+        if (model.Password != model.ConfirmPassword)
+        {
+            ModelState.AddModelError("ConfirmPassword", "Passwords do not match.");
+            return View(model);
+        }
 
         var result = await _userManager.CreateAsync(user, model.Password);
 
@@ -116,22 +122,6 @@ public class AccountController : Controller
     {
         if (!ModelState.IsValid)
             return View(model);
-
-        // Example of adding a password to an existing user (for testing purposes)
-        // var user = await _userManager.FindByEmailAsync("user@email.com");
-
-        // var result = await _userManager.AddPasswordAsync(
-        //     user,
-        //     "P@ss1234"
-        // );
-
-        // if (result.Succeeded)
-        //     Console.WriteLine("Password added!");
-        // else
-        // {
-        //     foreach (var error in result.Errors)
-        //         Console.WriteLine(error.Description);
-        // }
 
         //find user by email first, then sign in using username
         var user = await _userManager.FindByEmailAsync(model.Email);

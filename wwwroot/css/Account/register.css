@@ -2,15 +2,17 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    padding-top: 4rem;
+    padding-top: 5rem;
     margin: auto;
-    box-sizing: border-box; 
-    height: 100vh;
+    padding-bottom: 2rem;
+    box-sizing: border-box;
+    height: 100%;
 }
 
 .register-container .auth-card {
-    width: 100%;
-    max-width: 680px;
+    width: 50%;
+    min-width: 320px;
+    padding: 2em 3em;
     margin: auto;
 }
 
@@ -20,6 +22,7 @@
     font-weight: 700;
     color: var(--primary-text);
     text-align: center;
+    margin-top: 0px;
     margin-bottom: 1rem;
 }
 
@@ -108,6 +111,7 @@ input[type="password"]::-ms-clear {
 
 .interest-tag {
     cursor: pointer;
+    
 }
 
 .interest-tag span {
@@ -144,7 +148,7 @@ input[type="password"]::-ms-clear {
 .auth-card {
     background: #fff;
     border-radius: 20px;
-    padding: 1em 3em;
+    padding: 2rem 3rem 2rem 3rem;
     box-shadow: 0 4px 24px rgba(108, 78, 217, 0.08);
 }
 
@@ -166,8 +170,21 @@ input[type="password"]::-ms-clear {
 }
 
 @media (max-width: 600px) {
+
     .form-row,
     .form-row-three {
         grid-template-columns: 1fr;
+        gap:0px;
+    }
+
+    .register-container .auth-card {
+        width: 100%;
+        max-width: 320px;
+        margin: auto;
+    }
+
+    .auth-card {
+        padding: 1.5rem 2rem;
+        margin: 2rem;
     }
 }
