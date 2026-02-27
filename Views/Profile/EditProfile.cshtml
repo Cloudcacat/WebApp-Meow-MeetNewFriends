@@ -1,0 +1,91 @@
+@model EditProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Account/register.css" asp-append-version="true" />
+}
+
+<div class="register-container">
+    <div class="auth-card">
+        <h1>Edit Profile</h1>
+
+        <form asp-controller="Profile" asp-action="EditProfile" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="alert-error"></div>
+
+            <div class="form-group">
+                <label asp-for="Username">Username</label>
+                <input asp-for="Username" class="form-input" placeholder="Username" />
+                <span asp-validation-for="Username" class="field-error"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="FirstName">First name</label>
+                    <input asp-for="FirstName" class="form-input" placeholder="First name" />
+                    <span asp-validation-for="FirstName" class="field-error"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="LastName">Last name</label>
+                    <input asp-for="LastName" class="form-input" placeholder="Last name" />
+                    <span asp-validation-for="LastName" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-row form-row-three">
+                <div class="form-group">
+                    <label asp-for="Gender">Gender</label>
+                    <select asp-for="Gender" class="form-input form-select">
+                        <option value="">Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Not defined</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="BirthDay">Birth date</label>
+                    <input asp-for="BirthDay" class="form-input" type="date" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="PhoneNumber">Phone number</label>
+                    <input asp-for="PhoneNumber" class="form-input" placeholder="Phone number" />
+                    <span asp-validation-for="PhoneNumber" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">E-mail</label>
+                <input asp-for="Email" class="form-input" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Pick your interest</label>
+                <div class="interest-grid">
+                    @foreach (var interest in new[] { "Sport","Education","Music","Drama","Game","Movie",
+                            "Mental Healing","Traveling","Photography","Health","Make Friend","Food & Cafe","ECT"})
+                    {
+                        <label class="interest-tag @(Model.SelectedInterests != null && Model.SelectedInterests.Contains(interest) ? "selected" : "")">
+                            <input type="checkbox" name="SelectedInterests" value="@interest" hidden
+                                   @(Model.SelectedInterests != null && Model.SelectedInterests.Contains(interest) ? "checked" : "") />
+                            <span>@interest</span>
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="auth-button next-button">Save</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/js/Account/register.js" asp-append-version="true"></script>
+}
