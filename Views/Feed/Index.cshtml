@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/feed/category_tag.css" asp-append-version="true" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script type="text/javascript" src="/js/filter-popup.js"></script>
+    <script type="text/javascript" src="/js/filter-feed.js"></script>
     <script type="text/javascript" src="/js/search.js"></script>
 }
 
@@ -70,10 +70,13 @@
 
     </div>
     <div class="filter">
+        <script type="text/javascript" src="/js/filter-button.js"></script>
         @foreach (dynamic item in category_list)
         {
             <partial name="_Filterbutton" model="(item)" />
         }
+
+
     </div>
 
     <div class="feed-post">

@@ -19,7 +19,8 @@ public class ProfileController : Controller
         _context = context;
     }
 
-    [Authorize]
+
+[Authorize]
     public async Task<IActionResult> Index()
     {
         var user = await _userManager.GetUserAsync(User);
