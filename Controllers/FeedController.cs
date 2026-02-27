@@ -18,7 +18,7 @@ public class FeedController : Controller
         _context = context;
         _userManager = userManager;
     }
-    [Authorize]
+[Authorize]
     public async Task<IActionResult> Index()
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);

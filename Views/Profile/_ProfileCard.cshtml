@@ -7,18 +7,22 @@
 </div>
 <div class="profile-detail">
     <div class="username-header">
-        @if(@Model?.User?.Gender != null) {
-            @if(@Model.User.Gender == "Female"){
+        @if (@Model?.User?.Gender != null)
+        {
+            @if (@Model.User.Gender == "Female")
+            {
                 <img src="~/assets/icon/gender.svg" alt="post-pic" />
             }
-            else if(@Model.User.Gender == "Female"){
+            else if (@Model.User.Gender == "Female")
+            {
                 <img src="~/assets/icon/gender.svg" alt="post-pic" />
             }
-            else if(@Model.User.Gender == "Female"){
+            else if (@Model.User.Gender == "Female")
+            {
                 <img src="~/assets/icon/gender.svg" alt="post-pic" />
             }
         }
-        
+
         <h2 class="username">@Model?.User?.UserName</h2>
     </div>
     <div class="user-birthday">
@@ -33,6 +37,11 @@
         <p>@Model?.User?.Interests</p>
     </div>
 </div>
-<div class="profile-edit">
-    <img src="~/assets/icon/edit.svg" alt="post-pic" />
+<div class="editlogoutdiv">
+    <div class="profile-edit">
+        <img src="~/assets/icon/edit.svg" alt="post-pic" />
+    </div>
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit" class="logout"><p>Log out</p></button>
+    </form>
 </div>
