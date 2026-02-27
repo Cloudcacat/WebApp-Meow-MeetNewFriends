@@ -41,9 +41,7 @@
     </div>
 </div>
 <div class="editlogoutdiv">
-    <div class="profile-edit">
-        <img src="~/assets/icon/edit.svg" alt="post-pic" />
-    </div>
+    <a class="profile-edit" asp-controller="Profile" asp-action="EditProfile"><img src="~/assets/icon/edit.svg" alt="post-pic" /></a>
     <form asp-controller="Account" asp-action="Logout" method="post">
         <button type="submit" class="logout"><p>Log out</p></button>
     </form>
