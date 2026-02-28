@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 public class RegisterViewModel
 {
     public required string Username { get; set; }
@@ -8,6 +10,9 @@ public class RegisterViewModel
     public string? PhoneNumber { get; set; }
     public required string Email { get; set; }
     public required string Password { get; set; }
+
+    [Required]
+    [Compare("Password", ErrorMessage = "Passwords do not match.")]
     public required string ConfirmPassword { get; set; }
 
     public List<string>? SelectedInterests { get; set; }
