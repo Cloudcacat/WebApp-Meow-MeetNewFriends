@@ -1,3 +1,4 @@
+@using Microsoft.EntityFrameworkCore.Infrastructure
 @{
     ViewData["Title"] = "Participants";
 }
@@ -61,7 +62,6 @@ function toggleAnswer(id) {
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
                         <p class='text-p0'>@Model.Name</p>
-                        @* <p class='text-p2'>by @Model.Creator.UserName</p> *@
                         <a asp-controller="Profile" asp-action="Index" asp-route-id="@Model.CreatorId" class="text-p2">
                             by @Model.Creator?.UserName
                         </a>
@@ -109,16 +109,14 @@ function toggleAnswer(id) {
             {
             @foreach (var p in approved)
             {
-            <div class="participant-card">
-                <div class='participant-info'>
-                <img src="@p.User?.ProfilePicture" class="profile-img" />
-                <a asp-controller="Profile" asp-action="Index" asp-route-id="@p.User?.Id" class="text-p1">
-                    @p.User?.UserName
-                </a>
-                @* <span class='text-p1'>@p.User.UserName</span> *@
-                </div>
-                <p class='status'>@p.Status</p>
-
+                <div class="participant-card">
+                    <div class='participant-info'>
+                    <img src="@p.User?.ProfilePicture" class="profile-img" />
+                    <a asp-controller="Profile" asp-action="Index" asp-route-id="@p.User?.Id" class="text-p1">
+                        @p.User?.UserName
+                    </a>
+                    </div>
+                    <div class='answer-section'>
                     @if (Model.Question != null)
                     {
                         <button class='show-answer'id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
@@ -130,13 +128,17 @@ function toggleAnswer(id) {
                             </div>
                         }
                     }
-                   
+                    </div>
+                    <div class='ap-rj'>
+                        <p class='status'>@p.Status</p>
+                    </div>
+            
                 </div>
             }
             }
             else
             {
-                <p class='text-p1'>No participant</p>
+                <p class='text-p1'>No participant</p>                
             }
             </div>
         </div>
@@ -155,6 +157,7 @@ function toggleAnswer(id) {
                     </div>
 
                     <div id="answer-@p.Id" style="display:none;">
+                        <div class='answer-section'>
                         @if (Model.Question != null && p.Answers != null)
                         {   
                             <button id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
@@ -163,8 +166,10 @@ function toggleAnswer(id) {
                                 <div class='QnA'>
                                     <p class='text-p1'>@Model.Question[i]</p>
                                     <p class='text-p2'>@p.Answers[i]</p>
-                                </div>                            }
+                                </div>                            
+                            }
                         }
+                        </div>
                     </div>
                     @if (p.Status == "Pending")
                     {
