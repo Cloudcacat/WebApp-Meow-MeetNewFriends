@@ -1,6 +1,8 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json.Linq;
 using WebApp_Meow_MeetNewFriends.Models;
 
 public class AccountController : Controller
@@ -18,7 +20,6 @@ public class AccountController : Controller
         _signInManager = signInManager;
         _s3Service = s3Service;
     }
-
 
     public IActionResult Register()
     {
@@ -46,8 +47,15 @@ public class AccountController : Controller
             LastName = model.LastName,
             Gender = model.Gender,
             BirthDay = model.BirthDay,
-            PhoneNumber = model.PhoneNumber
+            PhoneNumber = model.PhoneNumber,
+            Interests = model.SelectedInterests?.ToList()
         };
+
+        if (model.Password != model.ConfirmPassword)
+        {
+            ModelState.AddModelError("ConfirmPassword", "Passwords do not match.");
+            return View(model);
+        }
 
         var result = await _userManager.CreateAsync(user, model.Password);
 
@@ -88,15 +96,26 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> UploadProfileImage(IFormFile file)
     {
-        if (file == null)
-            return Content("No file selected");
-
-        var imageUrl = await _s3Service.UploadFileAsync(file, "user-profile");
-
         var user = await _userManager.GetUserAsync(User);
 
         if (user == null)
-            return Unauthorized();
+            return RedirectToAction("Index", "Home");
+
+        if (file == null)
+            return View("UploadProfileImage");
+
+        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+        var allowedContentTypes = new[] { "image/jpeg", "image/png" };
+
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+        if (!allowedExtensions.Contains(extension) || !allowedContentTypes.Contains(file.ContentType))
+        {
+            ModelState.AddModelError("file", "Only JPG and PNG files are allowed.");
+            return View("UploadProfileImage");
+        }
+
+        var imageUrl = await _s3Service.UploadFileAsync(file, "user-profile");
 
         user.ProfilePicture = imageUrl;
         await _userManager.UpdateAsync(user);
@@ -115,7 +134,7 @@ public class AccountController : Controller
         if (!ModelState.IsValid)
             return View(model);
 
-        // 1️⃣ Find user by email
+        //find user by email first, then sign in using username
         var user = await _userManager.FindByEmailAsync(model.Email);
 
         if (user == null)
@@ -124,10 +143,10 @@ public class AccountController : Controller
             return View(model);
         }
 
-        // 2️⃣ Sign in using username
+        // Sign in using username
         var result = await _signInManager.PasswordSignInAsync(
-            user.UserName,
-            model.Password,
+            user.UserName!,
+            model.Password!,
             model.RememberMe,
             lockoutOnFailure: false);
 
@@ -135,9 +154,76 @@ public class AccountController : Controller
         {
             return RedirectToAction("Index", "Home");
         }
+        else
+            Console.WriteLine("Failed");
 
         ModelState.AddModelError("", "Invalid email or password");
         return View(model);
+    }
+
+    [AllowAnonymous]
+    [HttpGet]
+    public IActionResult ExternalLogin(string provider, string? returnUrl = null)
+    {
+        var redirectUrl = Url.Action(nameof(ExternalLoginCallback), "Account", new { returnUrl });
+        var properties = _signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl);
+        return Challenge(properties, provider);
+    }
+
+    [AllowAnonymous]
+    public async Task<IActionResult> ExternalLoginCallback(string? returnUrl = null, string? remoteError = null)
+    {
+        if (remoteError != null)
+        {
+            return RedirectToAction(nameof(Login));
+        }
+
+        var info = await _signInManager.GetExternalLoginInfoAsync();
+        if (info == null)
+        {
+            return RedirectToAction(nameof(Login));
+        }
+
+        // ลอง sign in ด้วย external login ก่อน
+        var signInResult = await _signInManager.ExternalLoginSignInAsync(
+            info.LoginProvider,
+            info.ProviderKey,
+            isPersistent: false);
+
+        if (signInResult.Succeeded)
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+        // ถ้าไม่มี account → เอา email จาก Google
+        var email = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Email);
+
+        if (email == null)
+            return RedirectToAction(nameof(Login));
+
+        // เช็คว่ามี user ด้วย email นี้ไหม
+        var user = await _userManager.FindByEmailAsync(email);
+
+        if (user == null)
+        {
+            // สร้าง user ใหม่ (auto register)
+            user = new ApplicationUser
+            {
+                UserName = email,
+                Email = email
+            };
+
+            var createResult = await _userManager.CreateAsync(user);
+            if (!createResult.Succeeded)
+                return RedirectToAction(nameof(Login));
+        }
+
+        // ผูก Google เข้ากับ account
+        await _userManager.AddLoginAsync(user, info);
+
+        await _signInManager.SignInAsync(user, isPersistent: false);
+
+        return RedirectToAction("Index", "Home");
     }
 
 }
