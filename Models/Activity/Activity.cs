@@ -10,7 +10,7 @@ public class Activity
     public required string Place { get; set; }
     public DateOnly CloseDate { get; set; }
     public List<string>? Question { get; set; }
-    public required string Description { get; set; }
+    public string? Description { get; set; }
     public string? Status { get; set; } // Open / Closed
     public string? CoverImageUrl  { get; set; }
     public Boolean optionCloseByMax {get;set; }
