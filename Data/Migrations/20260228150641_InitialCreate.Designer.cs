@@ -13,11 +13,7 @@ using WebApp_Meow_MeetNewFriends.Data;
 namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-<<<<<<<< HEAD:Data/Migrations/20260226091035_InitialCreate.Designer.cs
-    [Migration("20260226091035_InitialCreate")]
-========
     [Migration("20260228150641_InitialCreate")]
->>>>>>>> 21b4314879900fa13bb80e89e44b43997b6907dc:Data/Migrations/20260228150641_InitialCreate.Designer.cs
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -59,10 +55,12 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("MaxParticipants")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MinAge")
                         .HasColumnType("integer");
 
                     b.Property<string>("Name")
