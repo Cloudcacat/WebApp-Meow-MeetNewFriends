@@ -42,5 +42,16 @@ public class ApplicationDbContext
             .WithMany(a => a.Participants)
             .HasForeignKey(p => p.ActivityId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Notification>()
+            .HasOne(n => n.ApplicationUser)
+            .WithMany(u => u.Notifications)
+            .HasForeignKey(n => n.ApplicationUserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Notification>()
+            .HasOne(n => n.Activity)
+            .WithMany()
+            .HasForeignKey(n => n.ActivityId);
     }
 }
