@@ -97,11 +97,8 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     Description = table.Column<string>(type: "text", nullable: true),
                     Status = table.Column<string>(type: "text", nullable: true),
                     CoverImageUrl = table.Column<string>(type: "text", nullable: true),
-<<<<<<<< HEAD:Data/Migrations/20260228144756_InitialCreate.cs
                     Timestamp = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-========
                     optionCloseByMax = table.Column<bool>(type: "boolean", nullable: false),
->>>>>>>> 42ab0b466f7fbf856470aa64563846e1b18111d7:Data/Migrations/20260227030001_InitialCreate.cs
                     ApplicationUserId = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>

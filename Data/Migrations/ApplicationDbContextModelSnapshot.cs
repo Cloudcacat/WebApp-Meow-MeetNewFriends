@@ -74,11 +74,11 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     b.Property<string>("Status")
                         .HasColumnType("text");
 
-                    b.Property<bool>("optionCloseByMax")
-                        .HasColumnType("boolean");
-
                     b.Property<DateTime>("Timestamp")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("optionCloseByMax")
+                        .HasColumnType("boolean");
 
                     b.HasKey("Id");
 
