@@ -13,7 +13,11 @@ using WebApp_Meow_MeetNewFriends.Data;
 namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
+<<<<<<<< HEAD:Data/Migrations/20260228144756_InitialCreate.Designer.cs
     [Migration("20260228144756_InitialCreate")]
+========
+    [Migration("20260227030001_InitialCreate")]
+>>>>>>>> 42ab0b466f7fbf856470aa64563846e1b18111d7:Data/Migrations/20260227030001_InitialCreate.Designer.cs
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -55,10 +59,12 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("MaxParticipants")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("MinAge")
                         .HasColumnType("integer");
 
                     b.Property<string>("Name")
@@ -75,8 +81,13 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     b.Property<string>("Status")
                         .HasColumnType("text");
 
+<<<<<<<< HEAD:Data/Migrations/20260228144756_InitialCreate.Designer.cs
                     b.Property<DateTime>("Timestamp")
                         .HasColumnType("timestamp with time zone");
+========
+                    b.Property<bool>("optionCloseByMax")
+                        .HasColumnType("boolean");
+>>>>>>>> 42ab0b466f7fbf856470aa64563846e1b18111d7:Data/Migrations/20260227030001_InitialCreate.Designer.cs
 
                     b.HasKey("Id");
 
