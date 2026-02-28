@@ -106,6 +106,17 @@ input::-webkit-credentials-auto-fill-button {
     margin-top: 0.3rem;
 }
 
+.field-error ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.field-error ul li {
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
 .forgot-link {
     display: block;
     text-align: right;
