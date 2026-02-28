@@ -104,6 +104,7 @@
   .label {
     color: var(--primary-text-header);
     font-weight: 500;
+    text-decoration: none;
   }
     
   .tag {
@@ -211,13 +212,18 @@
   }
   
   .toggle-replies, .toggle-more, .edit-icon, .avatar, .detail .label {
-    /* font-size: 0.85rem; */
     cursor: pointer;
     align-self: flex-start;
+    text-decoration: none;
   }
+
+  .detail a {
+    text-decoration: none;
+    color: inherit; 
+} 
   
   .replies {
-    margin-left: 48px; /* เยื้องจาก avatar */
+    margin-left: 48px;
     margin-top: 6px;
   }
   

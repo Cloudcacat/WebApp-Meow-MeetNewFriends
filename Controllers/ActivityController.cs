@@ -75,7 +75,6 @@ public class ActivityController : Controller
         if (activity == null) return NotFound();
 
         bool hasQuestions = activity.Question != null && activity.Question.Any();
-        bool isInstanceJoined = activity.Status == "InstanceJoined";
 
         if (hasQuestions)
         {
@@ -88,7 +87,6 @@ public class ActivityController : Controller
                 ActivityId = activityId,
                 Activity = activity,
                 UserId = currentUserId,
-                User = await _context.Users.FindAsync(currentUserId)!,
                 JoinedAt = DateTime.UtcNow,
                 Status = "Pending"
             };
@@ -99,14 +97,14 @@ public class ActivityController : Controller
             return RedirectToAction("Detail", new { id = activityId });
         }
         // for instance join
-        else if (isInstanceJoined)
+        else if (activity.optionCloseByMax && activity.Participants != null && activity.Participants.Count < activity.MaxParticipants)
         {
             var newParticipant = new Participant
             {
                 ActivityId = activityId,
                 Activity = activity,
                 UserId = currentUserId,
-                User = await _context.Users.FindAsync(currentUserId)!,
+                // User = await _context.Users.FindAsync(currentUserId)!,
                 JoinedAt = DateTime.UtcNow,
                 Status = "Approved"
             };
@@ -122,6 +120,22 @@ public class ActivityController : Controller
             TempData["ErrorMessage"] = "Unable to join the activity.";
             return RedirectToAction("Detail", new { id = activityId });
         }
+    }
+    
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Leave(int activityId)
+    {
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var participant = await _context.Participants
+            .FirstOrDefaultAsync(p => p.ActivityId == activityId && p.UserId == currentUserId);
+
+        _context.Participants.Remove(participant);
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction("Detail", new { id = activityId });
     }
 
     [HttpGet]
@@ -140,9 +154,19 @@ public class ActivityController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> CloseSignUp(int ActivityId)
     {
-        TempData["Closed"] = true;
+        var activity = await _context.Activities.FindAsync(ActivityId);
+
+        if (activity == null)
+        {
+            return NotFound();
+        }
+
+        activity.Status = "Closed";
+        await _context.SaveChangesAsync();
+
         return RedirectToAction("Detail", new { id = ActivityId });
     }
 }

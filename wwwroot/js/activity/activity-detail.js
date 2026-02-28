@@ -63,7 +63,7 @@ document.addEventListener('click', async function (e) {
             const nameElement = btn.closest('.detail').querySelector('.username-text');
             if (nameElement) {
                 const username = nameElement.innerText.trim();
-                tagPrefix = `@@${username} `; 
+                tagPrefix = `@${username} `; 
             }
         }
 

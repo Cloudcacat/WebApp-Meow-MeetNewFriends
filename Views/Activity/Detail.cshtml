@@ -132,9 +132,9 @@
     {
         <div class="comment-item" data-comment-id="@comment.Id">
             <div class="comment-box">
-                <img src="@(comment.ProfilePicture ?? "/images/default.png")" class="avatar" />
+                <a asp-controller="Home" asp-action="Index"><img src="@(comment.ProfilePicture ?? "/images/default.png")" class="avatar" /></a>
                 <div class="detail">
-                    <a asp-controller="Profile" asp-action="Index"></a><p class="label">@comment.UserName</p>
+                    <a asp-controller="Home" asp-action="Index"><p class="label">@comment.UserName</p></a>
                     <p>@comment.Content</p>
 
                     <p class="label reply-btn">Reply</p>
@@ -182,9 +182,9 @@
     {
         @if (isJoined && !isClosed)
         {
-            <form method="post" asp-action="Leave" asp-controller="Activity" onsubmit="return confirm('คุณแน่ใจหรือไม่ที่จะยกเลิกการเข้าร่วมกิจกรรมนี้?');">
+            <form method="post" asp-action="Leave" asp-controller="Activity">
                 @Html.AntiForgeryToken()
-                <input type="hidden" name="ActivityId" value="@Model.Activity.Id" />
+                <input type="hidden" name="activityId" value="@Model.Activity.Id" />
                 <partial name="Components/_Button" model='("Leave", "btn-white", (string?)null, "submit")' />
             </form>
         }
