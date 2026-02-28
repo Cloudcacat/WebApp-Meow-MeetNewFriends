@@ -9,6 +9,7 @@ obj/
 
 *.log
 .env 
+*.env
 
 appsettings.Development.json
 appsettings.*.json
