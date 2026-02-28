@@ -16,6 +16,7 @@ public class ApplicationDbContext
     public DbSet<Participant> Participants { get; set; }
     public DbSet<Comment> Comments { get; set; }
     public DbSet<Reply> Replies { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
