@@ -18,13 +18,16 @@ public class FeedController : Controller
         _context = context;
         _userManager = userManager;
     }
-    [Authorize]
+
+    /// [Authorize]
+
     public async Task<IActionResult> Index()
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);
         var activities = await _context.Activities
             .Include(a => a.Creator)
-            .Include(a => a.Participants) 
+            .Include(a => a.Participants)
+            .OrderByDescending(c => c.Timestamp)
             .ToListAsync();
 
         var model = activities.Select(a => new ActivityCardModel
@@ -49,6 +52,7 @@ public class FeedController : Controller
         var activities = await _context.Activities
             .Include(a => a.Creator)
             .Include(a => a.Participants) 
+            .OrderByDescending(c => c.Timestamp)
             .ToListAsync();
         var activityCards = await Task.WhenAll(
     activities.Select(async a => new ActivityCardModel
@@ -98,6 +102,7 @@ public class FeedController : Controller
         var activities = await _context.Activities
             .Include(a => a.Creator)
             .Include(a => a.Participants) 
+            .OrderByDescending(c => c.Timestamp)
             .ToListAsync();
         var activityCards = await Task.WhenAll(
             activities.Select(async a => new ActivityCardModel

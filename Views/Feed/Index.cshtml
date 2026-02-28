@@ -55,6 +55,8 @@
             <h3 style="margin:0.5rem 0 0.5rem 0;">Filter Activity</h3>
             <div class="categorySelect" id="categorySelect">
                 <div class="checkbox-wrapper-46">
+                    <partial name="_Popupcheckbox" model='"sort by activity date"' />
+                    <partial name="_Popupcheckbox" model='"sort by closed sign-up date"' />
                     @foreach (dynamic item in category_list)
                     {
                         <partial name="_Popupcheckbox" model="(item)" />

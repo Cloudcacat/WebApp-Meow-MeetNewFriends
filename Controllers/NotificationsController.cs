@@ -3,10 +3,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using WebApp_Meow_MeetNewFriends.Models;
 using WebApp_Meow_MeetNewFriends.Data;
-
+using Microsoft.EntityFrameworkCore;
 namespace WebApp_Meow_MeetNewFriends.Controllers;
 
 using Microsoft.EntityFrameworkCore;
+using SQLitePCL;
 
 public class NotificationsController : Controller
 {
@@ -21,33 +22,20 @@ public class NotificationsController : Controller
     public async Task<IActionResult> Index()
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);
-        var activities = await _context.Activities
-    .Include(a => a.Creator)
-    .Include(a => a.Participants)
-    .Where(a => a.CreatorId == user.Id || a.Participants.Any(p => p.UserId == user.Id))
-    .ToListAsync();
-
-        if (!activities.Any())
-        {
-            return View("blank");
-        }
-
-        var model =
-       await Task.WhenAll(
-    activities.Select(async a => new NotifycardModel
-    {
-        ApplicationUser = await _userManager.FindByIdAsync(a.CreatorId),
-        Creator = a.Creator,
-        Participants = a.Participants.FirstOrDefault(p => p.UserId == user.Id),
-        Activity = a
-    })
-                                                );
-
-        return View(new NotifyModel
+        var notifications = await _context.Notifications
+            ///.Include(n => n.Activity)
+            ///.Where(n => n.UserId == user.Id)
+            .ToListAsync();
+        var model = await Task.WhenAll(notifications.Select(async a => new NotifyModel
         {
             User = user,
-            NotifycardModel = model.ToList()
-        });
+            UnreadNotifications = notifications.Where(n => n.StatusRead == false).OrderByDescending(c => c.Timestamp) ,
+            ReadNotifications = notifications.Where(n => n.StatusRead == true).OrderByDescending(c => c.Timestamp)
+        }));
+        
+
+        return View(model);
+
     }
 
 }

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using WebApp_Meow_MeetNewFriends.Models;
 using WebApp_Meow_MeetNewFriends.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
 namespace WebApp_Meow_MeetNewFriends.Controllers;
 
 public class ProfileController : Controller
@@ -54,18 +54,8 @@ public class ProfileController : Controller
 
         var activities = await FilteredActivities(type, user);
 
-        var model = activities.Select(a => new ActivityCardModel
-        {
 
-            ApplicationUser = a.Creator,
-            Activity = a
-        }).ToList();
-
-        return PartialView("_ActivityFilter", new ViewUserModelActivity
-        {
-            User = user,
-            ActivityCardModel = model
-        });
+        return PartialView("_ActivityFilter", activities);
     }
     public async Task<ViewUserModelActivity> FilteredActivities(string type, ApplicationUser user)
     {

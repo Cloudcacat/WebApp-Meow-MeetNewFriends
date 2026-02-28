@@ -32,6 +32,13 @@ button {
     flex: 0 0 25%;
     display: flex;
     justify-content: center;
+    align-content: center; 
+}
+
+.profile-pic a{
+    display: flex;
+    justify-content: center;
+    align-content: center; 
 }
 
 .profile-pic img{
