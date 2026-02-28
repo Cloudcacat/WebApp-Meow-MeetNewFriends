@@ -1,8 +1,67 @@
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+    margin: auto;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.register-container .auth-card {
+    width: 50%;
+    min-width: 320px;
+    max-width: 680px;
+    height: auto;
+    text-align: left;
+    margin: auto;
+}
+
+.register-container h1 {
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--primary-text);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.next-button {
+    width: auto;
+    padding: 0.75rem 2.5rem;
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem 3rem;
+    box-shadow: 0 4px 24px rgba(108, 78, 217, 0.08);
+    box-sizing: border-box;
+}
+
+.auth-button {
+    display: inline-block;
+    font-size: 1em;
+    font-weight: 700;
+    color: #fff;
+    background-color: var(--primary-default);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.auth-button:hover {
+    background-color: var(--primary-darker);
+    transform: translateY(-1px);
+}
+
 .drop-zone {
     border: 2px dashed var(--primary-lighter);
     border-radius: 12px;
-    padding: 2rem;
-    min-height: 200px;
+    height: 44vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -49,7 +108,12 @@
     align-items: center;
     justify-content: center;
     width: 100%;
+}
+
+.preview-wrapper {
     position: relative;
+    display: inline-flex;
+    width: fit-content;
 }
 
 .preview-image {
@@ -57,12 +121,13 @@
     height: 150px;
     border-radius: 50%;
     object-fit: cover;
+    display: block;
 }
 
 .remove-image {
     position: absolute;
-    top: -10px;
-    right: -10px;
+    top: 1rem;
+    right: 1rem;
     background: var(--primary-default);
     color: #fff;
     border: none;
@@ -74,6 +139,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 10;
 }
 
 .form-actions-spread {
@@ -94,6 +160,51 @@
     transition: background 0.2s;
 }
 
+.field-error {
+    display: block;
+    color: var(--error-default);
+    margin-top: 0.3rem;
+}
+
 .back-button:hover {
     background: var(--primary-subtle);
+}
+
+@media (max-width: 992px) {
+
+    .form-row,
+    .form-row-three {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .auth-card {
+        padding: 1.5rem 2rem;
+        width: 100%;
+        max-width: 600px;
+        min-width: 320px;
+    }
+
+    .auth-button {
+        width: 100%;
+        padding: 0.75rem;
+    }
+
+    .drop-zone {
+        height: 28vh;
+    }
+
+    .form-actions-spread {
+        flex-direction: column;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .back-button {
+        width: 100%;
+        padding: 0.75rem;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
 }
