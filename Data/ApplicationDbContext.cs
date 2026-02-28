@@ -16,6 +16,7 @@ public class ApplicationDbContext
     public DbSet<Participant> Participants { get; set; }
     public DbSet<Comment> Comments { get; set; }
     public DbSet<Reply> Replies { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -41,5 +42,16 @@ public class ApplicationDbContext
             .WithMany(a => a.Participants)
             .HasForeignKey(p => p.ActivityId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Notification>()
+            .HasOne(n => n.ApplicationUser)
+            .WithMany(u => u.Notifications)
+            .HasForeignKey(n => n.ApplicationUserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Notification>()
+            .HasOne(n => n.Activity)
+            .WithMany()
+            .HasForeignKey(n => n.ActivityId);
     }
 }

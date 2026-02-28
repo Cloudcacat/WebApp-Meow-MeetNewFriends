@@ -8,11 +8,11 @@
 
 <div class="register-container">
     <div class="auth-card">
-        <h1>Register</h1>
+        <h1>Upload profile</h1>
 
         <form asp-action="UploadProfileImage" method="post" enctype="multipart/form-data">
             <div class="form-group">
-                <label>Upload your profile picture</label>
+                <h3>Upload your profile picture</h3>
                 <div class="drop-zone" id="dropZone">
                     <input type="file" name="file" id="fileInput" accept="image/png, image/jpeg" hidden />
                     
@@ -29,8 +29,10 @@
                 </div>
             </div>
 
+            <div asp-validation-summary="All" class="field-error"></div>
+
             <div class="form-actions-spread">
-                <a asp-action="Register" class="back-button">Back</a>
+                <a asp-action="javascript:history.back()" class="back-button">Back</a>
                 <button type="submit" class="auth-button next-button">Done</button>
             </div>
         </form>
