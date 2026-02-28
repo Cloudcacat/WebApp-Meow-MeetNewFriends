@@ -1,20 +1,34 @@
-$(document).ready(function () {
-    loadActivity('Myactivity', $(".filter-tag").first()[0]);
-});
 
-function loadActivity(action, el) {
-    // Set selected
-    $(".filter-tag").removeClass("selected");
-    $(el).addClass("selected");
+document.addEventListener("DOMContentLoaded", function () {
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type")?? 'Myactivity';
+    const tag = document.getElementById(type);
 
-    $.ajax({
-        url: "/Profile/" + action,
-        type: "GET",
-        success: function (result) {
-            $(".feed-post").html(result);
-        },
-        error: function () {
-            alert("Error loading data");
-        }
+    loadActivity(type, tag);
+    
+
+})
+function loadActivity(action, element) {
+
+    document.querySelectorAll(".filter-tag").forEach(function (tag) {
+        tag.classList.remove("selected");
     });
+
+    if (element) (element).classList.add("selected");
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "/Profile/LoadActivities?type=" + action, true);
+    xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                document.querySelector(".feed-post").innerHTML = xhr.responseText;
+                window.history.pushState({}, "", "/Profile?type=" + action);
+            }
+            else {
+                alert("Error loading data");
+            }
+        }
+
+    };
+    xhr.send();
 }
+

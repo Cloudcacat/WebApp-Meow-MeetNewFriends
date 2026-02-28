@@ -18,25 +18,22 @@ public class FeedController : Controller
         _context = context;
         _userManager = userManager;
     }
-[Authorize]
+    [Authorize]
     public async Task<IActionResult> Index()
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);
         var activities = await _context.Activities
             .Include(a => a.Creator)
+            .Include(a => a.Participants) 
             .ToListAsync();
 
         var model = activities.Select(a => new ActivityCardModel
         {
-            ApplicationUser = a.Creator,
+            Creator = a.Creator,
             Activity = a,
 
         }).ToList();
 
-        foreach (var activity in activities)
-        {
-            Console.WriteLine(activity.ActivityDate);
-        }
         var ViewModel = new ViewUserModelActivity
         {
             User = user,
@@ -51,19 +48,25 @@ public class FeedController : Controller
         var user = await _userManager.GetUserAsync(HttpContext.User);
         var activities = await _context.Activities
             .Include(a => a.Creator)
+            .Include(a => a.Participants) 
             .ToListAsync();
+        var activityCards = await Task.WhenAll(
+    activities.Select(async a => new ActivityCardModel
+    {
+        Creator = await _userManager.FindByIdAsync(a.CreatorId),
+        Activity = a
+    })
+                                                );
+
         if (category != null)
         {
             if (!category.Any())
             {
+
                 return PartialView("_ActivityFilter", new ViewUserModelActivity
                 {
                     User = user,
-                    ActivityCardModel = activities.Select(a => new ActivityCardModel
-                    {
-                        ApplicationUser = a.Creator,
-                        Activity = a
-                    }).ToList()
+                    ActivityCardModel = activityCards.ToList()
                 });
             }
             else
@@ -74,53 +77,64 @@ public class FeedController : Controller
             }
         }
 
-        var model = activities.Select(a => new ActivityCardModel
-        {
-            ApplicationUser = a.Creator,
-            Activity = a
-        }).ToList();
+        var model = await Task.WhenAll(
+    activities.Select(async a => new ActivityCardModel
+    {
+        Creator = await _userManager.FindByIdAsync(a.CreatorId),
+        Activity = a
+    })
+                                                );
         return PartialView("_ActivityFilter", new ViewUserModelActivity
         {
             User = user,
-            ActivityCardModel = model
+            ActivityCardModel = model.ToList()
         });
 
     }
     public async Task<IActionResult> Search(String search_input)
     {
+
         var user = await _userManager.GetUserAsync(HttpContext.User);
         var activities = await _context.Activities
             .Include(a => a.Creator)
+            .Include(a => a.Participants) 
             .ToListAsync();
+        var activityCards = await Task.WhenAll(
+            activities.Select(async a => new ActivityCardModel
+            {
+                Creator = await _userManager.FindByIdAsync(a.CreatorId),
+                Activity = a
+            })
+                                        );
         if (search_input == null)
         {
             return PartialView("_ActivityFilter", new ViewUserModelActivity
             {
                 User = user,
-                ActivityCardModel = activities.Select(a => new ActivityCardModel
-                {
-                    ApplicationUser = a.Creator,
-                    Activity = a
-                }).ToList()
+                ActivityCardModel = activityCards.ToList()
             });
         }
         else
         {
             search_input = search_input.ToLower();
             activities = activities
-            .Where(a => a.Name.ToLower().Contains(search_input) ||
-                   a.Description.ToLower().Contains(search_input))
+.Where(a =>
+    a.Name.ToLower().Contains(search_input) ||
+    (a.Description != null && a.Description.ToLower().Contains(search_input))
+)
             .ToList();
         }
-        var model = activities.Select(a => new ActivityCardModel
-        {
-            ApplicationUser = a.Creator,
-            Activity = a
-        }).ToList();
+        var model = await Task.WhenAll(
+    activities.Select(async a => new ActivityCardModel
+    {
+        Creator = await _userManager.FindByIdAsync(a.CreatorId),
+        Activity = a
+    })
+                                                );
         return PartialView("_ActivityFilter", new ViewUserModelActivity
         {
             User = user,
-            ActivityCardModel = model
+            ActivityCardModel = model.ToList()
         });
 
     }

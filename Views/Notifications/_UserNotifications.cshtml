@@ -1,0 +1,6 @@
+@model NotifyModel
+
+@foreach (var item in Model.NotifycardModel)
+{
+    <partial name="_NotificationCard" model="item" />
+}

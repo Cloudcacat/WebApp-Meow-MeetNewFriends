@@ -59,10 +59,12 @@
 }
 
 .left-detail img {
-    width: auto;
-    max-width: 70%;
+    width: 7rem; 
+    height: auto;
     object-fit: contain;
-    margin: 1.2rem 0 0 2rem;
+    padding: 1.2rem 0 2rem 2rem;
+    align-self: center;
+    
 }
 
 .status {

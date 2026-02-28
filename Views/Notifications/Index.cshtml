@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Notification Page";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="~/css/notification/index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
+}
+
+<div class="page">
+    <div class="header">
+        <h1>Notifications</h1>
+    </div>
+    <div class="feed-post">
+        <partial name="_UserNotifications" />
+    </div>
+</div>

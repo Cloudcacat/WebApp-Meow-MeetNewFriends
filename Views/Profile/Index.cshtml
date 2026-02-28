@@ -10,8 +10,7 @@
     rel="stylesheet">
     <link rel="stylesheet" href="~/css/profile/index.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
-    <script type="text/javascript" src="/js/useractivity.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 }
 
 <div class="page">
@@ -21,12 +20,14 @@
         </div>
     </div>
     <div class="filter">
-    <button class="filter-tag selected" onclick="loadActivity('Myactivity', this)">My Activity</button>
-    <button class="filter-tag" onclick="loadActivity('Othersactivity', this)">Other's Activity</button>
-</div>
+        <button class="filter-tag" id="Myactivity" onclick="loadActivity('Myactivity', this)">My
+            Activity</button>
+            <button class="filter-tag" id="Othersactivity" onclick="loadActivity('Othersactivity', this)">Other's
+                Activity</button>
+                <script type="text/javascript" src="/js/useractivity.js"></script>
+            </div>
 
-<div class="feed-post" id="feed-post">
-    <partial name="_ActivityFilter" />
-</div>
+            <div class="feed-post" id="feed-post">
+            </div>
 
-</div>
+        </div>

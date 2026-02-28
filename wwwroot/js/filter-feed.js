@@ -1,5 +1,5 @@
 function openPopup() {
-    document.getElementById("filterPopup").style.display = "block";
+    document.getElementById("filterPopup").style.display = "flex";
 }
 
 function closePopup() {
@@ -19,7 +19,6 @@ function applyFilter(categories) {
     });
 
     xhr.open("GET", "/Feed/Filter?" + params, true);
-
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4) {
             if (xhr.status === 200) {
@@ -64,32 +63,28 @@ function applyFilter(categories) {
 
     xhr.send();
 }
+document.addEventListener("DOMContentLoaded", function () {
 
-document.getElementById("applyFilter").addEventListener("click", function () {
-
-    var categories = [];
-
-    document.querySelectorAll("#categorySelect input:checked").forEach(function (input) {
-        categories.push(input.value);
+    document.getElementById("applyFilter").addEventListener("click", function () {
+        var categories = [];
+        document.querySelectorAll("#categorySelect input:checked").forEach(function (input) {
+            categories.push(input.value);
+        });
+        applyFilter(categories);
     });
 
-    applyFilter(categories);
-});
+    document.querySelectorAll(".filter-tag").forEach(function (tag) {
+        tag.addEventListener("click", function (e) {
+            e.preventDefault();
+            this.classList.toggle("selected");
 
-document.querySelectorAll(".filter-tag").forEach(function (tag) {
+            var categories = [];
+            document.querySelectorAll(".filter-tag.selected").forEach(function (selectedTag) {
+                categories.push(selectedTag.dataset.category);
+            });
 
-    tag.addEventListener("click", function (e) {
-        e.preventDefault();
-
-        this.classList.toggle("selected");
-
-        var categories = [];
-
-        document.querySelectorAll(".filter-tag.selected").forEach(function (selectedTag) {
-            categories.push(selectedTag.dataset.category);
+            applyFilter(categories);
         });
-
-        applyFilter(categories);
     });
 
 });

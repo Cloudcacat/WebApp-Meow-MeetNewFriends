@@ -1,10 +1,7 @@
 .page {
     margin: 0 auto;
-    /* ← replace 0 10em */
-    padding: 0 1.5rem;
-    /* ← use padding instead */
+    padding: 5.5rem 1.5rem 0 1.5rem;
     max-width: 1440px;
-    /* ← optional max width */
     gap: 1rem;
     display: flex;
     flex-direction: column;
@@ -43,10 +40,15 @@
     margin: 0 0 2rem 0;
 }
 
-.notify-msg {
-    color: green
+.notify-approved {
+    color: green;
 }
-
+.notify-rejected {
+    color: red;
+}
+.notify-pending {
+    color: #f7c00f;
+}
 .event-header-noti {
     margin: 2rem 0 0 0;
 }

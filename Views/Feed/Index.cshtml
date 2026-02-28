@@ -24,9 +24,7 @@
     <link rel="stylesheet" href="~/css/feed/feed.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/feed/category_tag.css" asp-append-version="true" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     
-    <script type="text/javascript" src="/js/search.js"></script>
 }
 
 <div class="page">
@@ -49,6 +47,7 @@
         <div class="search-div">
             <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
             <input class="search-bar" type="search" id="search-input" name="search-input" placeholder="Search...">
+            <script type="text/javascript" src="~/js/search.js"></script>
         </div>
     </div>
     <div id="filterPopup" class="popup-overlay" style="display:none;">
@@ -66,12 +65,12 @@
         <div style="margin-top:15px;">
             <button class="popupbutton" id="applyFilter">Apply</button>
             <button class="popupbutton" onclick="closePopup()">Cancel</button>
-            <script type="text/javascript" src="/js/filter-feed.js"></script>
+            <script type="text/javascript" src="~/js/filter-feed.js"></script>
         </div>
 
     </div>
     <div class="filter">
-        <script type="text/javascript" src="/js/filter-button.js"></script>
+        <script type="text/javascript" src="~/js/filter-button.js"></script>
         @foreach (dynamic item in category_list)
         {
             <partial name="_Filterbutton" model="(item)" />

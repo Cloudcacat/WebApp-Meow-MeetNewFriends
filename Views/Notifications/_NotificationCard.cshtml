@@ -1,0 +1,37 @@
+@model NotifycardModel
+<div class="card-post">
+    <div class="left-detail-noti">
+        <img src="~/assets/image/HBB7efQbEAAGkGv.jpg" alt="post-pic" />
+    </div>
+    <div class="middle-detail">
+        <h2 class="event-header">@Model.Activity?.Name</h2>
+        <div class="description">
+            <p class="creator">by @Model.Creator?.UserName</p>
+            @if(@Model.Participants != null) {
+                <div class="notify">
+                <p>Notify:</p>
+                @if(@Model.Participants?.Status == "Approved"){
+                    <p class="notify-approved" >@Model.Participants?.Status</p>
+                }
+                else @if(@Model.Participants?.Status == "Rejected"){
+                    <p class="notify-rejected" >@Model.Participants?.Status</p>
+                }
+                else @if(@Model.Participants?.Status == "Pending"){
+                    <p class="notify-pending" >@Model.Participants?.Status</p>
+                }
+            </div>
+            }
+            else if(@Model.Creator?.Id == @Model.ApplicationUser?.Id) {
+                <div class="notify">
+                <p>Notify:</p>
+                <p class="notify-msg">@Model.Activity?.Status</p>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="right-detail-noti">
+        <div class="see-detail">
+            <a href="/Home" class="see-detail-text">see details</a> @*link ไป detail*@
+        </div>
+    </div>
+</div>

@@ -17,6 +17,7 @@
 .profile-card {
     display: flex;
     padding: 2rem;
+    padding-left:0;
     border-radius: 20px;
     background: white;
     box-sizing: border-box;
@@ -29,12 +30,15 @@ button {
 
 .profile-pic {
     flex: 0 0 25%;
+    display: flex;
+    justify-content: center;
 }
 
 .profile-pic img {
     width: auto;
     max-width: 50%;
     height: auto;
+    align-self: center;  
 }
 
 .profile-detail {
@@ -66,6 +70,7 @@ button {
     margin: 0 1rem 0 0;
 }
 
+
 .logout{
     margin-right:0.75rem;
     background-color: rgb(255, 255, 255);
@@ -79,11 +84,17 @@ button {
 
 .logout p{
     font-size: large;
+    cursor: pointer;
 }
 .username-header {
     display: flex;
     flex-direction: row;
     gap: 1.5rem;
+
+}
+
+.username-header svg{
+    width: 2.5rem;
 }
 
 .header {
@@ -149,9 +160,10 @@ button {
         padding: 1rem;
     }
     .editlogoutdiv {
-        gap:1rem;
+        margin:0;
+        gap:2rem;
         flex-direction: column;
-         flex: 1 1 100%;
+        flex: 1 1 100%;
     }
     .profile-pic,
     .profile-detail,
@@ -161,11 +173,18 @@ button {
         flex: 1 1 100%;
     }
 
+    .profile-pic{
+        margin:1rem 0;
+    }
     .profile-edit {
         flex-direction: row;
         justify-content: flex-end;
+        
     }
 
+    .profile-detail{
+        padding:1rem 1rem;
+    }
     .user-tag {
         align-self: flex-start;
         flex-wrap: wrap;
