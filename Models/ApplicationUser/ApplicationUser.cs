@@ -10,4 +10,5 @@ public class ApplicationUser : IdentityUser
     public ICollection<string>? Interests { get; set; }
     public ICollection<Activity>? CreatedActivities { get; set; } // created activities
     public ICollection<Activity>? ParticipationActivities  { get; set; } // activities joined
+    public ICollection<Notification>? Notifications { get; set; } 
 }
