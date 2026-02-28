@@ -13,7 +13,7 @@ using WebApp_Meow_MeetNewFriends.Data;
 namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260228150641_InitialCreate")]
+    [Migration("20260228182935_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -364,6 +364,8 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ActivityId");
+
                     b.HasIndex("ApplicationUserId");
 
                     b.ToTable("Notifications");
@@ -521,11 +523,21 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 
             modelBuilder.Entity("Notification", b =>
                 {
-                    b.HasOne("ApplicationUser", null)
+                    b.HasOne("Activity", "Activity")
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ApplicationUser", "ApplicationUser")
                         .WithMany("Notifications")
                         .HasForeignKey("ApplicationUserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Activity");
+
+                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("Participant", b =>
