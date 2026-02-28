@@ -11,13 +11,8 @@ public class Activity
     public DateOnly CloseDate { get; set; }
     public int MinAge { get; set; }
     public List<string>? Question { get; set; }
-<<<<<<< HEAD
-    public required string Description { get; set; }
-    public string? Status { get; set; } 
-=======
     public string? Description { get; set; }
-    public string? Status { get; set; } // Open / Closed
->>>>>>> afc83d25b8b85592a2dbdbffce2c76d6b5919199
+    public string? Status { get; set; } 
     public string? CoverImageUrl  { get; set; }
     public Boolean optionCloseByMax {get;set; }
     public ICollection<Participant>? Participants { get; set; }
