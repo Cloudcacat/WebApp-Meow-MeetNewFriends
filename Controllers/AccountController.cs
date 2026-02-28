@@ -96,15 +96,26 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> UploadProfileImage(IFormFile file)
     {
-        if (file == null)
-            return Content("No file selected");
-
-        var imageUrl = await _s3Service.UploadFileAsync(file, "user-profile");
-
         var user = await _userManager.GetUserAsync(User);
 
         if (user == null)
-            return Unauthorized();
+            return RedirectToAction("Index", "Home");
+
+        if (file == null)
+            return View("UploadProfileImage");
+
+        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+        var allowedContentTypes = new[] { "image/jpeg", "image/png" };
+
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+        if (!allowedExtensions.Contains(extension) || !allowedContentTypes.Contains(file.ContentType))
+        {
+            ModelState.AddModelError("file", "Only JPG and PNG files are allowed.");
+            return View("UploadProfileImage");
+        }
+
+        var imageUrl = await _s3Service.UploadFileAsync(file, "user-profile");
 
         user.ProfilePicture = imageUrl;
         await _userManager.UpdateAsync(user);

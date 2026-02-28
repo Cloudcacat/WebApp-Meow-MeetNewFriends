@@ -74,6 +74,9 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     b.Property<string>("Status")
                         .HasColumnType("text");
 
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<bool>("optionCloseByMax")
                         .HasColumnType("boolean");
 
@@ -331,6 +334,38 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Notification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ActivityId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ApplicationUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("StatusRead")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId");
+
+                    b.ToTable("Notifications");
+                });
+
             modelBuilder.Entity("Participant", b =>
                 {
                     b.Property<int>("Id")
@@ -481,6 +516,15 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Notification", b =>
+                {
+                    b.HasOne("ApplicationUser", null)
+                        .WithMany("Notifications")
+                        .HasForeignKey("ApplicationUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Participant", b =>
                 {
                     b.HasOne("Activity", "Activity")
@@ -529,6 +573,8 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
             modelBuilder.Entity("ApplicationUser", b =>
                 {
                     b.Navigation("CreatedActivities");
+
+                    b.Navigation("Notifications");
 
                     b.Navigation("ParticipationActivities");
                 });

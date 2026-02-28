@@ -14,6 +14,7 @@ public class Activity
     public string? Description { get; set; }
     public string? Status { get; set; } 
     public string? CoverImageUrl  { get; set; }
+    public DateTime Timestamp { get; set; } = DateTime.UtcNow;
     public Boolean optionCloseByMax {get;set; }
     public ICollection<Participant>? Participants { get; set; }
     public ICollection<Comment>? Comments { get; set; }

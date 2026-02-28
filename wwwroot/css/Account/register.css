@@ -169,7 +169,7 @@ input[type="password"]::-ms-clear {
     transform: translateY(-1px);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 992px) {
 
     .form-row,
     .form-row-three {
@@ -177,14 +177,39 @@ input[type="password"]::-ms-clear {
         gap:0px;
     }
 
-    .register-container .auth-card {
-        width: 100%;
-        max-width: 320px;
-        margin: auto;
+    .auth-container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
     }
 
     .auth-card {
-        padding: 1.5rem 2rem;
-        margin: 2rem;
+        padding: 1.5em 2em;
+        width: 100%;
+        max-width: 600px;
+        min-width: 320px;
+        box-sizing: border-box;
+    }
+
+    .auth-content {
+        margin: auto;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .auth-card h1 {
+        font-size: 2em;
+    }
+
+    .auth-subtitle {
+        font-size: 0.9em;
+    }
+
+    .auth-button {
+        width: 100%;
+        padding: 0.75rem;
+        justify-self: center;
     }
 }
