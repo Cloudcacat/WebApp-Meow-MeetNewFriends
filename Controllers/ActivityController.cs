@@ -63,19 +63,6 @@ public class ActivityController : Controller
         return View(vm);
     }
 
-    // --- หน้า AnswerQuestion (หน้าตอบคำถามเพื่อขอเข้าร่วม) ---
-    public async Task<IActionResult> AnswerQuestion(int? id)
-    {
-        if (id == null) return NotFound();
-
-        var activity = await _context.Activities
-            .FirstOrDefaultAsync(m => m.Id == id);
-
-        if (activity == null) return NotFound();
-
-        return View(activity);
-    }
-
     [HttpPost]
     [Authorize]
     public async Task<IActionResult> Join(int activityId)
@@ -87,20 +74,15 @@ public class ActivityController : Controller
 
         if (activity == null) return NotFound();
 
-        // ... (โค้ดเช็คว่าคนเต็มไหม / หมดเวลาหรือยัง / เคยเข้าร่วมหรือยัง) ...
-
-        // ==========================================
-        // ตรวจสอบว่า "มีคำถามที่ต้องตอบหรือไม่?"
-        // ==========================================
         bool hasQuestions = activity.Question != null && activity.Question.Any();
+        bool isInstanceJoined = activity.Status == "InstanceJoined";
 
         if (hasQuestions)
         {
             return RedirectToAction("AnswerQuestion", "Activity", new { id = activityId });
         }
-        else
+        else if (!hasQuestions)
         {
-            // ➡️ กรณีไม่มีคำถาม: บันทึกการเข้าร่วมทันที แล้วกลับไปหน้า Detail
             var newParticipant = new Participant
             {
                 ActivityId = activityId,
@@ -113,7 +95,31 @@ public class ActivityController : Controller
             _context.Participants.Add(newParticipant);
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "เข้าร่วมกิจกรรมสำเร็จ!";
+            TempData["SuccessMessage"] = "Wait For Approval!";
+            return RedirectToAction("Detail", new { id = activityId });
+        }
+        // for instance join
+        else if (isInstanceJoined)
+        {
+            var newParticipant = new Participant
+            {
+                ActivityId = activityId,
+                Activity = activity,
+                UserId = currentUserId,
+                User = await _context.Users.FindAsync(currentUserId)!,
+                JoinedAt = DateTime.UtcNow,
+                Status = "Approved"
+            };
+            _context.Participants.Add(newParticipant);
+            // _context.Activities
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "See U" + activity.ActivityDate.ToString("MM/dd/yyyy") + "!";
+            return RedirectToAction("Detail", new { id = activityId });
+        }
+        else
+        {
+            TempData["ErrorMessage"] = "Unable to join the activity.";
             return RedirectToAction("Detail", new { id = activityId });
         }
     }
@@ -122,14 +128,14 @@ public class ActivityController : Controller
     [Authorize]
     public async Task<IActionResult> AnswerQuestion(int id)
     {
+
         var activity = await _context.Activities
-            .FirstOrDefaultAsync(a => a.Id == id);
+            .Include(a => a.Creator)
+            .FirstOrDefaultAsync(m => m.Id == id);
 
         if (activity == null || activity.Question == null || !activity.Question.Any()) 
             return RedirectToAction("Detail", new { id = id });
 
-        // ส่งข้อมูลไปที่หน้า View ใหม่ (AnswerQuestion.cshtml)
-        // หน้า View นี้ก็เอา UI ส่วนบนของ Detail มาแปะ และใส่แท็ก <form> วนลูปคำถามด้านล่าง
         return View(activity); 
     }
 

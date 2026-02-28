@@ -22,9 +22,19 @@
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
 <section class="card">
-  <div class="owner-activity">
-    <img src="/assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
-  </div>
+    @{
+        var currentUserId = User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier);
+        bool isOwner = Model.Activity.Creator.UserName == Model.CurrentUserName; 
+        bool isJoined = Model.Activity.Participants != null && 
+                        ((IEnumerable<dynamic>)Model.Activity.Participants).Any(p => p.UserId == currentUserId);
+        bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now) || Model.Activity.Status == "Closed";
+    }
+    @if (isOwner)
+    {
+        <a asp-controller="Activity" asp-action="Edit" class="owner-activity">
+            <img src="/assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
+        </a>
+    }
   <div class="activity">
 
     <!-- LEFT -->
@@ -124,7 +134,7 @@
             <div class="comment-box">
                 <img src="@(comment.ProfilePicture ?? "/images/default.png")" class="avatar" />
                 <div class="detail">
-                    <p class="label">@comment.UserName</p>
+                    <a asp-controller="Profile" asp-action="Index"></a><p class="label">@comment.UserName</p>
                     <p>@comment.Content</p>
 
                     <p class="label reply-btn">Reply</p>
@@ -156,14 +166,6 @@
 
 <!-- Buttons -->
 <div class="actions">
-    @{
-        var currentUserId = User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier);
-        bool isOwner = Model.Activity.Creator.UserName == Model.CurrentUserName; 
-        bool isJoined = Model.Activity.Participants != null && 
-                        ((IEnumerable<dynamic>)Model.Activity.Participants).Any(p => p.UserId == currentUserId);
-        bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now);
-    }
-
     @if (isOwner)
     {
         @if (!isClosed) 

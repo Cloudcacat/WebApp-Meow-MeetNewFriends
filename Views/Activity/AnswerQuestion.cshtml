@@ -35,7 +35,7 @@
 
             <h2>@Model.Name</h2>
 
-            <p>by @Model.Creator hi</p>
+            <p>by @Model.Creator.UserName</p> 
 
             <span class="tag">@Model.Category</span>
 
@@ -83,24 +83,25 @@
   </div>
 </section>
 
-<!-- Comment -->
+<!-- Question -->
 <section class="card">
     <p class="label" style="font-weight: 1000;">Questions for Applicants</p>
     
     <!-- input box -->
-    <div class="comment-box">
-        <div class="detail">
-            <p class="label">What do you know about this activity?</p>
-            <input type="text" placeholder="Answer the question here" />
+    @foreach (var question in Model.Question)
+    {
+        <div class="comment-box">
+            <div class="detail">
+                <p class="label">@question</p>
+                <input type="text" placeholder="Answer the question here" />
+            </div>
         </div>
-    </div>
-
+    }
 </section>
 
 <!-- Buttons -->
 <div class="actions">
-    @* <partial name="Components/_Button" model='("Join", "btn-purple", Url.Action("AnswerQuestion","Event"), "")' /> *@
-    <a href="/Activity/AnswerQuestion" class="btn btn-purple">Submit</a>
+    <partial name="Components/_Button" model='("Submit", "btn-purple", (string?)null,"Submit")' />
 </div>
 
 </main>

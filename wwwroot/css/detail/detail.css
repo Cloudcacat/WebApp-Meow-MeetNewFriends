@@ -1,17 +1,17 @@
 * {
     box-sizing: border-box;
-    font-size: 1.25rem;
+    /* font-size: 1.25rem; */
     color: var(--primary-text-body);
     padding: 0px;
   }
 
   h2 {
-    font-size: 1.5rem;
+    /* font-size: 1.5rem; */
     /* margin-top: 20px; */
   }
 
   h3 {
-    font-size: 1.25 rem;
+    /* font-size: 1.25 rem; */
     color: var(--primary-text-header);
   }
 
@@ -24,7 +24,10 @@
   .container {
     max-width: 1000px;
     margin: 0px auto; 
-    padding-top: 4rem;
+    /* padding-top: 4rem;
+    padding-left: 1rem;
+    padding-right: 1rem; */
+    padding: 4rem 1rem 1rem 1rem;
   }
   
   /* card */
@@ -36,11 +39,10 @@
     margin-bottom: 30px;
   }
 
-.card h2 {
-  margin-top: auto; 
-}
+  .card h2 {
+    margin-top: auto; 
+  }
 
-  
   /* ===== Activity Layout (DESKTOP DEFAULT) ===== */
   .activity {
     display: flex;
@@ -109,7 +111,7 @@
     background: var(--primary-subtle);
     padding: 5px 20px;
     border-radius: 20px;
-    font-size: 1rem;
+    /* font-size: 1rem; */
     margin-bottom: 16px;
   }
 
@@ -182,7 +184,7 @@
     background: transparent;
     margin-top: 4px;
     margin-bottom: 12px;
-    font-size: 1rem;
+    /* font-size: 1rem; */
 }
 
   .comment-box input::placeholder {
