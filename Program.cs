@@ -40,6 +40,11 @@ public partial class Program
                     ?? throw new InvalidOperationException("Google ClientSecret not found.");
             });
 
+        builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.Cookie.SameSite = SameSiteMode.Lax;
+            });
+
         // MVC
         builder.Services.AddControllersWithViews();
 

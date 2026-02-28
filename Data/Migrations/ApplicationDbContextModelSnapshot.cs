@@ -52,12 +52,10 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("MaxParticipants")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("MinAge")
                         .HasColumnType("integer");
 
                     b.Property<string>("Name")
