@@ -145,9 +145,10 @@
     {
         <div class="comment-item" data-comment-id="@comment.Id">
             <div class="comment-box">
-                <a asp-controller="Home" asp-action="Index"><img src="@(comment.ProfilePicture ?? "/images/default.png")" class="avatar" /></a>
+                <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><img src="@(comment.ProfilePicture ?? "/images/default.png")" class="avatar" /></a>
+                
                 <div class="detail">
-                    <a asp-controller="Home" asp-action="Index"><p class="label">@comment.UserName</p></a>
+                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><p class="label">@comment.UserName</p></a>
                     <p>@comment.Content</p>
 
                     <p class="label reply-btn">Reply</p>

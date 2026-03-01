@@ -112,7 +112,7 @@ function toggleAnswer(id) {
                 <div class="participant-card">
                     <div class='participant-info'>
                     <img src="@p.User?.ProfilePicture" class="profile-img" />
-                    <a asp-controller="Profile" asp-action="Index" asp-route-id="@p.User?.Id" class="text-p1">
+                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
                         @p.User?.UserName
                     </a>
                     </div>

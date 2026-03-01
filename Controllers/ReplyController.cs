@@ -24,11 +24,12 @@ public class ReplyController : Controller
             {
                 r.Id,
                 r.Content,
+                userId = r.UserId,
                 UserName = r.User.UserName,
                 r.User.ProfilePicture
             })
             .ToListAsync();
-
+        Console.WriteLine(replies.FirstOrDefault()?.UserName);
         return Json(replies);
     }
 

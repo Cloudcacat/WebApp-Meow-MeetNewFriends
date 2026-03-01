@@ -106,13 +106,15 @@ document.addEventListener('click', async function (e) {
             const commentId = btn.dataset.commentId;
             const res = await fetch(`/Reply/GetByComment?commentId=${commentId}`);
             const replies = await res.json();
-
+            console.log(replies);
             replies.forEach(r => {
+                console.log(r.userName);
                 container.insertAdjacentHTML('beforeend', `
                     <div class="comment-box reply">
-                        <img src="${r.profilePicture ?? '/images/default.png'}" class="avatar" />
+                    
+                        <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}"><img src="${r.profilePicture ?? '/images/default.png'}" class="avatar" /></a>  
                         <div class="detail">
-                            <p class="label username-text">${r.userName}</p>
+                            <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}"><p class="label username-text">${r.userName}</p></a>
                             <p>${r.content}</p>
                             <p class="label reply-btn nested-reply">Reply</p> 
                         </div>

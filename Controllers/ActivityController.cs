@@ -26,7 +26,8 @@ public class ActivityController : Controller
 
         var commentsQuery = _context.Comments
             .Where(c => c.ActivityId == id)
-            .OrderByDescending(c => c.CreatedAt);
+            .OrderByDescending(c => c.CreatedAt)
+            .Include(c => c.User);
 
         var topComments = await commentsQuery
             .Take(2)
@@ -36,6 +37,7 @@ public class ActivityController : Controller
                 Content = c.Content,
                 CreatedAt = c.CreatedAt,
                 UserName = c.User.UserName!,
+                UserId = c.UserId,
                 ProfilePicture = c.User.ProfilePicture,
                 ReplyCount = c.Replies.Count()
             })

@@ -21,49 +21,89 @@ public class ProfileController : Controller
 
 
     [Authorize]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? username)
     {
-        var user = await _userManager.GetUserAsync(User);
-        Console.WriteLine(user);
+        var currentUser = await _userManager.GetUserAsync(User);
+
+        if (string.IsNullOrEmpty(username))
+        {
+            username = currentUser?.UserName;
+        }
+
+        var user = await _userManager.FindByNameAsync(username);
+
+        if (user == null) return NotFound();
+
+        bool isOwner = (user.Id == currentUser?.Id);
+
         var activities = await _context.Activities
             .Include(a => a.Creator)
             .Include(a => a.Participants)
+            .Where(a => a.Participants.Any(p => p.UserId == user.Id)
+                     || a.CreatorId == user.Id)
             .ToListAsync();
 
-        var model = activities.Select(a => new ActivityCardModel
-        {
-            Creator = a.Creator,
-            Activity = a
-        }).ToList();
-        Console.WriteLine(model==null);
-        var ViewModel = new ViewUserModelActivity
+        var viewModel = new ViewUserModelActivity
         {
             User = user,
-            ActivityCardModel = model
+            ActivityCardModel = activities.Select(a => new ActivityCardModel
+            {
+                Creator = a.Creator,
+                Activity = a
+            }).ToList(),
+            Isowner = isOwner
         };
 
-        return View(ViewModel);
+        return View(viewModel);
     }
     [Authorize]
-    public async Task<IActionResult> LoadActivities(string type = "Myactivity")
+    public async Task<IActionResult> LoadActivities(string type = "Myactivity", string? username = null)
     {
-        var user = await _userManager.GetUserAsync(User);
-        Console.WriteLine(user);
-        var activities = await FilteredActivities(type, user);
+        ApplicationUser? user;
 
-        Console.WriteLine(activities == null);
+        if (username == null)
+        {
+            user = await _userManager.GetUserAsync(User);
+        }
+        else
+        {
+            user = await _userManager.FindByNameAsync(username);
+        }
+        ///Console.WriteLine("load : "+ user);
+        var activities = await FilteredActivities(type, username);
+
+        ///Console.WriteLine(activities == null);
         return PartialView("_ActivityFilter", activities);
     }
+
     [Authorize]
-    public async Task<ViewUserModelActivity> FilteredActivities(string type, ApplicationUser user)
+    public async Task<ViewUserModelActivity> FilteredActivities(string type, string? username = null)
     {
+        ApplicationUser? user;
+
+        if (username == null)
+        {
+            user = await _userManager.GetUserAsync(User);
+        }
+        else
+        {
+            user = await _userManager.FindByNameAsync(username);
+        }
+
+        // ADD THIS
+        if (user == null)
+            throw new ArgumentException("User not found.");
+
+        var currentUser = await _userManager.GetUserAsync(User);
+        bool isOwner = (user.Id == currentUser?.Id);
         if (type == "Othersactivity")
         {
             var activities = await _context.Activities
-            .Include(a => a.Creator)
-            .Include(a => a.Participants)
-            .Where(a => a.Participants.Any(p => p.User.Id == user.Id))
-            .ToListAsync();
+    .Include(a => a.Creator)
+    .Include(a => a.Participants)
+        .ThenInclude(p => p.User)  // ADD THIS
+    .Where(a => a.Participants.Any(p => p.User.Id == user.Id))
+    .ToListAsync();
 
             var model = await Task.WhenAll(
                 activities.Select(async a => new ActivityCardModel
@@ -76,7 +116,8 @@ public class ProfileController : Controller
             var card = new ViewUserModelActivity
             {
                 User = user,
-                ActivityCardModel = model.ToList()
+                ActivityCardModel = model.ToList(),
+
             };
             return card;
         }
@@ -98,7 +139,8 @@ public class ProfileController : Controller
             var card = new ViewUserModelActivity
             {
                 User = user,
-                ActivityCardModel = model.ToList()
+                ActivityCardModel = model.ToList(),
+                Isowner = isOwner
             };
             return card;
         }
