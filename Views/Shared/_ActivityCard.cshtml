@@ -1,4 +1,5 @@
 @model ActivityCardModel
+<a asp-controller="Activity"asp-action="Detail" asp-route-id="@Model.Activity.Id">
 <div class="card-post">
     <div class="left-detail">
         <div class="status">
@@ -52,8 +53,9 @@
                 <p class="location">@Model.Activity?.Place</p>
             </div>
         </div>
-        <div class="see-detail">
-            <a href="/Home" class="see-detail-text">see details</a> @*link ไป detail*@
-        </div>
+        @* <div class="see-detail">
+            <a href="/Home" class="see-detail-text">see details</a> link ไป detail
+        </div> *@
     </div>
 </div>
+</a>

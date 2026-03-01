@@ -1,3 +1,7 @@
+a {
+    text-decoration: none;
+}
+
 .feed-post {
     display: flex;
     flex-direction: column;
