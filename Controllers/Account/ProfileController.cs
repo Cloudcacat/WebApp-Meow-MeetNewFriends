@@ -34,7 +34,7 @@ public class ProfileController : Controller
 
         if (user == null) return NotFound();
 
-        bool isOwner = (user.Id == currentUser?.Id);
+        bool iscurrentOwner = (user.Id == currentUser?.Id);
 
         var activities = await _context.Activities
             .Include(a => a.Creator)
@@ -51,7 +51,7 @@ public class ProfileController : Controller
                 Creator = a.Creator,
                 Activity = a
             }).ToList(),
-            Isowner = isOwner
+            Isowner = iscurrentOwner
         };
 
         return View(viewModel);

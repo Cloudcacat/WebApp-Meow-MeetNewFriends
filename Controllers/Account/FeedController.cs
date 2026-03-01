@@ -19,16 +19,37 @@ public class FeedController : Controller
         _userManager = userManager;
     }
 
-    [Authorize]
+
 
     public async Task<IActionResult> Index()
     {
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var user = await _userManager.GetUserAsync(HttpContext.User);
-        var activities = await _context.Activities
+        var query = _context.Activities
             .Include(a => a.Creator)
             .Include(a => a.Participants)
-            .OrderByDescending(c => c.Timestamp)
+            .Where(a=> a.CloseDate >= today)
+            .AsQueryable();
+
+        if (user != null)
+        {
+            query = query.Where(a => a.CreatorId != user.Id);
+            if (user.BirthDay != null && user.BirthDay.HasValue)
+            {
+                
+                var age = today.Year - user.BirthDay.Value.Year;
+                if (user.BirthDay.Value > today.AddYears(-age))
+                    age--;
+                query = query.Where(a => a.MinAge <= age);
+            }
+
+        }
+
+
+        var activities = await query
+            .OrderByDescending(a => a.Timestamp)
             .ToListAsync();
+
 
         var model = activities.Select(a => new ActivityCardModel
         {
@@ -77,7 +98,6 @@ public class FeedController : Controller
         Creator = await _userManager.FindByIdAsync(a.CreatorId),
         Activity = a
     }));
-        ///var sortedModel = model;
         var sortedModel = sort switch
         {
             "ActivityDate" => model.OrderByDescending(c => c.Activity?.ActivityDate).ToList(),
