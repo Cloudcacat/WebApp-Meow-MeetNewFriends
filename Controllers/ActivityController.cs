@@ -154,6 +154,43 @@ public class ActivityController : Controller
     }
 
     [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SubmitAnswer(int activityId, List<string> answers)
+    {
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var activity = await _context.Activities.FindAsync(activityId);
+        if (activity == null) return NotFound();
+
+        var newParticipant = new Participant
+        {
+            ActivityId = activityId,
+            Activity = activity,
+            UserId = currentUserId,
+            Answers = answers,
+            JoinedAt = DateTime.UtcNow,
+            Status = "Pending"
+        };
+        _context.Participants.Add(newParticipant);
+
+        var notification = new Notification
+        {
+            Content = $"{currentUserId} submit answers for '{activity.Name}'",
+            ActivityId = activityId,
+            Activity = activity,
+            ApplicationUserId = activity.CreatorId,
+            StatusRead = false,
+            Timestamp = DateTime.UtcNow
+        };
+        _context.Notifications.Add(notification);
+
+        await _context.SaveChangesAsync();
+        return RedirectToAction("Detail", new { id = activityId });
+    }
+
+
+    [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CloseSignUp(int ActivityId)
     {
