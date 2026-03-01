@@ -84,24 +84,31 @@
 </section>
 
 <!-- Question -->
-<section class="card">
-    <p class="label" style="font-weight: 1000;">Questions for Applicants</p>
-    
-    <!-- input box -->
-    @foreach (var question in Model.Question)
-    {
-        <div class="comment-box">
-            <div class="detail">
-                <p class="label">@question</p>
-                <input type="text" placeholder="Answer the question here" />
-            </div>
-        </div>
-    }
-</section>
+<form method="post" asp-action="SubmitAnswer" asp-controller="Activity">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="activityId" value="@Model.Id" />
 
-<!-- Buttons -->
-<div class="actions">
-    <partial name="Components/_Button" model='("Submit", "btn-purple", (string?)null,"Submit")' />
-</div>
+    <section class="card">
+        <p class="label" style="font-weight: 1000;">Questions for Applicants</p>
+        
+        @if (Model.Question != null)
+        {
+            @* วนลูปสร้างคำถามแค่รอบเดียวพอครับ *@
+            foreach (var question in Model.Question)
+            {
+                <div class="comment-box mb-3">
+                    <div class="detail">
+                        <p class="label">@question</p>
+                        <input type="text" name="answers" class="form-control" placeholder="Answer the question here" required />
+                    </div>
+                </div>
+            }
+        }
+    </section>
+
+    <div class="actions mt-4">
+        <partial name="Components/_Button" model='("Submit", "btn-purple", (string?)null,"submit")' />
+    </div>
+</form>
 
 </main>

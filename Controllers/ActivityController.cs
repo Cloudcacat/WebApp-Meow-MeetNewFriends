@@ -68,6 +68,7 @@ public class ActivityController : Controller
     public async Task<IActionResult> Join(int activityId)
     {
         var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var currentUserName = User.Identity?.Name;
         var activity = await _context.Activities
             .Include(a => a.Participants)
             .FirstOrDefaultAsync(a => a.Id == activityId);
@@ -91,12 +92,22 @@ public class ActivityController : Controller
                 Status = "Pending"
             };
             _context.Participants.Add(newParticipant);
+
+            var notification = new Notification
+            {
+                Content = $"{currentUserName} join '{activity.Name}'",
+                ActivityId = activityId,
+                Activity = activity,
+                ApplicationUserId = activity.CreatorId,
+                StatusRead = false,
+                Timestamp = DateTime.UtcNow
+            };
+            _context.Notifications.Add(notification);
+
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "Wait For Approval!";
             return RedirectToAction("Detail", new { id = activityId });
         }
-        // for instance join
         else if (activity.optionCloseByMax && activity.Participants != null && activity.Participants.Count < activity.MaxParticipants)
         {
             var newParticipant = new Participant
@@ -104,20 +115,58 @@ public class ActivityController : Controller
                 ActivityId = activityId,
                 Activity = activity,
                 UserId = currentUserId,
-                // User = await _context.Users.FindAsync(currentUserId)!,
                 JoinedAt = DateTime.UtcNow,
                 Status = "Approved"
             };
             _context.Participants.Add(newParticipant);
-            // _context.Activities
+
+            int newTotalParticipants = activity.Participants.Count + 1;
+
+            var notificationCreator = new Notification
+            {
+                Content = $"{currentUserName} joined '{activity.Name}'",
+                ActivityId = activityId,
+                Activity = activity,
+                ApplicationUserId = activity.CreatorId,
+                StatusRead = false,
+                Timestamp = DateTime.UtcNow
+            };
+
+            var notificationParticipant = new Notification
+            {
+                Content = $"{currentUserName} joined '{activity.Name}'",
+                ActivityId = activityId,
+                Activity = activity,
+                ApplicationUserId = currentUserId,
+                StatusRead = false,
+                Timestamp = DateTime.UtcNow
+            };
+            _context.Notifications.Add(notificationCreator);
+            _context.Notifications.Add(notificationParticipant);
+
+            if (newTotalParticipants == activity.MaxParticipants)
+            {
+                activity.Status = "Closed";
+
+                var notificationClose = new Notification
+                {
+                    Content = $"'{activity.Name}' is now full.",
+                    ActivityId = activityId,
+                    Activity = activity,
+                    ApplicationUserId = activity.CreatorId,
+                    StatusRead = false,
+                    Timestamp = DateTime.UtcNow
+                };
+                _context.Notifications.Add(notificationClose);
+            }
+
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "See U" + activity.ActivityDate.ToString("MM/dd/yyyy") + "!";
             return RedirectToAction("Detail", new { id = activityId });
         }
         else
         {
-            TempData["ErrorMessage"] = "Unable to join the activity.";
+            // TempData["ErrorMessage"] = "Unable to join the activity.";
             return RedirectToAction("Detail", new { id = activityId });
         }
     }
@@ -159,6 +208,7 @@ public class ActivityController : Controller
     public async Task<IActionResult> SubmitAnswer(int activityId, List<string> answers)
     {
         var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var currentUserName = User.Identity?.Name;
 
         var activity = await _context.Activities.FindAsync(activityId);
         if (activity == null) return NotFound();
@@ -176,7 +226,7 @@ public class ActivityController : Controller
 
         var notification = new Notification
         {
-            Content = $"{currentUserId} submit answers for '{activity.Name}'",
+            Content = $"{currentUserName} submit answers for '{activity.Name}'",
             ActivityId = activityId,
             Activity = activity,
             ApplicationUserId = activity.CreatorId,
