@@ -26,18 +26,6 @@ public class ProfileController : Controller
 
         var user = await _userManager.GetUserAsync(User);
         Console.WriteLine(user.PhoneNumber);
-        var activities = await _context.Activities
-            .Include(a => a.Creator)
-            .Include(a => a.Participants)
-            .ToListAsync();
-
-        var model = await Task.WhenAll(
-            activities.Select(async a => new ActivityCardModel
-            {
-                Creator = await _userManager.FindByIdAsync(a.CreatorId),
-                Activity = a
-            })
-                                        );
 
         var ViewModel = new ViewUserModelActivity
         {

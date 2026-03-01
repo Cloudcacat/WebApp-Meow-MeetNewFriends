@@ -1,10 +1,6 @@
-function openPopup() {
-    document.getElementById("filterPopup").style.display = "flex";
-}
 
-function closePopup() {
-    document.getElementById("filterPopup").style.display = "none";
-}
+
+var currentSort = null;
 
 function applyFilter(categories) {
 
@@ -18,6 +14,11 @@ function applyFilter(categories) {
         }
     });
 
+    if (currentSort) {
+        params += (params ? "&" : "") + "sort=" + encodeURIComponent(currentSort);
+    }
+
+    console.log(params);
     xhr.open("GET", "/Feed/Filter?" + params, true);
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4) {
@@ -25,14 +26,14 @@ function applyFilter(categories) {
 
                 document.querySelector(".feed-post").innerHTML = xhr.responseText;
 
-                closePopup();
+                 document.getElementById("filterPopup").style.display = "none";
 
-               
+
                 document.querySelectorAll(".filter-tag").forEach(function (tag) {
                     tag.classList.remove("selected");
                 });
 
-             
+
                 var filterContainer = document.querySelector(".filter");
 
                 categories.forEach(function (cat) {
@@ -43,7 +44,7 @@ function applyFilter(categories) {
                     }
                 });
 
-             
+
                 document.querySelectorAll("#categorySelect input").forEach(function (input) {
                     input.checked = false;
                 });
@@ -63,7 +64,74 @@ function applyFilter(categories) {
 
     xhr.send();
 }
+
+
+function getSelectedCategories() {
+    var categories = [];
+    document.querySelectorAll(".filter-tag.selected").forEach(function (tag) {
+        categories.push(tag.dataset.category);
+    });
+    return categories;
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+    const dropdown = document.getElementById("filterdropdown");
+    const popup = document.getElementById("filterPopup");
+    const filterBtn = document.querySelector(".filter-button");
+    const activityTypeBtn = document.querySelector(".activity-type");
+    const cancelBtn = document.querySelector(".cancel-btn");
+
+
+    filterBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dropdown.style.display =
+            dropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+ 
+    activityTypeBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dropdown.style.display = "none";
+        popup.style.display = "flex";
+    });
+
+
+    cancelBtn.addEventListener("click", function () {
+        popup.style.display = "none";
+    });
+
+
+    document.addEventListener("click", function (e) {
+
+        if (!e.target.closest("#filterdropdown") &&
+            !e.target.closest(".filter-button")) {
+            dropdown.style.display = "none";
+        }
+
+        if (!e.target.closest("#filterPopup")) {
+            popup.style.display = "none";
+        }
+
+    });
+
+    document.querySelectorAll(".sort-option").forEach(function (option) {
+        option.addEventListener("click", function () {
+            if (this.classList.contains("activity-type")) return;
+            document.querySelectorAll(".sort-option").forEach(o => o.classList.remove("active"));
+
+            if (currentSort === this.dataset.sort) {
+                currentSort = null;
+            } else {
+                currentSort = this.dataset.sort;
+                this.classList.add("active");
+            }
+
+            applyFilter(getSelectedCategories());
+
+
+            document.getElementById("filterdropdown").style.display = "none";
+        });
+    });
 
     document.getElementById("applyFilter").addEventListener("click", function () {
         var categories = [];

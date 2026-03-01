@@ -19,7 +19,7 @@ public class FeedController : Controller
         _userManager = userManager;
     }
 
-    /// [Authorize]
+    [Authorize]
 
     public async Task<IActionResult> Index()
     {
@@ -46,12 +46,12 @@ public class FeedController : Controller
         return View(ViewModel);
     }
 
-    public async Task<IActionResult> Filter(List<string> category)
+    public async Task<IActionResult> Filter(List<string> category, string sort)
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);
         var activities = await _context.Activities
             .Include(a => a.Creator)
-            .Include(a => a.Participants) 
+            .Include(a => a.Participants)
             .OrderByDescending(c => c.Timestamp)
             .ToListAsync();
         var activityCards = await Task.WhenAll(
@@ -64,35 +64,36 @@ public class FeedController : Controller
 
         if (category != null)
         {
-            if (!category.Any())
-            {
-
-                return PartialView("_ActivityFilter", new ViewUserModelActivity
-                {
-                    User = user,
-                    ActivityCardModel = activityCards.ToList()
-                });
-            }
-            else
+            if (category.Any())
             {
                 activities = activities
                     .Where(card => category.Contains(card.Category))
                     .ToList();
             }
         }
-
         var model = await Task.WhenAll(
     activities.Select(async a => new ActivityCardModel
     {
         Creator = await _userManager.FindByIdAsync(a.CreatorId),
         Activity = a
-    })
-                                                );
+    }));
+        ///var sortedModel = model;
+        var sortedModel = sort switch
+        {
+            "ActivityDate" => model.OrderByDescending(c => c.Activity?.ActivityDate).ToList(),
+            "CloseDate" => model.OrderByDescending(c => c.Activity?.CloseDate).ToList(),
+            _ => model.OrderByDescending(c => c.Activity?.Timestamp).ToList()
+        };
+
         return PartialView("_ActivityFilter", new ViewUserModelActivity
         {
             User = user,
-            ActivityCardModel = model.ToList()
+            ActivityCardModel = sortedModel
         });
+
+
+
+
 
     }
     public async Task<IActionResult> Search(String search_input)
@@ -101,7 +102,7 @@ public class FeedController : Controller
         var user = await _userManager.GetUserAsync(HttpContext.User);
         var activities = await _context.Activities
             .Include(a => a.Creator)
-            .Include(a => a.Participants) 
+            .Include(a => a.Participants)
             .OrderByDescending(c => c.Timestamp)
             .ToListAsync();
         var activityCards = await Task.WhenAll(

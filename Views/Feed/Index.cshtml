@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="~/css/feed/feed.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/feed/category_tag.css" asp-append-version="true" />
-    
+    <script type="text/javascript" src="~/js/filter-feed.js"></script>
 }
 
 <div class="page">
@@ -41,7 +41,7 @@
     </div>
 
     <div class="middle-bar">
-        <button style="border:none;" class="filter-button" onclick="openPopup()">
+        <button style="border:none;" class="filter-button" ">
             <img src="~/assets/icon/rivet-icons_filter-solid.svg" alt="filter-icon" />
         </button>
         <div class="search-div">
@@ -50,13 +50,16 @@
             <script type="text/javascript" src="~/js/search.js"></script>
         </div>
     </div>
+    <div id="filterdropdown" class="dropdown-overlay" style="display:none;">
+        <div class="sort-option" data-sort="ActivityDate">Sort by Activity Date</div>
+        <div class="sort-option" data-sort="CloseDate">Sort by Closed Sign-up Date</div>
+        <div class="sort-option activity-type" >Sort by Activity Type</div>
+    </div>
     <div id="filterPopup" class="popup-overlay" style="display:none;">
         <div class="popup-box">
             <h3 style="margin:0.5rem 0 0.5rem 0;">Filter Activity</h3>
             <div class="categorySelect" id="categorySelect">
                 <div class="checkbox-wrapper-46">
-                    <partial name="_Popupcheckbox" model='"sort by activity date"' />
-                    <partial name="_Popupcheckbox" model='"sort by closed sign-up date"' />
                     @foreach (dynamic item in category_list)
                     {
                         <partial name="_Popupcheckbox" model="(item)" />
@@ -66,8 +69,8 @@
         </div>
         <div style="margin-top:15px;">
             <button class="popupbutton" id="applyFilter">Apply</button>
-            <button class="popupbutton" onclick="closePopup()">Cancel</button>
-            <script type="text/javascript" src="~/js/filter-feed.js"></script>
+            <button class="popupbutton cancel-btn" >Cancel</button>
+            
         </div>
 
     </div>
@@ -77,7 +80,6 @@
         {
             <partial name="_Filterbutton" model="(item)" />
         }
-
 
     </div>
 

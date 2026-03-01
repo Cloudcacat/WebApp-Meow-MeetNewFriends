@@ -20,22 +20,26 @@ public class NotificationsController : Controller
     }
     [Authorize]
     public async Task<IActionResult> Index()
+{
+    var user = await _userManager.GetUserAsync(HttpContext.User);
+
+    var notifications = await _context.Notifications
+        .Where(n => n.ApplicationUser.Id == user.Id)
+        .ToListAsync();
+
+    var model = new NotifyModel
     {
-        var user = await _userManager.GetUserAsync(HttpContext.User);
-        var notifications = await _context.Notifications
-            ///.Include(n => n.Activity)
-            ///.Where(n => n.UserId == user.Id)
-            .ToListAsync();
-        var model = await Task.WhenAll(notifications.Select(async a => new NotifyModel
-        {
-            User = user,
-            UnreadNotifications = notifications.Where(n => n.StatusRead == false).OrderByDescending(c => c.Timestamp) ,
-            ReadNotifications = notifications.Where(n => n.StatusRead == true).OrderByDescending(c => c.Timestamp)
-        }));
-        
+        User = user,
+        UnreadNotifications = notifications
+            .Where(n => !n.StatusRead)
+            .OrderByDescending(n => n.Timestamp),
 
-        return View(model);
+        ReadNotifications = notifications
+            .Where(n => n.StatusRead)
+            .OrderByDescending(n => n.Timestamp)
+    };
 
-    }
+    return View(model);
+}
 
 }

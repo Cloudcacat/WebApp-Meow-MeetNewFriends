@@ -2,10 +2,10 @@
 
 @foreach (var item in Model.UnreadNotifications)
 {
-    <partial name="_NotificationCard"  />
+    <partial name="_NotificationCard"  model="item"  />
 }
 
 @foreach (var item in Model.ReadNotifications)
 {
-    <partial name="_NotificationCard"  />
+    <partial name="_NotificationCard"  model="item"  />
 }

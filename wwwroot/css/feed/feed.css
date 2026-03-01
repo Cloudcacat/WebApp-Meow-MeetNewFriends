@@ -213,6 +213,15 @@ button {
     background-color: #E1DBF6;
 }
 
+.sort-option {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.sort-option:hover {
+    background-color: #f0f0f0;
+}
+
 @media (max-width: 768px) {
     .page {
         margin: 1rem;
