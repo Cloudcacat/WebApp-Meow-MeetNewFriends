@@ -29,9 +29,10 @@
                     </button>
                 </div>
                 <span asp-validation-for="Password" class="field-error"></span>
+                <div asp-validation-summary="ModelOnly" class="field-error"></div>
                 <a href="@Url.Action("ForgotPassword", "Account")" class="forgot-link">Forgot Password?</a>
             </div>
-
+            
             <button type="submit" class="auth-button">Login</button>
 
             <p class="auth-divider">OR</p>

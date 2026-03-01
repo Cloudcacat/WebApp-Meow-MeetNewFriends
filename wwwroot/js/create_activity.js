@@ -100,7 +100,7 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
             document.getElementById('activity_date').classList.add('error_border');
             isValid = false;
             console.log(`❌ ไม่ผ่าน: วันที่จัดกิจกรรมย้อนอดีต`);
-        } else if (closeDate > actDate) {
+        } else if (closeDate > actDate || closeDate < today) {
             alert('The sign-up deadline cannot be after the activity date.');
             document.getElementById('signup_deadline').classList.add('error_border');
             isValid = false;
@@ -124,12 +124,26 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         });
     }
 
+
     
     if (!isValid) {
         console.log("🛑 สรุป: ข้อมูลไม่ผ่าน! โค้ดหยุดการทำงาน ไม่ยอมให้ Submit");
+        alert("กรอกข้อมูลให้ครบ")
     } else {
         console.log("🟢 สรุป: ข้อมูลถูกต้อง 100%! กำลังส่งข้อมูลไปบันทึก...");
+        
         document.getElementById('activity_form').submit();
     }
     console.log("----------------------------");
 });
+
+const groupSizeInput = document.getElementById('group_size');
+
+if (groupSizeInput) {
+    groupSizeInput.addEventListener('input', function() {
+  
+        if (this.value !== '' && parseFloat(this.value) < 1) {
+            this.value = 1; 
+        }
+    });
+}
