@@ -31,7 +31,7 @@
     }
     @if (isOwner)
     {
-        <a asp-controller="Activity" asp-action="Edit" asp-route-ActivityID=""  class="owner-activity">
+        <a asp-controller="Activity" asp-action="Edit" asp-route-id="@Model.Activity.Id"  class="owner-activity">
             <img src="/assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
         </a>
     }
@@ -39,9 +39,22 @@
 
     <!-- LEFT -->
     <div class="activity-left">
-      <img src="@Model?.Activity.CoverImageUrl"
+      @if (isOwner)
+      {
+        <a asp-controller="Activity" asp-action="UploadPicture"  asp-route-id="@Model.Activity.Id">
+            <img src="@Model?.Activity.CoverImageUrl"
            alt="activity pic"
            class="activity-img" />
+        </a>
+      }
+      else
+      {
+        <img src="@Model?.Activity.CoverImageUrl"
+           alt="activity pic"
+           class="activity-img" />
+      }
+      
+    
     </div>
 
     <!-- RIGHT -->

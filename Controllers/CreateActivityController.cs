@@ -6,7 +6,8 @@ using WebApp_Meow_MeetNewFriends.Models.ViewModels;
 using System.IO;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization; 
-using Microsoft.AspNetCore.Identity;     
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace WebApp_Meow_MeetNewFriends.Controllers
 {
@@ -167,7 +168,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
 
             await _context.SaveChangesAsync(); 
 
-            return RedirectToAction("UploadPicture", new { id = model.Id });
+            return RedirectToAction("Detail","Activity", new { id = model.Id });
         }
 
 
@@ -193,7 +194,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
                 }
             }
     
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Detail","Activity", new { id = id });
         }
     }
 }
