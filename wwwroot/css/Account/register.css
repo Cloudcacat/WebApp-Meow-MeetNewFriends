@@ -52,6 +52,12 @@
 
 .form-input:focus {
     border-color: var(--primary-default);
+    background-color: rgb(253, 255, 254);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+input.input-validation-error {
+    border-color: red;
 }
 
 .form-select {
