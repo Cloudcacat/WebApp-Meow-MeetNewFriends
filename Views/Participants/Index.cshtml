@@ -35,12 +35,12 @@ function toggleAnswer(id) {
     var el = document.getElementById("answer-" + id);
     var btn = document.getElementById("btn-" + id);
 
-    if (el.style.display === "none") {
-        el.style.display = "block";
-        btn.innerText = "Hide Answer";
-    } else {
-        el.style.display = "none";
+    el.classList.toggle("hidden");
+
+    if (el.classList.contains("hidden")) {
         btn.innerText = "Show Answer";
+    } else {
+        btn.innerText = "Hide Answer";
     }
 }
 </script>
@@ -105,41 +105,46 @@ function toggleAnswer(id) {
         <div class='approved-participants'>
             <h3 class='text-p0'>Participants (@approvedCount / @max)</h3>
             <div class='participants-list'>
-            @if (approved != null && approved.Any())
-            {
-            @foreach (var p in approved)
-            {
+                @if (approved != null && approved.Any())
+                {
+                @foreach (var p in approved)
+                {
                 <div class="participant-card">
+                    <div class='participant-card-i'>
                     <div class='participant-info'>
                     <img src="@p.User?.ProfilePicture" class="profile-img" />
-                    <a asp-controller="Profile" asp-action="Index" asp-route-id="@p.User?.Id" class="text-p1">
+                    @* <a asp-controller="Profile" asp-action="Index" asp-route-id="@p.User?.Id" class="text-p1">
                         @p.User?.UserName
-                    </a>
+                    </a> *@
+                    <p class='text-p1'>@p.User?.UserName</p>
                     </div>
                     <div class='answer-section'>
                     @if (Model.Question != null)
                     {
                         <button class='show-answer'id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
-                        for (int i = 0; i < Model.Question.Count; i++)
+                    }
+                    </div>
+                    <div class='ap-rj'>
+                        <p class='status'>@p.Status</p>
+                    </div>
+                    </div>
+                    <div class='ans-container hidden'id="answer-@p.Id">
+                        @for (int i = 0; i < Model.Question.Count; i++)
                         {
                             <div class='QnA'>
                                 <p class='text-p1'>@Model.Question[i]</p>
                                 <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
                             </div>
                         }
-                    }
-                    </div>
-                    <div class='ap-rj'>
-                        <p class='status'>@p.Status</p>
-                    </div>
+                        </div>
             
                 </div>
-            }
-            }
-            else
-            {
+                }
+                }
+                else
+                {
                 <p class='text-p1'>No participant</p>                
-            }
+                }
             </div>
         </div>
 
@@ -151,26 +156,21 @@ function toggleAnswer(id) {
             @foreach (var p in others)
             {
                 <div class="participant-card">
+                    <div class='participant-card-i'>
                     <div class='participant-info'>
                     <img src="@p.User?.ProfilePicture" class="profile-img" />
-                    <span class='text-p1'>@p.User?.UserName</span>
+                    @* <a asp-controller="Profile" asp-action="Index" asp-route-id="@p.User?.Id" class="text-p1">
+                        @p.User?.UserName
+                    </a> *@
+                    <p class='text-p1'>@p.User?.UserName</p>
                     </div>
-
-                    <div id="answer-@p.Id" style="display:none;">
+                    <div class='participant-card-btn'>
                         <div class='answer-section'>
-                        @if (Model.Question != null && p.Answers != null)
+                        @if (Model.Question != null)
                         {   
-                            <button id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
-                            for (int i = 0; i < Model.Question.Count; i++)
-                            {
-                                <div class='QnA'>
-                                    <p class='text-p1'>@Model.Question[i]</p>
-                                    <p class='text-p2'>@p.Answers[i]</p>
-                                </div>                            
-                            }
+                            <button class='show-answer' id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
                         }
                         </div>
-                    </div>
                     @if (p.Status == "Pending")
                     {
                     <div class='ap-rj'>
@@ -188,6 +188,17 @@ function toggleAnswer(id) {
                     {
                         <p class='status'>@p.Status</p>
                     }
+                    </div>
+                    </div>
+                    <div class='ans-container hidden'id="answer-@p.Id">
+                            @for (int i = 0; i < Model.Question.Count; i++)
+                            {
+                                <div class='QnA'>
+                                    <p class='text-p1'>@Model.Question[i]</p>
+                                    <p class='text-p2'>@p.Answers[i]</p>
+                                </div>                            
+                            }
+                            </div>
                 </div>
             }
         }
