@@ -11,10 +11,11 @@ public class Activity
     public DateOnly CloseDate { get; set; }
     public List<string>? Question { get; set; }
     public string? Description { get; set; }
-    public string? Status { get; set; } // Open / Closed
+    public string? Status { get; set; } 
     public string? CoverImageUrl  { get; set; }
     public DateTime Timestamp { get; set; } = DateTime.UtcNow;
     public Boolean optionCloseByMax {get;set; }
     public ICollection<Participant>? Participants { get; set; }
     public ICollection<Comment>? Comments { get; set; }
+
 }

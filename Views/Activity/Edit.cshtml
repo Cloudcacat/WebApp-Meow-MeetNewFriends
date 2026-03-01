@@ -1,0 +1,137 @@
+@model WebApp_Meow_MeetNewFriends.Models.ViewModels.EditActivityViewModel
+
+@{
+    ViewData["Title"] = "Edit Activity";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/create_activity/create_activity.css">
+    <style>
+        .toggle_container { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #6C4ED9; } 
+        input:checked + .slider:before { transform: translateX(18px); }
+    </style>
+}
+
+<div class="main_container">
+    <h1 class="page_title">Create Activity</h1>
+    
+    <div class="form_card">
+        <form id="activity_form" asp-action="Edit" asp-controller="Activity" method="post" enctype="multipart/form-data">
+            
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="full_width" style="margin-bottom: 15px;">
+                <label>Activity Name <span class="error_star" id="star_activity_name">*</span></label>
+                <input type="text" id="activity_name" asp-for="Name" class="form_control" placeholder="Activity name">
+            </div>
+            
+            <div class="col_item" style="margin-bottom: 15px;">
+                <label>Category <span class="error_star" id="star_category">*</span></label>
+                <select id="category" asp-for="Category" class="form_control">
+                    <option value="">Select Category</option> 
+                    <option value="Music">Music</option>
+                    <option value="Sport">Sport</option>
+                    <option value="Game">Game</option>
+                    <option value="Movie">Movie</option>
+                    <option value="Education">Education</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Photography">Photography</option>
+                    <option value="Food & Cafe">Food & Cafe</option>
+                    <option value="Health & Fitness">Health & Fitness</option>
+                    <option value="Make Friend">Make Friend</option>
+                    <option value="Venting & Mental healing">Venting & Mental healing</option>
+                </select>
+            </div>
+                
+            <div class="col_item" style="margin-bottom: 15px;">
+                <label>Activity date <span class="error_star" id="star_date">*</span></label>
+                <input type="date" id="activity_date" asp-for="ActivityDate" value="@Model.ActivityDate.ToString("yyyy-MM-dd")" class="form_control">
+            </div>
+
+            <div class="col_item" style="margin-bottom: 15px;">
+                <label>Group size</label>
+                <input type="number" id="group_size" asp-for="MaxParticipants" class="form_control" min="1">
+            </div>
+
+            <div class="full_width toggle_container">
+                <label class="switch">
+                    <input type="checkbox" asp-for="optionCloseByMax" value="true">
+                    <span class="slider round"></span>
+                </label>
+                <span style="font-size: 0.9em; color: #666;">Close sign-ups automatically when full</span>
+            </div>
+
+            <div class="full_width" style="margin-bottom: 15px;">
+                <label>Place<span class="error_star" id="star_place">*</span></label>
+                <input type="text" id="place" asp-for="Place" class="form_control" placeholder="Place">
+            </div>
+
+            <div class="full_width" style="margin-bottom: 15px;">
+                <label>Sign-up deadline <span class="error_star" id="star_deadline">*</span></label>
+                <input type="date" id="signup_deadline" asp-for="CloseDate" value="@Model.CloseDate.ToString("yyyy-MM-dd")" class="form_control">
+            </div>
+
+            <div class="full_width checkbox_section" style="margin-bottom: 10px;">
+                <input type="checkbox" id="age_check" value="true" @(Model.MinAge > 0 ? "checked" : "")>
+                <label for="age_check" style="display: inline-block; margin-left: 5px;">Require Minimum Age</label>
+            </div>
+
+            <div id="age_input_container" class="col_item" style="display: @(Model.MinAge > 0 ? "block" : "none"); margin-bottom: 15px;">
+                <label>Minimum Age</label>
+                <input type="number" id="min_age_input" asp-for="MinAge" value="@(Model.MinAge > 0 ? Model.MinAge : 18)" class="form_control" min="13" max="99">
+            </div>
+
+            <div class="full_width" style="margin-bottom: 15px;">
+                <label for="Description">Description <span id="star_description" class="error_star" style="display:none; color:red;">*</span></label>
+                <textarea class="form_control" id="Description" asp-for="Description" placeholder="Describe the activity..." style="width: 100%; min-height: 100px; resize: vertical;"></textarea>
+            </div>
+
+            <div class="full_width checkbox_section" style="margin-bottom: 15px;">
+                <input type="checkbox" id="q_check" value="true" @(Model.QuestionTexts != null && Model.QuestionTexts.Any() ? "checked" : "")>
+                <label for="q_check" style="display: inline-block; margin-left: 5px;">Ask a question to applicants (Max 5)</label>
+            </div>
+
+            <div id="questions_container" class="full_width" style="display: @(Model.QuestionTexts != null && Model.QuestionTexts.Any() ? "block" : "none"); margin-bottom: 20px;">
+                <div id="questions_list">
+                    @if (Model.QuestionTexts != null && Model.QuestionTexts.Any())
+                    {
+                        foreach (var q in Model.QuestionTexts)
+                        {
+                            <div class="question_item" style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
+                                <button type="button" class="btn_remove_q" style="background: #6C4ED9; color: white; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; font-weight: bold; flex-shrink: 0;">-</button>
+                                <input type="text" name="QuestionTexts" class="form_control q_input" value="@q" placeholder="Add Question">
+                            </div>
+                        }
+                    }
+                </div>
+                <button type="button" id="btn_add_question" class="btn btn_cancel" style="padding: 8px 16px; font-size: 0.9em; margin-top: 10px; display: @(Model.QuestionTexts != null && Model.QuestionTexts.Count >= 5 ? "none" : "block");">+ Add Question</button>
+            </div>
+            
+            <div class="action_buttons" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+                <a href="/" class="btn btn_cancel" style="text-decoration: none; text-align: center; display: inline-block; padding: 10px 20px;">Cancel</a>
+                <button type="submit" class="btn btn_next" id="btn_next">Save Changes</button>
+            </div>
+
+        </form>
+    </div> 
+</div> 
+
+@section Scripts {
+    <script src="~/js/create_activity.js"></script>
+    
+    <script>
+        
+        document.querySelectorAll('.btn_remove_q').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.parentElement.remove();
+                document.getElementById('btn_add_question').style.display = 'block';
+            });
+        });
+    </script>
+}
