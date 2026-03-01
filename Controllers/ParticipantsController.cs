@@ -13,7 +13,7 @@ public class ParticipantsController : Controller
             _context = context;
         }
     // ตรงนี้ใช้mock act id1ทดสอบ ถ้าใช้จริงต้องเอาออกดั้วะ
-    public async Task<IActionResult> Index(int id=1)
+    public async Task<IActionResult> Index(int id=5)
     {
         var activity = await _context.Activities
             .Include(a => a.Creator)

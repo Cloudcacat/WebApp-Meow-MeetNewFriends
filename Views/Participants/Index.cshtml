@@ -57,7 +57,7 @@ function toggleAnswer(id) {
             alt="edit-icon" />
         </a>
         <div class='activity-detail-i'>
-            <img class="act-pic"src="@(Model.CoverImageUrl ?? "~/assets/images/act-default-pic.jpg")"alt="activity image" />
+            <img class="act-pic"src="@(Model.CoverImageUrl ??Url.Content("~/assets/image/act-default-pic.png"))"alt="activity image" />
             <div class='activity-detail-ii'>
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
