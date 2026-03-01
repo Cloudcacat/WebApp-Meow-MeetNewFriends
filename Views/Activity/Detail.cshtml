@@ -1,0 +1,211 @@
+@using System.Security.Claims
+@{
+    ViewData["Title"] = Model.Activity.Name;
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/detail/detail.css" asp-append-version="true" />
+}
+
+<!-- Main -->
+<main class="container">
+
+<div id="activity-config" 
+     data-activity-id="@Model.Activity.Id"
+     data-user-name="@Model.CurrentUserName"
+     data-user-avatar="@(Model.CurrentUserProfilePicture ?? "/images/default.png")">
+</div>
+
+<!-- Activity Detail -->
+<h2>Activity Detail</h2>
+<section class="card">
+    @{
+        var currentUserId = User.FindFirstValue(System.Security.Claims.ClaimTypes.NameIdentifier);
+        bool isOwner = Model.Activity.Creator.UserName == Model.CurrentUserName; 
+        bool isJoined = Model.Activity.Participants != null && 
+                        ((IEnumerable<dynamic>)Model.Activity.Participants).Any(p => p.UserId == currentUserId);
+        bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now) || Model.Activity.Status == "Closed";
+    }
+    @if (isOwner)
+    {
+        <a asp-controller="Activity" asp-action="Edit" class="owner-activity">
+            <img src="/assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
+        </a>
+    }
+  <div class="activity">
+
+    <!-- LEFT -->
+    <div class="activity-left">
+      <img src="@Model?.Activity.CoverImageUrl"
+           alt="activity pic"
+           class="activity-img" />
+    </div>
+
+    <!-- RIGHT -->
+    <div class="activity-right">
+
+        <!-- TOP -->
+        <div class="activity-top">
+
+        <!-- LEFT : main info -->
+        <div class="activity-info">
+            <h2>@Model!.Activity.Name</h2>
+            <p>by @Model!.Activity.Creator.UserName</p>
+            <span class="tag">@Model!.Activity.Category</span>
+
+            <p class="meta">
+            <span class="label">Sign-up Deadline</span>
+            <span class="value">@Model!.Activity.CloseDate</span>
+            </p>
+
+        </div>
+
+        <!-- RIGHT : meta info -->
+        <div class="activity-meta">
+
+            <p class="meta">
+            <img src="/assets/icon/people.svg" alt="Group size"/>
+            <span class="label">Group size</span>
+            <span class="value">idk/@Model.Activity.MaxParticipants</span>
+            </p>
+
+            <p class="meta">
+            <img src="/assets/icon/calendar.svg" alt="Date"/>
+            <span class="label">Activity Date</span>
+            <span class="value">@Model.Activity.ActivityDate</span>
+            </p>
+
+            <p class="meta">
+            <img src="/assets/icon/place.svg" alt="Location"/>
+            <span class="label">Place</span>
+            <span class="value">@Model.Activity.Place</span>
+            </p>
+
+        </div>
+
+    </div>
+
+      <!-- BOTTOM -->
+      <div class="activity-bottom">
+        <p class="meta"><span class="label">Detail</span></p>
+        <div class="detail-box">
+          @Model.Activity.Description
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Comment -->
+<section class="card">
+    <h2>Comment</h2>
+   
+    <!-- input box -->
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <div class="comment-box">
+            <img src="@(Model.CurrentUserProfilePicture ?? "/images/default.png")"
+                alt="avatar"
+                class="avatar" />
+
+            <div class="detail">
+                <p class="label">@Model.CurrentUserName</p>
+                <input type="text"
+                    id="mainCommentInput"
+                    placeholder="Add your comment here ..." 
+                    data-activity-id="@Model.Activity.Id" /> </div>
+        </div>
+    }
+    else
+    {
+        <p class="label">
+            <a href="/Identity/Account/Login">Login</a> to comment
+        </p>
+    }
+    
+    <!-- comments -->
+    @foreach (var comment in Model.TopComments)
+    {
+        <div class="comment-item" data-comment-id="@comment.Id">
+            <div class="comment-box">
+                <a asp-controller="Home" asp-action="Index"><img src="@(comment.ProfilePicture ?? "/images/default.png")" class="avatar" /></a>
+                <div class="detail">
+                    <a asp-controller="Home" asp-action="Index"><p class="label">@comment.UserName</p></a>
+                    <p>@comment.Content</p>
+
+                    <p class="label reply-btn">Reply</p>
+
+                    @if (comment.ReplyCount > 0)
+                    {
+                        <p class="label toggle-replies"
+                            data-comment-id="@comment.Id"
+                            data-count="@comment.ReplyCount">
+                            ↪ Show replies (@comment.ReplyCount)
+                        </p>
+                    }
+                </div>
+            </div>
+
+            <div class="replies hidden"></div>
+        </div>
+    }
+
+    @if (Model.ExtraCommentCount > 0)
+    {
+        <p class="label toggle-more"
+        data-activity-id="@Model.Activity.Id"
+        data-skip="2">
+        More comments...
+        </p>
+    }
+</section>
+
+<!-- Buttons -->
+<div class="actions">
+    @if (isOwner)
+    {
+        @if (!isClosed) 
+        {
+            <form method="post" asp-action="CloseSignUp" asp-controller="Activity">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ActivityId" value="@Model.Activity.Id" />
+                <partial name="Components/_Button" model='("Close Sign-up", "btn-white", (string?)null, "submit")' />
+            </form>
+        }
+        <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Activity/ParticipantView", "")' />
+    }
+    else
+    {
+        @if (isJoined && !isClosed)
+        {
+            <form method="post" asp-action="Leave" asp-controller="Activity">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="activityId" value="@Model.Activity.Id" />
+                <partial name="Components/_Button" model='("Leave", "btn-white", (string?)null, "submit")' />
+            </form>
+        }
+        else if (!isClosed)
+        {
+            <form method="post" asp-action="Join" asp-controller="Activity">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ActivityId" value="@Model.Activity.Id" />
+                <partial name="Components/_Button" model='("Join", "btn-purple", (string?)null, "submit")' />
+            </form>
+        }
+        else
+        {
+            <button class="btn btn-white" disabled style="opacity: 0.5; cursor: not-allowed;">Closed</button>
+        }
+    }
+</div>
+
+</main>
+
+@section Scripts {
+    <script src="/js/activity/activity-detail.js" asp-append-version="true"></script>
+}
+    

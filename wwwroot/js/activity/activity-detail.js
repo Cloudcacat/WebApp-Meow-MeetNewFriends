@@ -1,0 +1,249 @@
+const configEl = document.getElementById('activity-config');
+const globalActivityId = configEl ? configEl.dataset.activityId : '';
+const globalUserName = configEl ? configEl.dataset.userName : '';
+const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/images/default.png';
+
+
+document.addEventListener('click', async function (e) {
+
+    if (e.target.classList.contains('toggle-more')) {
+        const btn = e.target;
+        const activityId = btn.dataset.activityId;
+        let skip = parseInt(btn.dataset.skip);
+
+        const res = await fetch(`/Comment/LoadMore?activityId=${activityId}&skip=${skip}`);
+        const data = await res.json();
+        const comments = data.comments;
+
+        comments.forEach(comment => {
+            const showRepliesHtml = comment.replyCount > 0 
+                ? `<p class="label toggle-replies" data-comment-id="${comment.id}" data-count="${comment.replyCount}">↪ Show replies (${comment.replyCount})</p>` 
+                : '';
+
+            const html = `
+                <div class="comment-item" data-comment-id="${comment.id}">
+                    <div class="comment-box">
+                        <img src="${comment.profilePicture ?? '/images/default.png'}" class="avatar"/>
+                        <div class="detail">
+                            <p class="label">${comment.userName}</p>
+                            <p>${comment.content}</p>
+                            <p class="label reply-btn">Reply</p>
+                            ${showRepliesHtml}
+                        </div>
+                    </div>
+                    <div class="replies hidden"></div>
+                </div>
+            `;
+            btn.insertAdjacentHTML('beforebegin', html);
+        });
+
+        btn.dataset.skip = skip + comments.length;
+        if (!data.hasMore) {
+            btn.remove();
+        }
+        
+        return; 
+    }
+
+    if (e.target.classList.contains('reply-btn')) {
+        const btn = e.target;
+        const commentItem = btn.closest('.comment-item');
+        if (!commentItem) return;
+
+        document.querySelectorAll('.reply-input-container').forEach(container => {
+            if (container.closest('.comment-item') !== commentItem) {
+                container.remove();
+            }
+        });
+
+        const mainCommentId = commentItem.dataset.commentId;
+        let tagPrefix = "";
+
+        if (btn.classList.contains('nested-reply')) {
+            const nameElement = btn.closest('.detail').querySelector('.username-text');
+            if (nameElement) {
+                const username = nameElement.innerText.trim();
+                tagPrefix = `@${username} `; 
+            }
+        }
+
+        let replyInputBox = commentItem.querySelector('.reply-input-container');
+        
+        if (!replyInputBox) {
+            const repliesContainer = commentItem.querySelector('.replies');
+            if (!repliesContainer) return;
+            
+            repliesContainer.classList.remove('hidden');
+            
+            replyInputBox = document.createElement('div');
+            replyInputBox.className = 'comment-box reply-input-container reply-item'; 
+            
+            replyInputBox.innerHTML = `
+                <img src="${globalUserAvatar}" class="avatar" />
+                <div class="detail" style="width: 100%;">
+                    <input type="text" class="sub-reply-input" placeholder="Write a reply..." data-main-comment-id="${mainCommentId}" style="width: 100%;" />
+                </div>
+            `;
+            
+            repliesContainer.insertAdjacentElement('beforeend', replyInputBox);
+        }
+
+        const inputField = replyInputBox.querySelector('.sub-reply-input');
+        if (tagPrefix) {
+            inputField.value = tagPrefix;
+        }
+        
+        setTimeout(() => inputField.focus(), 50);
+        return;
+    }
+
+    if (e.target.classList.contains('toggle-replies')) {
+        const btn = e.target;
+        const count = btn.dataset.count;
+        const container = btn.closest('.comment-item').querySelector('.replies');
+
+        if (!container.classList.contains('loaded')) {
+            const commentId = btn.dataset.commentId;
+            const res = await fetch(`/Reply/GetByComment?commentId=${commentId}`);
+            const replies = await res.json();
+
+            replies.forEach(r => {
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="comment-box reply">
+                        <img src="${r.profilePicture ?? '/images/default.png'}" class="avatar" />
+                        <div class="detail">
+                            <p class="label username-text">${r.userName}</p>
+                            <p>${r.content}</p>
+                            <p class="label reply-btn nested-reply">Reply</p> 
+                        </div>
+                    </div>
+                `);
+            });
+
+            container.classList.add('loaded');
+        }
+
+        container.classList.toggle('hidden');
+        btn.textContent = container.classList.contains('hidden') ? `↪ Show replies (${count})` : '↩ Hide replies';
+        return;
+    }
+
+    if (!e.target.closest('.reply-input-container')) {
+        document.querySelectorAll('.reply-input-container').forEach(el => el.remove());
+    }
+
+});
+
+document.addEventListener("keypress", function (e) {
+
+    if (e.target.classList.contains('sub-reply-input')) {
+        if (e.key === "Enter" || e.keyCode === 13) {
+            e.preventDefault();
+
+            const inputField = e.target;
+            const content = inputField.value.trim();
+            const mainCommentId = inputField.getAttribute("data-main-comment-id");
+
+            if (content === "") return;
+            inputField.disabled = true;
+
+            fetch('/Reply/Create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    commentId: mainCommentId,
+                    content: content
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    const newReplyHtml = `
+                        <div class="comment-box reply">
+                            <img src="${globalUserAvatar}" class="avatar" />
+                            <div class="detail">
+                                <p class="label username-text">${globalUserName}</p>
+                                <p>${content}</p>
+                                <p class="label reply-btn nested-reply">Reply</p> 
+                            </div>
+                        </div>
+                    `;
+
+                    const container = inputField.closest('.comment-item').querySelector('.replies');
+                    container.classList.remove('hidden'); 
+                    container.insertAdjacentHTML('beforeend', newReplyHtml);
+
+                    inputField.closest('.reply-input-container').remove();
+                } else if (response.status === 401) {
+                    alert("กรุณาเข้าสู่ระบบก่อนตอบกลับ");
+                    inputField.disabled = false;
+                } else {
+                    alert("เกิดข้อผิดพลาด");
+                    inputField.disabled = false;
+                }
+            })
+            .catch(() => {
+                alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
+                inputField.disabled = false;
+            });
+        }
+    }
+
+    if (e.target.id === 'mainCommentInput') {
+        if (e.key === "Enter" || e.keyCode === 13) {
+            e.preventDefault();
+
+            const inputField = e.target;
+            const content = inputField.value.trim();
+            const activityId = inputField.getAttribute("data-activity-id");
+
+            if (content === "") return;
+            inputField.disabled = true;
+
+            fetch('/Comment/Create', { 
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    activityId: activityId,
+                    content: content
+                })
+            })
+            .then(async response => { 
+                if (response.ok) {
+                    const data = await response.json(); 
+                    const newCommentId = data.id;
+
+                    const newCommentHtml = `
+                        <div class="comment-item" data-comment-id="${newCommentId}">
+                            <div class="comment-box">
+                                <img src="${globalUserAvatar}" class="avatar" />
+                                <div class="detail">
+                                    <p class="label">${globalUserName}</p>
+                                    <p>${content}</p>
+                                    <p class="label reply-btn">Reply</p>
+                                </div>
+                            </div>
+                            <div class="replies hidden"></div>
+                        </div>
+                    `;
+
+                    const firstComment = document.querySelector('.comment-item');
+                    if (firstComment) {
+                        firstComment.insertAdjacentHTML('beforebegin', newCommentHtml);
+                    } else {
+                        inputField.closest('.comment-box').insertAdjacentHTML('afterend', newCommentHtml);
+                    }
+
+                    inputField.value = ""; 
+                } else if (response.status === 401) {
+                    alert("Please log in to comment");
+                } else {
+                    alert("Error posting comment");
+                }
+            })
+            .finally(() => {
+                inputField.disabled = false;
+                inputField.focus();
+            });
+        }
+    }
+});

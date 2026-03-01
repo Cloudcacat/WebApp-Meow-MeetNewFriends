@@ -1,3 +1,5 @@
+@import "components/button.css";
+
 :root {
     /* ================= PRIMARY ================= */
     --primary-subtle: #EAE6FA;
