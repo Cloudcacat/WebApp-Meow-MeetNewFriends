@@ -52,6 +52,12 @@
 
 .form-input:focus {
     border-color: var(--primary-default);
+    background-color: rgb(253, 255, 254);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+input.input-validation-error {
+    border-color: red;
 }
 
 .form-select {
@@ -199,7 +205,7 @@ input[type="password"]::-ms-clear {
 
     .auth-card {
         padding: 1.5em 2em;
-        width: 100%;
+        width: 60%;
         max-width: 600px;
         min-width: 320px;
         box-sizing: border-box;

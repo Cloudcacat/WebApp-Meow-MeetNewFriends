@@ -58,7 +58,7 @@ public class AccountController : Controller
         }
 
         var result = await _userManager.CreateAsync(user, model.Password);
-    
+
         if (result.Succeeded)
         {
             if (model.SelectedInterests != null)
@@ -74,7 +74,14 @@ public class AccountController : Controller
         }
 
         foreach (var error in result.Errors)
-            ModelState.AddModelError("", error.Description);
+        {
+            if (error.Code.Contains("UserName") || error.Code == "DuplicateUserName")
+                ModelState.AddModelError("Username", error.Description);
+            else if (error.Code.Contains("Email") || error.Code == "DuplicateEmail")
+                ModelState.AddModelError("Email", error.Description);
+            else
+                ModelState.AddModelError("", error.Description);
+        }
 
         return View(model);
     }
@@ -143,7 +150,8 @@ public class AccountController : Controller
 
         if (user == null)
         {
-            ModelState.AddModelError("", "Invalid email or password");
+            ModelState.AddModelError("Email", "Invalid email or password");
+            ModelState.AddModelError("Password", "Invalid email or password");
             return View(model);
         }
 
@@ -161,7 +169,8 @@ public class AccountController : Controller
         else
             Console.WriteLine("Failed");
 
-        ModelState.AddModelError("", "Invalid email or password");
+        ModelState.AddModelError("Email", "Invalid email or password");
+        ModelState.AddModelError("Password", "Invalid email or password");
         return View(model);
     }
 
@@ -241,7 +250,7 @@ public class AccountController : Controller
     {
         if (string.IsNullOrEmpty(Email))
         {
-            ViewBag.Error = "Please enter your email.";
+            ModelState.AddModelError("", "Please enter your email.");
             return View();
         }
 
@@ -273,18 +282,16 @@ public class AccountController : Controller
     public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
     {
         if (!ModelState.IsValid)
+        {
+            if (ModelState["ConfirmPassword"]?.Errors.Count > 0)
+                ModelState.AddModelError("NewPassword", "Passwords do not match.");
             return View(model);
+        }
 
         var user = await _userManager.FindByEmailAsync(model.Email);
         if (user == null)
         {
             ModelState.AddModelError("", "Invalid request.");
-            return View(model);
-        }
-
-        if (model.NewPassword != model.ConfirmPassword)
-        {
-            ModelState.AddModelError("ConfirmPassword", "Passwords do not match.");
             return View(model);
         }
 

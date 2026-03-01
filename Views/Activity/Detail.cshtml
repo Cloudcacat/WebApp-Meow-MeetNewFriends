@@ -27,7 +27,8 @@
         bool isOwner = Model.Activity.Creator.UserName == Model.CurrentUserName; 
         bool isJoined = Model.Activity.Participants != null && 
                         ((IEnumerable<dynamic>)Model.Activity.Participants).Any(p => p.UserId == currentUserId);
-        bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now) || Model.Activity.Status == "Closed";
+        bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now) || Model.Activity.Status == "Closed" || 
+                        (Model.Activity.MaxParticipants != null && ((IEnumerable<dynamic>)Model.Activity.Participants).Count() >= Model.Activity.MaxParticipants);
     }
     @if (isOwner)
     {

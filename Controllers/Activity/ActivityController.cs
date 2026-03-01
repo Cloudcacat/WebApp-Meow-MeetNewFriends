@@ -83,7 +83,7 @@ public class ActivityController : Controller
         {
             return RedirectToAction("AnswerQuestion", "Activity", new { id = activityId });
         }
-        else if (!hasQuestions)
+        else if (!hasQuestions & !activity.optionCloseByMax)
         {
             var newParticipant = new Participant
             {
@@ -110,7 +110,7 @@ public class ActivityController : Controller
 
             return RedirectToAction("Detail", new { id = activityId });
         }
-        else if (activity.optionCloseByMax && activity.Participants != null && activity.Participants.Count < activity.MaxParticipants)
+        else if (activity.optionCloseByMax && activity.Participants.Count < activity.MaxParticipants)
         {
             var newParticipant = new Participant
             {
@@ -168,7 +168,6 @@ public class ActivityController : Controller
         }
         else
         {
-            // TempData["ErrorMessage"] = "Unable to join the activity.";
             return RedirectToAction("Detail", new { id = activityId });
         }
     }
