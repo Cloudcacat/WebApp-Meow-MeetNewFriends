@@ -2,8 +2,6 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Newtonsoft.Json.Linq;
-using WebApp_Meow_MeetNewFriends.Models;
 
 public class AccountController : Controller
 {
@@ -20,6 +18,8 @@ public class AccountController : Controller
         _signInManager = signInManager;
         _s3Service = s3Service;
     }
+
+    // Register
 
     public IActionResult Register()
     {
@@ -58,7 +58,7 @@ public class AccountController : Controller
         }
 
         var result = await _userManager.CreateAsync(user, model.Password);
-
+    
         if (result.Succeeded)
         {
             if (model.SelectedInterests != null)
@@ -79,12 +79,15 @@ public class AccountController : Controller
         return View(model);
     }
 
+    // log out
     [HttpPost]
     public async Task<IActionResult> Logout()
     {
         await _signInManager.SignOutAsync();
         return RedirectToAction("Index", "Home");
     }
+
+    // upload img
 
     [Authorize]
     public IActionResult UploadProfileImage()
@@ -123,6 +126,7 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    // login
     public IActionResult Login()
     {
         return View();
@@ -184,7 +188,7 @@ public class AccountController : Controller
             return RedirectToAction(nameof(Login));
         }
 
-        // ลอง sign in ด้วย external login ก่อน
+        //sign in external login
         var signInResult = await _signInManager.ExternalLoginSignInAsync(
             info.LoginProvider,
             info.ProviderKey,
@@ -195,7 +199,7 @@ public class AccountController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        // ถ้าไม่มี account → เอา email จาก Google
+        // ไม่มี account → เอา email จาก Google
         var email = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Email);
 
         if (email == null)
@@ -206,7 +210,7 @@ public class AccountController : Controller
 
         if (user == null)
         {
-            // สร้าง user ใหม่ (auto register)
+            // auto register
             user = new ApplicationUser
             {
                 UserName = email,

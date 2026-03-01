@@ -1,0 +1,22 @@
+@model NotificationCard
+
+<div class="card-post">
+    <div class="left-detail-noti">
+        <img src="~/assets/image/HBB7efQbEAAGkGv.jpg" alt="post-pic" />
+    </div>
+    <div class="middle-detail">
+        <h2 class="event-header">@Model.Title</h2>
+        <div class="description">
+            <p class="creator">by @Model.Creator</p>
+            <div class="notify">
+                <p>Notify:</p>
+                <p class="notify-msg">@Model.Status</p>
+            </div>
+        </div>
+    </div>
+    <div class="right-detail-noti">
+        <div class="see-detail">
+            <a href="/Home" class="see-detail-text">see details</a> @*link ไป detail*@
+        </div>
+    </div>
+</div>

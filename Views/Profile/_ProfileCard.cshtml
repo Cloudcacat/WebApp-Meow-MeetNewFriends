@@ -1,0 +1,48 @@
+@model ViewUserModelActivity
+@using Microsoft.AspNetCore.Identity
+@using WebApp_Meow_MeetNewFriends.Models;
+@inject UserManager<ApplicationUser> UserManager
+<div class="profile-pic">
+    <a asp-controller="Account" asp-action="UploadProfileImage">
+        <img src="@Model?.User?.ProfilePicture" alt="post-pic" />
+    </a>
+</div>
+<div class="profile-detail">
+    <div class="username-header">
+        @if (@Model?.User?.Gender != null)
+        {
+            @if (@Model.User.Gender == "Female")
+            {
+                <img src="~/assets/icon/gender.svg" alt="post-pic" />
+            }
+            else if (@Model.User.Gender == "Female")
+            {
+                <img src="~/assets/icon/gender.svg" alt="post-pic" />
+            }
+            else if (@Model.User.Gender == "Female")
+            {
+                <img src="~/assets/icon/gender.svg" alt="post-pic" />
+            }
+        }
+
+        <h2 class="username">@Model?.User?.UserName</h2>
+    </div>
+
+    <div class="user-birthday">
+        <p class="header">Birthday</p>
+        <p>@Model?.User?.BirthDay</p>
+    </div>
+    <div class="user-phone">
+        <p class="header">Phone</p>
+        <p>@Model?.User?.PhoneNumber</p>
+    </div>
+    <div class="user-tag">
+        <p>@Model?.User?.Interests</p>
+    </div>
+</div>
+<div class="editlogoutdiv">
+    <a class="profile-edit" asp-controller="Profile" asp-action="EditProfile"><img src="~/assets/icon/edit.svg" alt="post-pic" /></a>
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit" class="logout"><p>Log out</p></button>
+    </form>
+</div>

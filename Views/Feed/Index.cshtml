@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Feed Page";
+    List<string>? category_list = new List<string> {"Sport",
+"Education",
+"Music",
+"Drama",
+"Game",
+"Movie",
+"Mental Healing",
+"Traveling",
+"Photography",
+"Health",
+"Make Friend",
+"Food & Cafe",
+"ECT"};
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="~/css/feed/feed.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/feed/activity-feed-card.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/feed/category_tag.css" asp-append-version="true" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script type="text/javascript" src="/js/filter-feed.js"></script>
+    <script type="text/javascript" src="/js/search.js"></script>
+}
+
+<div class="page">
+    <div class="header-container">
+        <div class="logo-main">
+            <img src="~/assets/icon/logo-white.svg" alt="main-icon" />
+            <h1 style="margin:0; ">Meow</h1>
+        </div>
+        <div>
+            <h3 style="text-align:center;">Create your own activity or join others near you.</br>
+                Meet new friends and make your time more meaningful.
+            </h3>
+        </div>
+    </div>
+
+    <div class="middle-bar">
+        <button style="border:none;" class="filter-button" onclick="openPopup()">
+            <img src="~/assets/icon/rivet-icons_filter-solid.svg" alt="filter-icon" />
+        </button>
+        <div class="search-div">
+            <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
+            <input class="search-bar" type="search" id="search-input" name="search-input" placeholder="Search...">
+        </div>
+    </div>
+    <div id="filterPopup" class="popup-overlay" style="display:none;">
+        <div class="popup-box">
+            <h3 style="margin:0.5rem 0 0.5rem 0;">Filter Activity</h3>
+            <div class="categorySelect" id="categorySelect">
+                <div class="checkbox-wrapper-46">
+                    @foreach (dynamic item in category_list)
+                    {
+                        <partial name="_Popupcheckbox" model="(item)" />
+                    }
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:15px;">
+            <button class="popupbutton" id="applyFilter">Apply</button>
+            <button class="popupbutton" onclick="closePopup()">Cancel</button>
+        </div>
+
+    </div>
+    <div class="filter">
+        <script type="text/javascript" src="/js/filter-button.js"></script>
+        @foreach (dynamic item in category_list)
+        {
+            <partial name="_Filterbutton" model="(item)" />
+        }
+
+
+    </div>
+
+    <div class="feed-post">
+        <partial name="_ActivityFilter" />
+    </div>
+    <div class="add-post">
+        <a href="/Home" class="add-circle">
+            <img src="~/assets/icon/add.svg" alt="plus-icon" /> @*link ไป create activity*@
+        </a>
+    </div>
+
+</div>
