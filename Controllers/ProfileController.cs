@@ -23,28 +23,38 @@ public class ProfileController : Controller
     [Authorize]
     public async Task<IActionResult> Index()
     {
-
         var user = await _userManager.GetUserAsync(User);
-        Console.WriteLine(user.PhoneNumber);
+        Console.WriteLine(user);
+        var activities = await _context.Activities
+            .Include(a => a.Creator)
+            .Include(a => a.Participants)
+            .ToListAsync();
 
+        var model = activities.Select(a => new ActivityCardModel
+        {
+            Creator = a.Creator,
+            Activity = a
+        }).ToList();
+        Console.WriteLine(model==null);
         var ViewModel = new ViewUserModelActivity
         {
             User = user,
-            ActivityCardModel = new List<ActivityCardModel>()
+            ActivityCardModel = model
         };
 
         return View(ViewModel);
     }
-
-    public async Task<IActionResult> LoadActivities(string type)
+    [Authorize]
+    public async Task<IActionResult> LoadActivities(string type = "Myactivity")
     {
         var user = await _userManager.GetUserAsync(User);
-
+        Console.WriteLine(user);
         var activities = await FilteredActivities(type, user);
 
-
+        Console.WriteLine(activities == null);
         return PartialView("_ActivityFilter", activities);
     }
+    [Authorize]
     public async Task<ViewUserModelActivity> FilteredActivities(string type, ApplicationUser user)
     {
         if (type == "Othersactivity")
@@ -63,7 +73,7 @@ public class ProfileController : Controller
                 })
                                             );
 
-             var card = new ViewUserModelActivity
+            var card = new ViewUserModelActivity
             {
                 User = user,
                 ActivityCardModel = model.ToList()
