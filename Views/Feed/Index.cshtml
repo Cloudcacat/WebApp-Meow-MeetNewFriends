@@ -75,14 +75,14 @@
 
     </div>
     <div class="filter">
-        <script type="text/javascript" src="~/js/filter-button.js"></script>
+        
         @foreach (dynamic item in category_list)
         {
             <partial name="_Filterbutton" model="(item)" />
         }
 
     </div>
-
+        <script type="text/javascript" src="~/js/filter-button.js"></script>
     <div class="feed-post">
         <partial name="_ActivityFilter" />
     </div>
