@@ -1,0 +1,401 @@
+
+/* text */
+
+.text-head {
+    color: var(--Text-header, #201163);
+    font-family: "Lexend Deca";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.26px;
+}
+.text-p0 {
+    color: var(--Text-header, #201163);
+    font-family: Inter;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 530;
+    line-height: 0px;
+    letter-spacing: -0.26px;
+}
+.text-p1 {
+    color: var(--Text-header, #201163);
+    font-family: Inter;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 0px; 
+    letter-spacing: -0.26px;
+    text-decoration: none;
+}
+.text-p2 {
+    color: #8158D4;
+    font-family: Inter;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 0px; 
+    letter-spacing: -0.26px;
+    text-decoration: none;
+}
+
+/* body */
+
+.body {
+    display: flex;
+    width: 100%;
+    padding: 70px 0px;
+    justify-content: center;
+    background: #E1DBF6;
+
+}
+
+.participants {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    padding-top: 20px;
+    align-items: self-start;
+    gap: 15px;
+}
+
+/* ครึ่งบนของpage activity detail */
+.activity-detail-container {
+    display: flex;
+    flex-direction: column;
+    align-items: self-end;
+    width: stretch;
+    padding: 20px 40px;
+
+    border-radius: 20px;
+    background: #FAF8FF;
+    box-shadow: 0 0 8px 0 #614EB2;
+}
+
+.edit-button {
+    width: 30px;
+}
+
+/* รูป+ข้อมูลActivity */
+.activity-detail-i {
+    display: flex;
+    align-items: center;
+    width: stretch;
+    gap: 30px;
+}
+
+/* ข้อมูลActivity แบ่งเป็นครึ่งบน+detail*/
+.activity-detail-ii {
+    display: flex;
+    flex-direction: column;
+    width: stretch;
+    gap: 20px;
+}
+
+/* ครึ่งบนของactivityแบ่งเป็นซ้ายขวา */
+.activity-detail-info {
+    display: flex;
+    width: stretch;
+    justify-content: space-between;
+}
+.activity-detail-info-left {
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    gap: 15px;
+}
+.activity-detail-info-right {
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+}
+.info-container {
+    display: flex;
+    width: max-content;
+    gap: 10px;
+}
+.info-icon {
+    width: 25px;
+}
+.cat-tag {
+    color: var(--Text-header, #201163);
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 10px; /* 150% */
+    letter-spacing: -0.26px;
+
+    width: max-content;
+    padding: 10px 15px;
+
+    border-radius: 15px;
+    background: #DAD0FF;
+}
+.act-pic {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10%;
+}
+
+/* กล่องใส่detailด้านล่าง ไม่ร่วมหัวข้อDetail */
+.activity-detail-description-container {
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+    background: #FAF8FF;
+    box-shadow: 0 0 4px 0 #614EB2;
+}
+.activity-detail-description-container p {
+    padding: 10px 10px;
+    line-height: 26px; 
+}
+
+/* ครึ่งล่างของpage Particitipants */
+.participants-container {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    width: stretch;
+    padding: 20px 40px;
+
+    border-radius: 20px;
+    background: #FAF8FF;
+    box-shadow: 0 0 8px 0 #614EB2;
+}
+.approved-participants {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: self-start;
+    
+}
+.pending-participants {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: self-start;
+    
+}
+.participants-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 10px 10px;
+}
+.participant-card {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    justify-content: space-between;
+}
+.participant-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.participant-info .text-p1 {
+    font-weight: 600;
+}
+.profile-img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.answer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: stretch;
+    padding: 0px 30px;
+}
+.show-answer {
+
+    background: none;
+    border: none;
+    outline: none; 
+
+    color: #614EB2;
+    font-family: "Lexend Deca";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px; /* 120% */
+    letter-spacing: -0.26px;
+    text-decoration: underline;
+}
+.QnA {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 95%;
+    margin: 10px 0px;
+    padding: 10px 20px;
+
+    border-radius: 10px;
+    border: 2px solid #E1DBF6;
+    /* background-color: #E1DBF6; */
+}
+.ap-rj {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.approve-btn {
+    height: fit-content;
+    padding: 10px 10px;
+    cursor: pointer;
+
+    border-radius: 10px;
+    background: #614EB2;
+    border: none;
+
+    color: #FAF8FF;
+    font-family: "Lexend Deca";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px; /* 120% */
+    letter-spacing: -0.26px;
+}
+
+.reject-btn {
+    height: fit-content;
+    padding: 10px 10px;
+    cursor: pointer;
+
+    border-radius: 10px;
+    border: 2px solid #614EB2;
+    background: #FAF8FF;
+
+    color: #614EB2;
+    font-family: "Lexend Deca";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px; /* 120% */
+    letter-spacing: -0.26px;
+}
+
+.status {
+    height: fit-content;
+    justify-content: flex-start;
+    padding: 10px 10px;
+    margin: 0%;
+
+    border-radius: 10px;
+    border: 2px solid #614EB2;
+    background: #FAF8FF;
+
+    color: #614EB2;
+    font-family: "Lexend Deca";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px; /* 120% */
+    letter-spacing: -0.26px;
+}
+
+.end-button {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+}
+.btn-back {
+    display: flex;
+    padding: 15px 25px;
+    align-items: center;
+    gap: 10px;
+
+    border-radius: 10px;
+    background: #FAF8FF;
+
+    color: #614EB2;
+    font-family: "Lexend Deca";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 100% */
+    letter-spacing: -0.26px;
+    text-decoration: none;
+}
+
+
+/* smaller */
+@media (max-width: 1170px) {
+    .activity-detail-container {
+    display: flex;
+    flex-direction: column;
+    align-items: self-end;
+    width: stretch;
+    padding: 20px 40px;
+
+    border-radius: 20px;
+    background: #FAF8FF;
+    box-shadow: 0 0 8px 0 #614EB2;
+    }
+    .activity-detail-i {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: stretch;
+    }
+    .participant-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: flex-start;
+    }
+    .answer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: stretch;
+    padding: 0px 45px;
+    }
+    .ap-rj {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-left: 45px;
+    gap: 10px;
+}
+    
+
+}
+
+
+/* ipad */
+@media (max-width: 768px) {
+    .activity-detail-container {
+    display: flex;
+    flex-direction: column;
+    align-items: self-end;
+    width: stretch;
+    padding: 20px 40px;
+
+    border-radius: 20px;
+    background: #FAF8FF;
+    box-shadow: 0 0 8px 0 #614EB2;
+    }
+
+    .activity-detail-i {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: stretch;
+    }
+
+    .activity-detail-info {
+        display: flex;
+        width: stretch;
+        flex-direction: column;
+    }
+}
