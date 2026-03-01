@@ -1,22 +1,17 @@
-$(document).ready(function () {
+document.getElementById("search-input").addEventListener("keypress", async function (event) {
 
-    $("#search-input").on("keypress", function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
+    if (event.key === "Enter") {
+        event.preventDefault();
 
-            var search = $(this).val(); 
-            $.ajax({
-                url: "/Feed/Search",
-                type: "GET",
-                data: { search_input: search }, 
-                success: function (result) {
-                    $(".feed-post").html(result);
-                },
-                error: function () {
-                    alert("Error loading data");
-                }
-            });
+        const search = this.value;
+
+        const response = await fetch(`/Feed/Search?search_input=${encodeURIComponent(search)}`);
+
+        if (response.ok) {
+            const result = await response.text();
+            document.querySelector(".feed-post").innerHTML = result;
+        } else {
+            alert("Error loading data");
         }
-    });
-
+    }
 });

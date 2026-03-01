@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using WebApp_Meow_MeetNewFriends.Models;
 using WebApp_Meow_MeetNewFriends.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
 namespace WebApp_Meow_MeetNewFriends.Controllers;
 
 public class ProfileController : Controller
@@ -20,75 +20,90 @@ public class ProfileController : Controller
     }
 
 
-[Authorize]
+    [Authorize]
     public async Task<IActionResult> Index()
     {
         var user = await _userManager.GetUserAsync(User);
-
+        Console.WriteLine(user);
         var activities = await _context.Activities
             .Include(a => a.Creator)
+            .Include(a => a.Participants)
             .ToListAsync();
 
         var model = activities.Select(a => new ActivityCardModel
         {
-
-            ApplicationUser = a.Creator,
+            Creator = a.Creator,
             Activity = a
         }).ToList();
-
+        Console.WriteLine(model==null);
         var ViewModel = new ViewUserModelActivity
         {
             User = user,
             ActivityCardModel = model
         };
+
         return View(ViewModel);
     }
-
-    public async Task<IActionResult> Myactivity()
+    [Authorize]
+    public async Task<IActionResult> LoadActivities(string type = "Myactivity")
     {
         var user = await _userManager.GetUserAsync(User);
+        Console.WriteLine(user);
+        var activities = await FilteredActivities(type, user);
 
-        var activities = await _context.Activities
-            .Include(a => a.Creator)
-            .Where(a => a.Creator.Id == user.Id)
-            .ToListAsync();
-
-        var model = activities.Select(a => new ActivityCardModel
-        {
-
-            ApplicationUser = a.Creator,
-            Activity = a
-        }).ToList();
-
-        return PartialView("_ActivityFilter", new ViewUserModelActivity
-        {
-            User = user,
-            ActivityCardModel = model
-        });
+        Console.WriteLine(activities == null);
+        return PartialView("_ActivityFilter", activities);
     }
-
-    public async Task<IActionResult> Othersactivity()
+    [Authorize]
+    public async Task<ViewUserModelActivity> FilteredActivities(string type, ApplicationUser user)
     {
-        var user = await _userManager.GetUserAsync(User);
-
-        var activities = await _context.Activities
+        if (type == "Othersactivity")
+        {
+            var activities = await _context.Activities
             .Include(a => a.Creator)
             .Include(a => a.Participants)
             .Where(a => a.Participants.Any(p => p.User.Id == user.Id))
             .ToListAsync();
 
-        var model = activities.Select(a => new ActivityCardModel
-        {
+            var model = await Task.WhenAll(
+                activities.Select(async a => new ActivityCardModel
+                {
+                    Creator = await _userManager.FindByIdAsync(a.CreatorId),
+                    Activity = a
+                })
+                                            );
 
-            ApplicationUser = a.Creator,
-            Activity = a
-        }).ToList();
-
-        return PartialView("_ActivityFilter", new ViewUserModelActivity
+            var card = new ViewUserModelActivity
+            {
+                User = user,
+                ActivityCardModel = model.ToList()
+            };
+            return card;
+        }
+        else
         {
-            User = user,
-            ActivityCardModel = model
-        });
+            var activities = await _context.Activities
+             .Include(a => a.Creator)
+             .Include(a => a.Participants)
+             .Where(a => a.Creator.Id == user.Id)
+             .ToListAsync();
+
+            var model = await Task.WhenAll(
+                activities.Select(async a => new ActivityCardModel
+                {
+                    Creator = await _userManager.FindByIdAsync(a.CreatorId),
+                    Activity = a
+                })
+                                            );
+            var card = new ViewUserModelActivity
+            {
+                User = user,
+                ActivityCardModel = model.ToList()
+            };
+            return card;
+        }
+
+
     }
 
     [HttpGet]
