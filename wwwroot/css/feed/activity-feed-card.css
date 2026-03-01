@@ -214,14 +214,16 @@ p {
 
     .card-post {
         flex-direction: column;
+        gap:2rem;
+        padding: 3rem 0;
     }
 
 
-    .left-detail,.left-detail-noti
+    .left-detail
+    .left-detail-noti
+
     .middle-detail,
-    .right-detail {
-        flex: 1 1 100%;
-    }
+    .right-detail 
 
     .filter {
         padding: 0;

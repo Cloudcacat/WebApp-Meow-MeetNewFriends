@@ -1,5 +1,5 @@
 .page {
-    margin: 0 auto ;
+    margin: 0 auto;
     padding: 4rem 3rem 1.5rem 3rem;
     max-width: 1440px;
     gap: 1rem;
@@ -40,6 +40,7 @@
     cursor: pointer;
     /* box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px; */
 }
+
 .filter-button:hover {
     background-color: #DAD0FF;
 }
@@ -96,6 +97,9 @@
     align-self: flex-end;
     justify-content: center;
     align-items: center;
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
 }
 
 .add-circle img {
@@ -186,7 +190,7 @@ button {
     flex-direction: row;
     gap: 0.5rem;
 
-        overflow-x: auto;
+    overflow-x: auto;
     overflow-y: hidden;
     margin: 1rem 0;
     padding: 0;
@@ -233,6 +237,11 @@ button {
     .page {
         margin: 1rem;
         padding-top: 4rem;
+    }
+
+    .add-circle {
+        bottom: 1rem;
+        right: 1rem;
     }
 
     .header-container {
