@@ -31,7 +31,7 @@
     }
     @if (isOwner)
     {
-        <a asp-controller="Activity" asp-action="Edit" class="owner-activity">
+        <a asp-controller="Activity" asp-action="Edit" asp-route-ActivityID=""  class="owner-activity">
             <img src="/assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
         </a>
     }

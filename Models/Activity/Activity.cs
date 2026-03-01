@@ -9,6 +9,7 @@ public class Activity
     public required int MaxParticipants { get; set; }
     public required string Place { get; set; }
     public DateOnly CloseDate { get; set; }
+    public int MinAge { get; set; }
     public List<string>? Question { get; set; }
     public string? Description { get; set; }
     public string? Status { get; set; } 
