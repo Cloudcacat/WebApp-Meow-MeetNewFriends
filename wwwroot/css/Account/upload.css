@@ -194,6 +194,10 @@
         padding: 0.75rem;
     }
 
+    .auth-card p{
+        margin:0;
+    }
+
     .drop-zone {
         height: 28vh;
     }
