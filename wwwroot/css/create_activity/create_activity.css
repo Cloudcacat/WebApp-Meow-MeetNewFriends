@@ -32,17 +32,16 @@ body {
 
 .form_card {
     background-color: rgb(255, 255, 255);
-    padding: 8%;
+    padding: 2em 2em; 
     border-radius: 20px;
     box-shadow: 0 8px 24px rgba(103, 93, 154, 0.08);
-
     border: 1px solid var(--primary-default);
+
 }
 
 form {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;      
 }
 
 .full_width {
@@ -80,7 +79,7 @@ label {
 .form_control:focus {
     border-color: var(--primary-default);
     background-color: rgb(255, 255, 255);
-    box-shadow: 0 0 0 4px var(--primary-lighter);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
 }
 
 textarea.form_control {
@@ -154,8 +153,7 @@ input[type="checkbox"] {
 
 .error_text {
     color: var(--error-default);
-    padding: 10px ;
-    margin-top: 5px;
+    padding: 4px ;
     display: none;
 
 }

@@ -7,7 +7,28 @@
     flex-direction: column;
 }
 
+.card-post-noti  {
+    width: 100%;
+    min-height: 20rem;
+    background-color: white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
 
+.card-post:hover {
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
 .header {
     display: flex;
     flex-direction: column;

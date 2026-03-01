@@ -62,9 +62,10 @@ function toggleAnswer(id) {
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
                         <p class='text-p0'>@Model.Name</p>
-                        <a asp-controller="Profile" asp-action="Index" asp-route-id="@Model.CreatorId" class="text-p2">
-                            by @Model.Creator?.UserName
-                        </a>
+
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="text-p1">
+                        by @Model.Creator?.UserName
+                    </a> 
                         <p class='cat-tag'>@Model.Category</p>
                         <div class='info-container'>
                             <p class='text-p1'>Sign-up deadline</p>
@@ -112,7 +113,10 @@ function toggleAnswer(id) {
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
-                    <img src="@p.User?.ProfilePicture" class="profile-img" />
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        <img src="@p.User?.ProfilePicture" class="profile-img" />
+                    </a> 
+                    
                     <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
                         @p.User?.UserName
                     </a> 
@@ -158,11 +162,13 @@ function toggleAnswer(id) {
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
-                    <img src="@p.User?.ProfilePicture" class="profile-img" />
-                    @* <a asp-controller="Profile" asp-action="Index" asp-route-id="@p.User?.Id" class="text-p1">
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        <img src="@p.User?.ProfilePicture" class="profile-img" />
+                        </a> 
+                    
+                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
                         @p.User?.UserName
-                    </a> *@
-                    <p class='text-p1'>@p.User?.UserName</p>
+                    </a> 
                     </div>
                     <div class='participant-card-btn'>
                         <div class='answer-section'>
