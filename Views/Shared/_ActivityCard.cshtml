@@ -1,12 +1,12 @@
 @model ActivityCardModel
-<a asp-controller="Activity" asp-action="Detail" asp-route-id="@Model.Activity.Id">
+<a asp-controller="Activity" asp-action="Detail" asp-route-id="@Model.Activity?.Id">
     <div class="card-post">
         <div class="left-detail">
             <div class="status">
                 <div class="empty-circle"></div>
                 <p>@Model.Activity?.Status</p>
             </div>
-            <img src="@Model.Activity?.CoverImageUrl" alt="post-pic" />
+            <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
         </div>
 
         <div class="middle-detail">

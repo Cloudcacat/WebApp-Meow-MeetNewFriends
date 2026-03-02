@@ -5,6 +5,7 @@ using WebApp_Meow_MeetNewFriends.Models;
 using WebApp_Meow_MeetNewFriends.Data;
 namespace WebApp_Meow_MeetNewFriends.Controllers;
 
+using System.Runtime.CompilerServices;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -72,38 +73,29 @@ public class FeedController : Controller
             .Include(a => a.Creator)
             .Include(a => a.Participants)
             .AsQueryable();
-
-        var activities = await query
-            .ToListAsync();
-
-
-
-        if (category != null)
+        if (category != null && category.Count > 0 && !category.Contains("all"))
         {
-            if (category.Any())
-            {
-                activities = activities
-                    .Where(card => category.Contains(card.Category))
-                    .ToList();
-            }
+            query = query.Where(a => category.Contains(a.Category));
         }
-        var model = await Task.WhenAll(
-    activities.Select(async a => new ActivityCardModel
-    {
-        Creator = await _userManager.FindByIdAsync(a.CreatorId),
-        Activity = a
-    }));
-        var sortedModel = sort switch
+
+        query = sort switch
         {
-            "ActivityDate" => model.OrderByDescending(c => c.Activity?.ActivityDate).ToList(),
-            "CloseDate" => model.OrderByDescending(c => c.Activity?.CloseDate).ToList(),
-            _ => model.OrderByDescending(c => c.Activity?.Timestamp).ToList()
+            "ActivityDate" => query.OrderByDescending(a => a.ActivityDate),
+            "CloseDate" => query.OrderByDescending(a => a.CloseDate),
+            _ => query.OrderByDescending(a => a.Timestamp)
         };
+        var activities = await query.ToListAsync();
+        var model = activities.Select(a => new ActivityCardModel
+        {
+            Creator = a.Creator,
+            Activity = a
+        }).ToList();
+        
 
         return PartialView("_ActivityFilter", new ViewUserModelActivity
         {
             User = user,
-            ActivityCardModel = sortedModel
+            ActivityCardModel = model
         });
 
 
@@ -140,4 +132,5 @@ public class FeedController : Controller
             User = user,
             ActivityCardModel = model
         });
-    }}
+    }
+}

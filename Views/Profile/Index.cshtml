@@ -23,16 +23,18 @@
             <partial name="_ProfileCard" />
         </div>
     </div>
+
     <div class="filter">
-        <button class="filter-tag" id="Myactivity" onclick="loadActivity('Myactivity', this)">My
+        <button class="filter-tag" id="Myactivity" onclick="loadActivity('Myactivity', this)">My Activity</button>
+        <button class="filter-tag" id="Othersactivity" onclick="loadActivity('Othersactivity', this)">Other's
             Activity</button>
-            <button class="filter-tag" id="Othersactivity" onclick="loadActivity('Othersactivity', this)">Other's
-                Activity</button>
-                <script type="text/javascript" src="/js/useractivity.js"></script>
+        </div>
+
+
+
+        <div class="feed-post" id="feed-post" data-user-username="@Model?.User?.UserName" data-user-id="@Model?.User?.Id">
+
+        </div>
     </div>
 
-    <div class="feed-post" id="feed-post" data-user-username="@Model?.User?.UserName" data-user-id="@Model.User.Id">
-                 <partial name="_ActivityFilter" />
-    </div>
-
-</div>
+    <script type="text/javascript" src="/js/useractivity.js"></script>

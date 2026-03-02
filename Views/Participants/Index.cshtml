@@ -23,6 +23,7 @@
         .Where(p => p.Status == "Approved")
         .ToList();
 
+    
     var others = Model.Participants?
         .Where(p => p.Status != "Approved")
         .ToList();
@@ -110,6 +111,10 @@ function toggleAnswer(id) {
                 {
                 @foreach (var p in approved)
                 {
+                                    Console.WriteLine("??");
+
+                                    Console.WriteLine(p.Answers);
+                Console.WriteLine(Model.Question);
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
@@ -133,13 +138,16 @@ function toggleAnswer(id) {
                     </div>
                     </div>
                     <div class='ans-container hidden'id="answer-@p.Id">
-                        @for (int i = 0; i < Model.Question.Count; i++)
+                        @if (Model.Question != null){
+                            @for (int i = 0; i < Model.Question.Count; i++)
                         {
                             <div class='QnA'>
                                 <p class='text-p1'>@Model.Question[i]</p>
                                 <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
                             </div>
                         }
+                        }
+                        
                         </div>
             
                 </div>
@@ -159,6 +167,7 @@ function toggleAnswer(id) {
         {
             @foreach (var p in others)
             {
+
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
@@ -197,13 +206,15 @@ function toggleAnswer(id) {
                     </div>
                     </div>
                     <div class='ans-container hidden'id="answer-@p.Id">
+                            @if (Model.Question != null){
                             @for (int i = 0; i < Model.Question.Count; i++)
-                            {
-                                <div class='QnA'>
-                                    <p class='text-p1'>@Model.Question[i]</p>
-                                    <p class='text-p2'>@p.Answers[i]</p>
-                                </div>                            
-                            }
+                        {
+                            <div class='QnA'>
+                                <p class='text-p1'>@Model.Question[i]</p>
+                                <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
+                            </div>
+                        }
+                        }
                             </div>
                 </div>
             }
@@ -216,7 +227,7 @@ function toggleAnswer(id) {
         </div>
     </div>
     <div class='end-button'>
-        <a asp-controller="Activity"asp-action="Detail" asp-route-id="@Model.Id"class="btn-back">Back</a>
+        <a asp-controller="Activity"asp-action="Detail" asp-route-id="@Model.Id" class="btn-back">Back</a>
     </div>
 </div>
 </div>

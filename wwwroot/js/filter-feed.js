@@ -1,5 +1,3 @@
-
-
 var currentSort = null;
 
 function applyFilter(categories) {
@@ -7,12 +5,14 @@ function applyFilter(categories) {
     var xhr = new XMLHttpRequest();
 
     var params = "";
-    categories.forEach(function (cat, index) {
-        params += "category=" + encodeURIComponent(cat);
-        if (index < categories.length - 1) {
-            params += "&";
-        }
-    });
+    if (categories.length > 0) {
+        categories.forEach(function (cat, index) {
+            params += "category=" + encodeURIComponent(cat);
+            if (index < categories.length - 1) params += "&";
+        });
+    } else {
+        params = "category=all"; 
+    }
 
     if (currentSort) {
         params += (params ? "&" : "") + "sort=" + encodeURIComponent(currentSort);
@@ -147,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
             this.classList.toggle("selected");
 
             var categories = [];
+            console.log(categories);
             document.querySelectorAll(".filter-tag.selected").forEach(function (selectedTag) {
                 categories.push(selectedTag.dataset.category);
             });
