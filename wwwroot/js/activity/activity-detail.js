@@ -1,7 +1,7 @@
 const configEl = document.getElementById('activity-config');
 const globalActivityId = configEl ? configEl.dataset.activityId : '';
 const globalUserName = configEl ? configEl.dataset.userName : '';
-const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/images/default.png';
+const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/images/profile-default.svg';
 
 
 document.addEventListener('click', async function (e) {
@@ -17,16 +17,19 @@ document.addEventListener('click', async function (e) {
 
         comments.forEach(comment => {
             const showRepliesHtml = comment.replyCount > 0 
-                ? `<p class="label toggle-replies" data-comment-id="${comment.id}" data-count="${comment.replyCount}">↪ Show replies (${comment.replyCount})</p>` 
-                : '';
+            ? `<p class="label toggle-replies" data-comment-id="${comment.id}" data-count="${comment.replyCount}">
+                 <img src="/assets/icon/show.svg" alt="reply icon" class="reply-icon-img" />
+                 <span>Show replies (${comment.replyCount})</span>
+               </p>` 
+            : '';
 
             const html = `
                 <div class="comment-item" data-comment-id="${comment.id}">
                     <div class="comment-box">
-                        <img src="${comment.profilePicture ?? '/images/default.png'}" class="avatar"/>
+                        <img src="${comment.profilePicture ?? '/images/profile-default.svg'}" class="avatar"/>
                         <div class="detail">
                             <p class="label">${comment.userName}</p>
-                            <p>${comment.content}</p>
+                            <p class="comment-text">${comment.content}</p>
                             <p class="label reply-btn">Reply</p>
                             ${showRepliesHtml}
                         </div>
@@ -97,36 +100,48 @@ document.addEventListener('click', async function (e) {
         return;
     }
 
-    if (e.target.classList.contains('toggle-replies')) {
-        const btn = e.target;
-        const count = btn.dataset.count;
-        const container = btn.closest('.comment-item').querySelector('.replies');
-
+    const toggleBtn = e.target.closest('.toggle-replies');
+    if (toggleBtn) {
+        const count = toggleBtn.dataset.count;
+        const container = toggleBtn.closest('.comment-item').querySelector('.replies');
+    
         if (!container.classList.contains('loaded')) {
-            const commentId = btn.dataset.commentId;
+            const commentId = toggleBtn.dataset.commentId;
             const res = await fetch(`/Reply/GetByComment?commentId=${commentId}`);
             const replies = await res.json();
-            console.log(replies);
+            
             replies.forEach(r => {
-                console.log(r.userName);
                 container.insertAdjacentHTML('beforeend', `
                     <div class="comment-box reply">
-                    
-                        <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}"><img src="${r.profilePicture ?? '/images/default.png'}" class="avatar" /></a>  
+                        <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
+                            <img src="${r.profilePicture ?? '/images/profile-default.svg'}" class="avatar" />
+                        </a>  
                         <div class="detail">
-                            <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}"><p class="label username-text">${r.userName}</p></a>
-                            <p>${r.content}</p>
+                            <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
+                                <p class="label username-text">${r.userName}</p>
+                            </a>
+                            <p class="comment-text">${r.content}</p>
                             <p class="label reply-btn nested-reply">Reply</p> 
                         </div>
                     </div>
                 `);
             });
-
             container.classList.add('loaded');
         }
-
+    
         container.classList.toggle('hidden');
-        btn.textContent = container.classList.contains('hidden') ? `↪ Show replies (${count})` : '↩ Hide replies';
+        
+        if (container.classList.contains('hidden')) {
+            toggleBtn.innerHTML = `
+                <img src="/assets/icon/show.svg" alt="reply icon" class="reply-icon-img" />
+                <span>Show replies (${count})</span>
+            `;
+        } else {
+            toggleBtn.innerHTML = `
+                <img src="/assets/icon/hide.svg" alt="hide icon" class="reply-icon-img" />
+                <span>Hide replies</span>
+            `;
+        }
         return;
     }
 
@@ -164,7 +179,7 @@ document.addEventListener("keypress", function (e) {
                             <img src="${globalUserAvatar}" class="avatar" />
                             <div class="detail">
                                 <p class="label username-text">${globalUserName}</p>
-                                <p>${content}</p>
+                                <p class="comment-text">${content}</p>
                                 <p class="label reply-btn nested-reply">Reply</p> 
                             </div>
                         </div>
@@ -220,7 +235,7 @@ document.addEventListener("keypress", function (e) {
                                 <img src="${globalUserAvatar}" class="avatar" />
                                 <div class="detail">
                                     <p class="label">${globalUserName}</p>
-                                    <p>${content}</p>
+                                    <p class="comment-text">${content}</p>
                                     <p class="label reply-btn">Reply</p>
                                 </div>
                             </div>

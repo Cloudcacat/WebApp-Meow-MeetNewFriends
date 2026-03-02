@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using WebApp_Meow_MeetNewFriends.Models;
+namespace WebApp_Meow_MeetNewFriends.Models.ViewModels;
+
 public class ActivityDetailViewModel
 {
     public Activity Activity { get; set; } = null!;

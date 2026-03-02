@@ -1,5 +1,6 @@
 namespace WebApp_Meow_MeetNewFriends.Data;
 
+using WebApp_Meow_MeetNewFriends.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
