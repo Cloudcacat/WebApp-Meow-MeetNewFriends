@@ -19,16 +19,15 @@ public class FeedController : Controller
         _userManager = userManager;
     }
 
-
-
     public async Task<IActionResult> Index()
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var user = await _userManager.GetUserAsync(HttpContext.User);
         var query = _context.Activities
+            .AsNoTracking()
             .Include(a => a.Creator)
             .Include(a => a.Participants)
-            .Where(a=> a.CloseDate >= today)
+            .Where(a => a.CloseDate >= today)
             .AsQueryable();
 
         if (user != null)
@@ -36,7 +35,7 @@ public class FeedController : Controller
             query = query.Where(a => a.CreatorId != user.Id);
             if (user.BirthDay != null && user.BirthDay.HasValue)
             {
-                
+
                 var age = today.Year - user.BirthDay.Value.Year;
                 if (user.BirthDay.Value > today.AddYears(-age))
                     age--;
@@ -45,11 +44,9 @@ public class FeedController : Controller
 
         }
 
-
         var activities = await query
             .OrderByDescending(a => a.Timestamp)
             .ToListAsync();
-
 
         var model = activities.Select(a => new ActivityCardModel
         {
@@ -70,18 +67,16 @@ public class FeedController : Controller
     public async Task<IActionResult> Filter(List<string> category, string sort)
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);
-        var activities = await _context.Activities
+        var query = _context.Activities
+            .AsNoTracking()
             .Include(a => a.Creator)
             .Include(a => a.Participants)
-            .OrderByDescending(c => c.Timestamp)
+            .AsQueryable();
+
+        var activities = await query
             .ToListAsync();
-        var activityCards = await Task.WhenAll(
-    activities.Select(async a => new ActivityCardModel
-    {
-        Creator = await _userManager.FindByIdAsync(a.CreatorId),
-        Activity = a
-    })
-                                                );
+
+
 
         if (category != null)
         {
@@ -112,57 +107,37 @@ public class FeedController : Controller
         });
 
 
-
-
-
     }
-    public async Task<IActionResult> Search(String search_input)
+    public async Task<IActionResult> Search(string search_input)
     {
-
         var user = await _userManager.GetUserAsync(HttpContext.User);
-        var activities = await _context.Activities
+
+        var query = _context.Activities
+            .AsNoTracking()
             .Include(a => a.Creator)
             .Include(a => a.Participants)
-            .OrderByDescending(c => c.Timestamp)
-            .ToListAsync();
-        var activityCards = await Task.WhenAll(
-            activities.Select(async a => new ActivityCardModel
-            {
-                Creator = await _userManager.FindByIdAsync(a.CreatorId),
-                Activity = a
-            })
-                                        );
-        if (search_input == null)
+            .AsQueryable();
+
+        if (!string.IsNullOrEmpty(search_input))
         {
-            return PartialView("_ActivityFilter", new ViewUserModelActivity
-            {
-                User = user,
-                ActivityCardModel = activityCards.ToList()
-            });
+            var lower = search_input.ToLower();
+            query = query.Where(a =>
+                a.Name.ToLower().Contains(lower) ||
+                (a.Description != null && a.Description.ToLower().Contains(lower))
+            );
         }
-        else
+
+        var activities = await query.ToListAsync();
+
+        var model = activities.Select(a => new ActivityCardModel
         {
-            search_input = search_input.ToLower();
-            activities = activities
-.Where(a =>
-    a.Name.ToLower().Contains(search_input) ||
-    (a.Description != null && a.Description.ToLower().Contains(search_input))
-)
-            .ToList();
-        }
-        var model = await Task.WhenAll(
-    activities.Select(async a => new ActivityCardModel
-    {
-        Creator = await _userManager.FindByIdAsync(a.CreatorId),
-        Activity = a
-    })
-                                                );
+            Creator = a.Creator,
+            Activity = a
+        }).ToList();
+
         return PartialView("_ActivityFilter", new ViewUserModelActivity
         {
             User = user,
-            ActivityCardModel = model.ToList()
+            ActivityCardModel = model
         });
-
-    }
-
-}
+    }}

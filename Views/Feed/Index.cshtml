@@ -42,18 +42,18 @@
 
     <div class="middle-bar">
         <button style="border:none;" class="filter-button" ">
-            <img src="~/assets/icon/rivet-icons_filter-solid.svg" alt="filter-icon" />
+            <img src=" ~/assets/icon/rivet-icons_filter-solid.svg" alt="filter-icon" />
         </button>
         <div class="search-div">
             <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
             <input class="search-bar" type="search" id="search-input" name="search-input" placeholder="Search...">
-            <script type="text/javascript" src="~/js/search.js"></script>
+            <script type="text/javascript" src="~/js/search.js" asp-append-version="true"></script>
         </div>
     </div>
     <div id="filterdropdown" class="dropdown-overlay" style="display:none;">
         <div class="sort-option" data-sort="ActivityDate">Sort by Activity Date</div>
         <div class="sort-option" data-sort="CloseDate">Sort by Closed Sign-up Date</div>
-        <div class="sort-option activity-type" >Sort by Activity Type</div>
+        <div class="sort-option activity-type">Sort by Activity Type</div>
     </div>
     <div id="filterPopup" class="popup-overlay" style="display:none;">
         <div class="popup-box">
@@ -69,20 +69,20 @@
         </div>
         <div style="margin-top:15px;">
             <button class="popupbutton" id="applyFilter">Apply</button>
-            <button class="popupbutton cancel-btn" >Cancel</button>
-            
+            <button class="popupbutton cancel-btn">Cancel</button>
+
         </div>
 
     </div>
     <div class="filter">
-        
+
         @foreach (dynamic item in category_list)
         {
             <partial name="_Filterbutton" model="(item)" />
         }
 
     </div>
-        <script type="text/javascript" src="~/js/filter-button.js"></script>
+    <script type="text/javascript" src="~/js/filter-button.js"></script>
     <div class="feed-post">
         <partial name="_ActivityFilter" />
     </div>

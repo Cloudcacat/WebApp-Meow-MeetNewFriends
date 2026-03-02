@@ -1,7 +1,7 @@
 @model Notification
 <a asp-controller="Activity" asp-action="Detail" asp-route-id="@Model.ActivityId">
-    <div class="card-post-noti">
-        <div class="left-detail-noti">
+    <div class="card-post">
+        <div class="left-detail">
             <img src="@Model.Activity?.CoverImageUrl" alt="post-pic" />
         </div>
         <div class="middle-detail">
@@ -13,7 +13,7 @@
                     <p>Notify:</p>
                     <p class="notify">@Model.Content</p>
                 </div>
-
+                
             </div>
         </div>
     </div>

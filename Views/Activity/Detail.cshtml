@@ -67,7 +67,9 @@
         <!-- LEFT : main info -->
         <div class="activity-info">
             <h2>@Model!.Activity.Name</h2>
-            <p>by @Model!.Activity.Creator.UserName</p>
+            <a style = "text-decoration:none" asp-controller="Profile" asp-action="Index" asp-route-username="@Model!.Activity.Creator.UserName" class="text-p1">
+                        <p>by @Model!.Activity.Creator.UserName</p>
+                    </a> 
             <span class="tag">@Model!.Activity.Category</span>
 
             <p class="meta">
@@ -137,7 +139,7 @@
     else
     {
         <p class="label">
-            <a href="/Identity/Account/Login">Login</a> to comment
+            <a href="/Account/Login">Login</a> to comment
         </p>
     }
     

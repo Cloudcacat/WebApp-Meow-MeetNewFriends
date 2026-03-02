@@ -25,6 +25,7 @@ public class NotificationsController : Controller
 
     var notifications = await _context.Notifications
         .Where(n => n.ApplicationUser.Id == user.Id)
+        .Include(n=>n.Activity)
         .ToListAsync();
     var model = new NotifyModel{};
         if (notifications.Any())
@@ -32,6 +33,7 @@ public class NotificationsController : Controller
             model = new NotifyModel
     {
         User = user,
+        
         UnreadNotifications = notifications
             .Where(n => !n.StatusRead)
             .OrderByDescending(n => n.Timestamp),
