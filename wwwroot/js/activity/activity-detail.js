@@ -3,6 +3,16 @@ const globalActivityId = configEl ? configEl.dataset.activityId : '';
 const globalUserName = configEl ? configEl.dataset.userName : '';
 const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/images/profile-default.svg';
 
+function formatMentions(text) {
+    if (!text) return "";
+    return text.replace(/@([a-zA-Z0-9_]+)/g, '<a href="/Profile/Index?username=$1" class="mention-link">@$1</a>');
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll('.comment-text').forEach(function(el) {
+        el.innerHTML = formatMentions(el.innerHTML);
+    });
+});
 
 document.addEventListener('click', async function (e) {
 
@@ -120,7 +130,7 @@ document.addEventListener('click', async function (e) {
                             <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
                                 <p class="label username-text">${r.userName}</p>
                             </a>
-                            <p class="comment-text">${r.content}</p>
+                            <p class="comment-text">${formatMentions(r.content)}</p>
                             <p class="label reply-btn nested-reply">Reply</p> 
                         </div>
                     </div>
@@ -179,7 +189,7 @@ document.addEventListener("keypress", function (e) {
                             <img src="${globalUserAvatar}" class="avatar" />
                             <div class="detail">
                                 <p class="label username-text">${globalUserName}</p>
-                                <p class="comment-text">${content}</p>
+                                <p class="comment-text">${formatMentions(content)}</p>
                                 <p class="label reply-btn nested-reply">Reply</p> 
                             </div>
                         </div>
@@ -191,15 +201,15 @@ document.addEventListener("keypress", function (e) {
 
                     inputField.closest('.reply-input-container').remove();
                 } else if (response.status === 401) {
-                    alert("กรุณาเข้าสู่ระบบก่อนตอบกลับ");
+                    alert("please log in to reply");
                     inputField.disabled = false;
                 } else {
-                    alert("เกิดข้อผิดพลาด");
+                    alert("Something went wrong while posting the reply");
                     inputField.disabled = false;
                 }
             })
             .catch(() => {
-                alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
+                alert("can't connect to server");
                 inputField.disabled = false;
             });
         }

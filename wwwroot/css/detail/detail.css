@@ -12,6 +12,7 @@
 
 .comment-box input {
     font-size: 20px;
+    box-sizing: border-box;
 }
 
 .comment-text {
@@ -304,33 +305,85 @@
   color:  #8158D4;
 }
 
+.mention-link {
+  color: #8158D4; 
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mention-link:hover {
+  text-decoration: underline;
+}
+
+#mainCommentInput,
+.sub-reply-input {
+    color: #8158D4;
+}
 
 
-/* ===== MOBILE ===== */
-@media (max-width: 768px) {
-
-  .activity {
-    flex-direction: column;
-    align-items: stretch;
+@media screen and (max-width: 1050px) {
+  .participants {
+      width: 100% !important;
+      padding: 15px !important;
+      align-items: center !important; 
   }
 
-  .activity-right {
-    justify-content: center;
-    align-items: center;
+  .activity-detail-container {
+      width: 100% !important;
+      padding: 20px 15px !important;
+      box-sizing: border-box !important;
   }
 
-  .activity-left {
-    display: flex;
-    justify-content: center;
+  .activity-detail-i {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      gap: 20px !important;
+      margin-top: 20px !important;
   }
 
-  .activity-top {
-    flex-direction: column;
-    gap: 16px;
+  .activity-detail-ii {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      width: 100% !important;
   }
 
-  .detail-box {
-    text-align: center;
+  .activity-detail-info {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 15px !important;
+      width: 100% !important;
   }
-  
+
+  .activity-detail-info-left,
+  .activity-detail-info-right {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      width: 100% !important;
+      gap: 10px !important;
+  }
+
+  .info-container {
+      display: flex !important;
+      justify-content: center !important;
+      width: 100% !important;
+  }
+
+  .text-head, .text-p0, .text-p1, .text-p2, .cat-tag {
+      text-align: center !important;
+  }
+
+  .act-pic {
+      width: 100% !important;
+      max-width: 250px !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1;
+  }
 }
