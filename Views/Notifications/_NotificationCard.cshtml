@@ -2,7 +2,7 @@
 <a asp-controller="Activity" asp-action="Detail" asp-route-id="@Model.ActivityId">
     <div class="card-post">
         <div class="left-detail">
-            <img src="@Model.Activity?.CoverImageUrl" alt="post-pic" />
+            <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
         </div>
         <div class="middle-detail">
             <h2 class="event-header">@Model.Activity?.Name</h2>

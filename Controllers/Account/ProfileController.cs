@@ -35,13 +35,14 @@ public class ProfileController : Controller
         if (user == null) return NotFound();
 
         bool iscurrentOwner = (user.Id == currentUser?.Id);
-
-        var activities = await _context.Activities
+        var query = _context.Activities
+            .AsNoTracking()
             .Include(a => a.Creator)
             .Include(a => a.Participants)
             .Where(a => a.Participants.Any(p => p.UserId == user.Id)
                      || a.CreatorId == user.Id)
-            .ToListAsync();
+            .AsQueryable();
+        var activities = await query.ToListAsync();
 
         var viewModel = new ViewUserModelActivity
         {
@@ -59,93 +60,49 @@ public class ProfileController : Controller
     [Authorize]
     public async Task<IActionResult> LoadActivities(string type = "Myactivity", string? username = null)
     {
-        ApplicationUser? user;
-
-        if (username == null)
-        {
-            user = await _userManager.GetUserAsync(User);
-        }
-        else
-        {
-            user = await _userManager.FindByNameAsync(username);
-        }
-        ///Console.WriteLine("load : "+ user);
         var activities = await FilteredActivities(type, username);
-
-        ///Console.WriteLine(activities == null);
         return PartialView("_ActivityFilter", activities);
     }
 
     [Authorize]
     public async Task<ViewUserModelActivity> FilteredActivities(string type, string? username = null)
     {
-        ApplicationUser? user;
+        ApplicationUser? user = username == null
+            ? await _userManager.GetUserAsync(User)
+            : await _userManager.FindByNameAsync(username);
 
-        if (username == null)
-        {
-            user = await _userManager.GetUserAsync(User);
-        }
-        else
-        {
-            user = await _userManager.FindByNameAsync(username);
-        }
-
-        // ADD THIS
         if (user == null)
             throw new ArgumentException("User not found.");
 
         var currentUser = await _userManager.GetUserAsync(User);
-        bool isOwner = (user.Id == currentUser?.Id);
+        bool isOwner = user.Id == currentUser?.Id;
+
+        var query = _context.Activities
+            .AsNoTracking()
+            .Include(a => a.Creator)
+            .Include(a => a.Participants)
+            .AsQueryable();
+
         if (type == "Othersactivity")
-        {
-            var activities = await _context.Activities
-    .Include(a => a.Creator)
-    .Include(a => a.Participants)
-        .ThenInclude(p => p.User)  // ADD THIS
-    .Where(a => a.Participants.Any(p => p.User.Id == user.Id))
-    .ToListAsync();
-
-            var model = await Task.WhenAll(
-                activities.Select(async a => new ActivityCardModel
-                {
-                    Creator = await _userManager.FindByIdAsync(a.CreatorId),
-                    Activity = a
-                })
-                                            );
-
-            var card = new ViewUserModelActivity
-            {
-                User = user,
-                ActivityCardModel = model.ToList(),
-
-            };
-            return card;
-        }
+            query = query
+                .Where(a => a.Participants.Any(p => p.User.Id == user.Id  && p.Status == "Approved"));
         else
+            query = query.Where(a => a.Creator.Id == user.Id);
+
+        var activities = await query.ToListAsync();
+
+        var model = activities.Select(a => new ActivityCardModel
         {
-            var activities = await _context.Activities
-             .Include(a => a.Creator)
-             .Include(a => a.Participants)
-             .Where(a => a.Creator.Id == user.Id)
-             .ToListAsync();
+            Creator = a.Creator,
+            Activity = a
+        }).ToList();
 
-            var model = await Task.WhenAll(
-                activities.Select(async a => new ActivityCardModel
-                {
-                    Creator = await _userManager.FindByIdAsync(a.CreatorId),
-                    Activity = a
-                })
-                                            );
-            var card = new ViewUserModelActivity
-            {
-                User = user,
-                ActivityCardModel = model.ToList(),
-                Isowner = isOwner
-            };
-            return card;
-        }
-
-
+        return new ViewUserModelActivity
+        {
+            User = user,
+            ActivityCardModel = model,
+            Isowner = isOwner
+        };
     }
 
     [HttpGet]

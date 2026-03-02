@@ -1,3 +1,4 @@
+
 function loadActivity(action, element) {
 
     document.querySelectorAll(".filter-tag").forEach(function (tag) {
@@ -15,7 +16,6 @@ function loadActivity(action, element) {
         if (xhr.readyState === 4) {
             if (xhr.status === 200) {
                 document.querySelector(".feed-post").innerHTML = xhr.responseText;
-
                 window.history.pushState({}, "",
                     "/Profile?type=" + action +
                     "&username=" + (username ?? "")
