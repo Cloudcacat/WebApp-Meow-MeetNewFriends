@@ -3,17 +3,19 @@
 @using WebApp_Meow_MeetNewFriends.Models;
 @inject UserManager<ApplicationUser> UserManager
 <div class="profile-pic">
-    @if (@Model.Isowner){
+    @if (@Model.Isowner)
+    {
         <a asp-controller="Account" asp-action="UploadProfileImage">
-            
-        <img src="@(Model?.User?.ProfilePicture ?? "/assets/icon/profile-default.svg")" alt="post-pic" />
 
-    </a>
+            <img src="@(Model?.User?.ProfilePicture ?? "/assets/icon/profile-default.svg")" alt="post-pic" />
+
+        </a>
     }
-    else {
+    else
+    {
         <img src="@(Model?.User?.ProfilePicture ?? "/assets/icon/profile-default.svg")" alt="post-pic" />
     }
-    
+
 </div>
 <div class="profile-detail">
     <div class="username-header">
@@ -37,30 +39,33 @@
 
         <h2 class="username">@Model?.User?.UserName</h2>
     </div>
-    @if(@Model?.User?.BirthDay != null) {
+    @if (@Model?.User?.BirthDay != null)
+    {
         <div class="user-birthday">
-        <p class="header">Birthday</p>
-        <p>@Model?.User?.BirthDay</p>
-    </div>
+            <p class="header">Birthday</p>
+            <p>@Model?.User?.BirthDay</p>
+        </div>
     }
-    @if(@Model?.User?.PhoneNumber != null ){
+    @if (@Model?.User?.PhoneNumber != null)
+    {
         <div class="user-phone">
-        <p class="header">Phone</p>
-        <p>@Model?.User?.PhoneNumber</p>
-    </div>
+            <p class="header">Phone</p>
+            <p>@Model?.User?.PhoneNumber</p>
+        </div>
     }
-    @if(Model?.User?.Interests != null){
-       <div class="user-tag">
-        @if (Model?.User?.Interests != null && Model.User.Interests.Any())
+    <div class="user-tag">
+        @if (Model?.User?.Interests != null)
         {
-            @foreach (var item in Model.User.Interests)
+
+            @if (Model?.User?.Interests != null && Model.User.Interests.Any())
             {
-                <partial name="_UserInterest" model="item" />
+                @foreach (var item in Model.User.Interests)
+                {
+                    <partial name="_UserInterest" model="item" />
+                }
             }
         }
-    </div> 
-    }
-    
+    </div>
 </div>
 @if (@Model.Isowner)
 {

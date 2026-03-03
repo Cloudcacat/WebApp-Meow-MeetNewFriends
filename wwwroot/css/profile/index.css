@@ -37,7 +37,7 @@ button {
     flex: 0 1 25%;
     display: flex;
     justify-content: center;
-    align-content: center; 
+    align-items: flex-start;
 }
 
 .profile-pic a{
@@ -47,21 +47,20 @@ button {
 }
 
 .profile-pic img{
-     width: 10rem; 
+    width: 10rem; 
     height: 10rem; 
     object-fit: cover;
     border-radius: 50%;
 }
 
 .profile-detail {
-    margin: 1rem 0 0 0;
+
+    padding: 1rem 0 0 1rem;
     flex: 1 1 40%;
     display: flex;
-    /* ← add */
     flex-direction: column;
-    /* ← add */
-    justify-content: space-between;
-    /* ← add */
+    justify-content: space-around;
+
 }
 .editlogoutdiv{
     flex: 0 0 auto;

@@ -1,6 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Feed Page";
-    List<string>? category_list = new List<string> {"Sport",
+    List<string>? category_list = new List<string> {"All","Sport",
 "Education",
 "Music",
 "Drama",
@@ -12,7 +12,7 @@
 "Health",
 "Make Friend",
 "Food & Cafe",
-"ECT"};
+"etc."};
 }
 
 @section Styles {
@@ -47,9 +47,7 @@
         <div class="search-div">
             <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
             <input class="search-bar" type="search" id="search-input" name="search-input" placeholder="Search...">
-
         </div>
-
     </div>
     <div style="position: relative;">
         <div id="filterdropdown" class="dropdown-overlay" style="display:none;">
@@ -69,16 +67,14 @@
                     }
                 </div>
             </div>
-        </div>
-        <div style="margin-top:15px;">
-            <button class="popupbutton" id="applyFilter">Apply</button>
-            <button class="popupbutton cancel-btn">Cancel</button>
-
+            <div class ="applycategorybutton" style="margin-top:15px;">     
+                <button class="popupbutton cancel-btn">Cancel</button>
+                <button class="popupbutton apply-btn" id="applyFilter">Apply</button>
+            </div>
         </div>
 
     </div>
     <div class="filter">
-
         @foreach (dynamic item in category_list)
         {
             <partial name="_Filterbutton" model="(item)" />
