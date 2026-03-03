@@ -84,7 +84,7 @@ function toggleAnswer(id) {
                         <div class='info-container'>
                             <img class='info-icon'src="~/assets/icon/group-size.svg" alt="group-size-icon" />
                             <p class='text-p1'>Group size</p>
-                            <p class='text-p2'>@Model.MaxParticipants</p>
+                            <p class='text-p2'>@approvedCount/@Model.MaxParticipants</p>
                         </div>
                         <div class='info-container'>
                             <img class='info-icon' src="~/assets/icon/date.svg" alt="date-icon" />
@@ -118,10 +118,7 @@ function toggleAnswer(id) {
                 {
                 @foreach (var p in approved)
                 {
-                                    Console.WriteLine("??");
-
-                                    Console.WriteLine(p.Answers);
-                Console.WriteLine(Model.Question);
+                        
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
