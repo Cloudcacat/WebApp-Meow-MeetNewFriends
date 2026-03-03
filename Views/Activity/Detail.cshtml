@@ -39,12 +39,28 @@
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
 <section class="card">
-    @if (isOwner)
-    {
-        <a asp-controller="Activity" asp-action="Edit" class="owner-activity">
-            <img src="/assets/icon/tabler-edit.svg" alt="edit" class="edit-icon" />
-        </a>
-    }
+    <div class="header-row">
+        <div class="status">
+            @if (isOwner) {
+                <div class="empty-circle @Model.Activity?.Status"></div>
+                <p>@Model.Activity?.Status</p>
+            }
+            else {
+                <div class="empty-circle @Model.CurrentUserParticipation?.Status"></div>
+                <p>@Model.CurrentUserParticipation?.Status</p>
+            }
+        </div>
+        @if (isOwner)
+        {
+            <div><a class="edit-area" asp-controller="Activity" 
+                asp-action="Edit" 
+                asp-route-id="@Model.Activity.Id">
+                <img class="edit-icon" 
+                        src="/assets/icon/tabler-edit.svg" 
+                        alt="edit-icon" />
+            </a></div>
+        }
+    </div>
   <div class="activity">
 
     <!-- LEFT -->
@@ -130,7 +146,7 @@
     @if (User.Identity!.IsAuthenticated)
     {
         <div class="comment-box">
-            <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.CurrentUserName"><img src="@(Model.CurrentUserProfilePicture ?? Url.Content("/images/profile-default.svg"))" class="avatar" /></a>
+            <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.CurrentUserName"><img src="@(Model.CurrentUserProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))" class="avatar" /></a>
             <div class="detail">
                 <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.CurrentUserName"><p class="label">@Model.CurrentUserName</p></a>
                 <input type="text"
@@ -151,7 +167,7 @@
     {
         <div class="comment-item" data-comment-id="@comment.Id">
             <div class="comment-box">
-                <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><img src="@(comment.ProfilePicture ?? Url.Content("/images/profile-default.svg"))" class="avatar" /></a>
+                <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><img src="@(comment.ProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))" class="avatar" /></a>
                 
                 <div class="detail">
                     <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><p class="label">@comment.UserName</p></a>
@@ -186,7 +202,7 @@
 </section>
 
 <!-- Buttons -->
-<div class="actions">
+<section class="actions">
     @if (isOwner)
     {
         @if (!isClosed) 
@@ -197,12 +213,12 @@
                 <partial name="Components/_Button" model='("Close Sign-up", "btn-white", (string?)null, "submit")' />
             </form>
         }
+        
         <partial name="Components/_Button"
-         model='("View Participants",
+        model='("View Participants",
                 "btn-purple",
                 Url.Action("Index", "Participants", new { id = Model.Activity.Id }),
                 "")' />
-        
     }
     else
     {
@@ -211,7 +227,7 @@
             <form method="post" asp-action="Leave" asp-controller="Activity">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="activityId" value="@Model.Activity.Id" />
-                <partial name="Components/_Button" model='("Leave", "btn-red", (string?)null, "submit")' />
+                <partial name="Components/_Button" model='("Leave", "btn-white", (string?)null, "submit")' />
             </form>
         }
         else if (!isClosed)
@@ -224,11 +240,10 @@
         }
         else
         {
-            <button class="btn btn-white" disabled style="opacity: 0.5; cursor: not-allowed;">Closed</button>
+            <button class="btn btn-red" disabled style="opacity: 0.5; cursor: not-allowed;">Closed</button>
         }
     }
-</div>
-
+</section>
 </main>
 
 @section Scripts {

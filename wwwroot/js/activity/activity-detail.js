@@ -1,12 +1,7 @@
 const configEl = document.getElementById('activity-config');
 const globalActivityId = configEl ? configEl.dataset.activityId : '';
 const globalUserName = configEl ? configEl.dataset.userName : '';
-const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/images/profile-default.svg';
-
-function formatMentions(text) {
-    if (!text) return "";
-    return text.replace(/@([a-zA-Z0-9_]+)/g, '<a href="/Profile/Index?username=$1" class="mention-link">@$1</a>');
-}
+const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/assets/image/profile-default.svg';
 
 document.addEventListener("DOMContentLoaded", function() {
     document.querySelectorAll('.comment-text').forEach(function(el) {
@@ -36,7 +31,7 @@ document.addEventListener('click', async function (e) {
             const html = `
                 <div class="comment-item" data-comment-id="${comment.id}">
                     <div class="comment-box">
-                        <img src="${comment.profilePicture ?? '/images/profile-default.svg'}" class="avatar"/>
+                        <img src="${comment.profilePicture ?? '/assets/image/profile-default.svg'}" class="avatar"/>
                         <div class="detail">
                             <p class="label">${comment.userName}</p>
                             <p class="comment-text">${comment.content}</p>
@@ -72,12 +67,16 @@ document.addEventListener('click', async function (e) {
         const mainCommentId = commentItem.dataset.commentId;
         let tagPrefix = "";
 
+        let mentionedUserId = "";
+
         if (btn.classList.contains('nested-reply')) {
             const nameElement = btn.closest('.detail').querySelector('.username-text');
             if (nameElement) {
                 const username = nameElement.innerText.trim();
-                tagPrefix = `@${username} `; 
+                tagPrefix = `@${username} `;
             }
+        
+            mentionedUserId = btn.closest('.comment-box').dataset.userid || "";
         }
 
         let replyInputBox = commentItem.querySelector('.reply-input-container');
@@ -94,7 +93,7 @@ document.addEventListener('click', async function (e) {
             replyInputBox.innerHTML = `
                 <img src="${globalUserAvatar}" class="avatar" />
                 <div class="detail" style="width: 100%;">
-                    <input type="text" class="sub-reply-input" placeholder="Write a reply..." data-main-comment-id="${mainCommentId}" style="width: 100%;" />
+                    <input type="text" class="sub-reply-input" data-mentioned-user-id="${userId}" placeholder="Write a reply..." data-main-comment-id="${mainCommentId}" style="width: 100%;" />
                 </div>
             `;
             
@@ -122,15 +121,15 @@ document.addEventListener('click', async function (e) {
             
             replies.forEach(r => {
                 container.insertAdjacentHTML('beforeend', `
-                    <div class="comment-box reply">
+                    <div class="comment-box reply" data-userid="${r.userId}">
                         <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
-                            <img src="${r.profilePicture ?? '/images/profile-default.svg'}" class="avatar" />
+                            <img src="${r.profilePicture ?? '/assets/image/profile-default.svg'}" class="avatar" />
                         </a>  
                         <div class="detail">
                             <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
                                 <p class="label username-text">${r.userName}</p>
                             </a>
-                            <p class="comment-text">${formatMentions(r.content)}</p>
+                            <p class="comment-text">${r.content}</p>
                             <p class="label reply-btn nested-reply">Reply</p> 
                         </div>
                     </div>
@@ -170,6 +169,7 @@ document.addEventListener("keypress", function (e) {
             const inputField = e.target;
             const content = inputField.value.trim();
             const mainCommentId = inputField.getAttribute("data-main-comment-id");
+            const mentionedUserId = inputField.dataset.mentionedUserId || null;
 
             if (content === "") return;
             inputField.disabled = true;
@@ -179,13 +179,14 @@ document.addEventListener("keypress", function (e) {
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({
                     commentId: mainCommentId,
-                    content: content
+                    content: content,
+                    mentionedUserId: mentionedUserId
                 })
             })
             .then(response => {
                 if (response.ok) {
                     const newReplyHtml = `
-                        <div class="comment-box reply">
+                        <div class="comment-box reply" data-userid="${r.userId}">
                             <img src="${globalUserAvatar}" class="avatar" />
                             <div class="detail">
                                 <p class="label username-text">${globalUserName}</p>
