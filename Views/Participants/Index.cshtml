@@ -137,6 +137,7 @@ function toggleAnswer(id) {
                         <p class='status'>@p.Status</p>
                     </div>
                     </div>
+                    @if (Model.Question != null){
                     <div class='ans-container hidden'id="answer-@p.Id">
                         @for (int i = 0; i < Model.Question.Count; i++)
                         {
@@ -146,8 +147,8 @@ function toggleAnswer(id) {
                             </div>
                         }
                         </div>
-            
-                </div>
+                    }
+                    </div>
                 }
                 }
                 else
@@ -206,15 +207,17 @@ function toggleAnswer(id) {
                     }
                     </div>
                     </div>
+                    @if (Model.Question != null){
                     <div class='ans-container hidden'id="answer-@p.Id">
                             @for (int i = 0; i < Model.Question.Count; i++)
                             {
                                 <div class='QnA'>
                                     <p class='text-p1'>@Model.Question[i]</p>
-                                    <p class='text-p2'>@p.Answers[i]</p>
+                                    <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
                                 </div>                            
                             }
                             </div>
+                    }
                 </div>
             }
         }
