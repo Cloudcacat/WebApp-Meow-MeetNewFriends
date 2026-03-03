@@ -27,8 +27,8 @@
     var others = Model.Participants?
         .Where(p => p.Status != "Approved")
         .ToList();
-
 }
+
 
 
 <script>
@@ -54,11 +54,11 @@ function toggleAnswer(id) {
         asp-action="Edit" 
         asp-route-id="@Model.Id">
         <img class="edit-button" 
-            src="~/assets/icon/edit.svg" 
-            alt="edit-icon" />
+            src="~/assets/icon/parti-edit-icon.svg" 
+            alt="edit" />
         </a>
         <div class='activity-detail-i'>
-            <img class="act-pic"src="@(Model.CoverImageUrl ??Url.Content("~/assets/image/act-default-pic.png"))"alt="activity image" />
+            <img class="act-pic"src="@(Model.CoverImageUrl ??Url.Content("~/assets/image/act-default.png"))"alt="activity image" />
             <div class='activity-detail-ii'>
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
@@ -118,13 +118,18 @@ function toggleAnswer(id) {
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
+                        @{
+                            var profileImage = string.IsNullOrEmpty(p.User?.ProfilePicture)
+                            ? Url.Content("~/assets/image/profile-default.png")
+                            : p.User.ProfilePicture;
+                        }
                         <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
-                        <img src="@p.User?.ProfilePicture" class="profile-img" />
-                    </a> 
+                        <img src="@profileImage" class="profile-img" />
+                        </a> 
                     
-                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
                         @p.User?.UserName
-                    </a> 
+                        </a> 
                     
                     </div>
                     <div class='answer-section'>
@@ -137,6 +142,7 @@ function toggleAnswer(id) {
                         <p class='status'>@p.Status</p>
                     </div>
                     </div>
+                    @if (Model.Question != null){
                     <div class='ans-container hidden'id="answer-@p.Id">
                         @if (Model.Question != null){
                             @for (int i = 0; i < Model.Question.Count; i++)
@@ -149,8 +155,8 @@ function toggleAnswer(id) {
                         }
                         
                         </div>
-            
-                </div>
+                    }
+                    </div>
                 }
                 }
                 else
@@ -171,10 +177,15 @@ function toggleAnswer(id) {
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
+                        @{
+                            var profileImage = string.IsNullOrEmpty(p.User?.ProfilePicture)
+                            ? Url.Content("~/assets/image/profile-default.png")
+                            : p.User.ProfilePicture;
+                        }
                         <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
-                        <img src="@p.User?.ProfilePicture" class="profile-img" />
+                        <img src="@profileImage" class="profile-img" />
                         </a> 
-                    
+
                     <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
                         @p.User?.UserName
                     </a> 
@@ -205,8 +216,8 @@ function toggleAnswer(id) {
                     }
                     </div>
                     </div>
+                    @if (Model.Question != null){
                     <div class='ans-container hidden'id="answer-@p.Id">
-                            @if (Model.Question != null){
                             @for (int i = 0; i < Model.Question.Count; i++)
                         {
                             <div class='QnA'>
@@ -214,8 +225,8 @@ function toggleAnswer(id) {
                                 <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
                             </div>
                         }
-                        }
                             </div>
+                    }
                 </div>
             }
         }

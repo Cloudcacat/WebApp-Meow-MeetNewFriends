@@ -3,7 +3,7 @@
     <div class="card-post">
         <div class="left-detail">
             <div class="status">
-                <div class="empty-circle"></div>
+                <div class="empty-circle @Model.Activity?.Status"></div>
                 <p>@Model.Activity?.Status</p>
             </div>
             <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />

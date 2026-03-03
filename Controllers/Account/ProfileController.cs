@@ -22,7 +22,8 @@ public class ProfileController : Controller
 
     [Authorize]
     public async Task<IActionResult> Index(string? username)
-    {
+    {   
+        Console.WriteLine(username);
         var currentUser = await _userManager.GetUserAsync(User);
 
         if (string.IsNullOrEmpty(username))

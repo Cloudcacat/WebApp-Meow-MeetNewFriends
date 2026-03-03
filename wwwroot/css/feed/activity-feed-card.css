@@ -111,8 +111,17 @@ p {
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
-    background-color: #F5C116;
+    
 }
+
+.empty-circle.Open{
+    background-color: var(--success-default);
+}
+
+.empty-circle.Closed{
+    background-color: var(--error-default);
+}
+
 
 
 .description {
