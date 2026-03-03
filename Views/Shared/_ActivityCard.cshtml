@@ -3,7 +3,7 @@
     <div class="card-post">
         <div class="left-detail">
             <div class="status">
-                <div class="empty-circle"></div>
+                <div class="empty-circle @Model.Activity?.Status"></div>
                 <p>@Model.Activity?.Status</p>
             </div>
             <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
@@ -32,7 +32,7 @@
             <div class="description2">
 
                 <div class="group-size">
-                    <img src="~/assets/icon/People.svg" />
+                    <img src="~/assets/icon/Group-size.svg" />
                     <p>Group size</p>
                     <p class="size-require">
                         @Model.Activity?.Participants?.Count(p => p.Status == "Approved")/@Model.Activity?.MaxParticipants
@@ -40,7 +40,7 @@
                 </div>
 
                 <div class="date">
-                    <img src="~/assets/icon/Calendar.svg" />
+                    <img src="~/assets/icon/date.svg" />
                     <p>Activity Date</p>
                     <p class="activity-date">
                         @Model.Activity?.ActivityDate.ToString("dd/MM/yyyy")

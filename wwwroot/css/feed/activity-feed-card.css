@@ -47,6 +47,7 @@ a {
     cursor: pointer;
 }
 
+
 .left-detail {
     display: flex;
     flex-direction: column;
@@ -83,17 +84,18 @@ a {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
-    /* padding-top:2rem; */
+    padding-top:1rem; 
 }
 
 .right-detail {
     /* flex: 1 1 150px; */
-    flex:1 ;
+    flex:1.5 ;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
     /* padding-top:2rem; */
+    margin-left: 2rem;
 }
 
 
@@ -111,8 +113,17 @@ p {
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
-    background-color: #F5C116;
+    
 }
+
+.empty-circle.Open{
+    background-color: var(--success-default);
+}
+
+.empty-circle.Closed{
+    background-color: var(--error-default);
+}
+
 
 
 .description {

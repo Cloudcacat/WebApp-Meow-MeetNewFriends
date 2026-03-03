@@ -73,7 +73,7 @@ public class FeedController : Controller
             .Include(a => a.Creator)
             .Include(a => a.Participants)
             .AsQueryable();
-        if (category != null && category.Count > 0 && !category.Contains("all"))
+        if (category != null && category.Count > 0 && !category.Contains("All"))
         {
             query = query.Where(a => category.Contains(a.Category));
         }

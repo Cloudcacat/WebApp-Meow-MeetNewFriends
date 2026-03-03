@@ -51,6 +51,8 @@ public partial class Program
         // Custom Services
         builder.Services.AddScoped<S3Service>();
 
+        //notificationtestservice
+        builder.Services.AddHostedService<ActivityNotificationService>();
         var app = builder.Build();
 
         // Middleware

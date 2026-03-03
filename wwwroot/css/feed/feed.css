@@ -249,10 +249,13 @@ body {
 }
 
 .popup-box {
+    display: flex;
+    flex-direction: column;
     background: white;
     padding: 20px;
     border-radius: 12px;
     width: 300px;
+    gap:1rem;
 }
 
 .checkbox-item {
@@ -304,6 +307,56 @@ button {
     box-sizing: border-box;
 }
 
+.filter {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    height: 3rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 1rem 0;
+    padding: 0;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    
+}
+
+.filter::-webkit-scrollbar {
+    display: none;
+}
+
+
+.filter-tag {
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    white-space: nowrap;
+    padding: 0.4rem 2rem;
+    background-color: #ffffff;
+    font-size: medium;
+
+}
+
+.filter-tag:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+.filter-tag.selected {
+    background-color: #E1DBF6;
+}
+
+.sort-option {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.sort-option:hover {
+    background-color: #f0f0f0;
+}
+
 .dropdown-overlay {
     position: absolute;
     top: calc(100% + 8px);
@@ -350,6 +403,13 @@ button {
     padding-top: 0.75rem;
     color: var(--primary-default);
     font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+    .page {
+        margin: 0 1rem;
+        padding: 4rem 8rem 1.5rem 8rem;
+    }
 }
 
 @media (max-width: 768px) {

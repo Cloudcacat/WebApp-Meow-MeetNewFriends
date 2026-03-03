@@ -8,7 +8,7 @@
     align-items: center;
     justify-content: center;
 
-    padding: 15px 25px;
+    padding: 10px 15px;
     border-radius: 8px;
     border: none;
 
@@ -17,8 +17,6 @@
     text-decoration: none;
 
     box-sizing: border-box;
-
-    font-size: 20px;
     }
 
   .btn-purple {
@@ -36,5 +34,14 @@
   }
 
   .btn-white:hover{
+    background: var(--grey-default);
+  }
+
+  .btn-red {
+    background: white;
+    color: var(--error-default);
+  }
+
+  .btn-red:hover{
     background: var(--grey-default);
   }

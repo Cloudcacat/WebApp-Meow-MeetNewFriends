@@ -12,13 +12,15 @@ public class ParticipantsController : Controller
         {
             _context = context;
         }
-    // ตรงนี้ใช้mock act id1ทดสอบ ถ้าใช้จริงต้องเอาออกดั้วะ
+
     public async Task<IActionResult> Index(int id)
     {
         var activity = await _context.Activities
             .Include(a => a.Creator)
             .Include(a => a.Participants)  
                 .ThenInclude(p => p.User)
+                    .ThenInclude(u => u.Notifications)
+            
             .FirstOrDefaultAsync(a => a.Id == id);
 
         if (activity == null)
@@ -27,68 +29,105 @@ public class ParticipantsController : Controller
         return View(activity);
     }
 
-    public async Task<IActionResult> AutoApprove(int activityId)
-{
-    var activity = await _context.Activities
-        .Include(a => a.Participants)
-        .FirstOrDefaultAsync(a => a.Id == activityId);
+//     public async Task<IActionResult> AutoApprove(int activityId)
+// {
+//     var activity = await _context.Activities
+//         .Include(a => a.Participants)
+//         .FirstOrDefaultAsync(a => a.Id == activityId);
 
-    if (activity == null)
-        return NotFound();
+//     if (activity == null)
+//         return NotFound();
 
-    if (activity.optionCloseByMax)
-    {
-        // นับคนที่ approve แล้ว
-        var approvedCount = activity.Participants
-            .Count(p => p.Status == "Approved");
+//     if (activity.optionCloseByMax)
+//     {
+        
+//         var approvedCount = activity.Participants
+//             .Count(p => p.Status == "Approved");
 
-        int remainingSlots = activity.MaxParticipants - approvedCount;
+//         int remainingSlots = activity.MaxParticipants - approvedCount;
 
-        if (remainingSlots > 0)
-        {
-            var pendingParticipants = activity.Participants
-                .Where(p => p.Status == "Pending")
-                .OrderBy(p => p.JoinedAt)
-                .Take(remainingSlots)
-                .ToList();
+//         if (remainingSlots > 0)
+//         {
+//             var pendingParticipants = activity.Participants
+//                 .Where(p => p.Status == "Pending")
+//                 .OrderBy(p => p.JoinedAt)
+//                 .Take(remainingSlots)
+//                 .ToList();
 
-            foreach (var participant in pendingParticipants)
-            {
-                participant.Status = "Approved";
-            }
+//             foreach (var participant in pendingParticipants)
+//             {
+//                 participant.Status = "Approved";
+//             }
 
-            await _context.SaveChangesAsync();
-        }
-        if (activity.Participants.Count(p => p.Status == "Approved") >= activity.MaxParticipants)
-{
-        activity.Status = "Closed";
-}
-    }
+//             await _context.SaveChangesAsync();
+//         }
+//         if (activity.Participants.Count(p => p.Status == "Approved") >= activity.MaxParticipants)
+// {
+//         activity.Status = "Closed";
+// }
+//     }
 
-    return RedirectToAction("Details", new { id = activityId });
-    }
+//     return RedirectToAction("Details", new { id = activityId });
+//     }
     
     [HttpPost]
     public IActionResult Approve(int participantId)
     {
-        var p = _context.Participants.FirstOrDefault(x => x.Id == participantId);
+        
+        var p = _context.Participants
+        .Include(x => x.Activity)
+        .FirstOrDefault(x => x.Id == participantId);
         if (p != null)
-        {   
+        {
             p.Status = "Approved";
+
+            var notification = new Notification
+            {
+                Content = "Approved",
+                ActivityId = p.ActivityId,
+                Activity = p.Activity,
+                ApplicationUserId = p.UserId,
+                StatusRead = false
+            };
+
+            _context.Notifications.Add(notification);
             _context.SaveChanges();
+
+            return RedirectToAction("Index", new { Id = p.ActivityId });
         }
-        return RedirectToAction("Index", new { activityId = p.ActivityId });
-    }
+
+        return NotFound();
+        }
 
     [HttpPost]
     public IActionResult Reject(int participantId)
     {
-        var p = _context.Participants.FirstOrDefault(x => x.Id == participantId);
+ 
+        var p = _context.Participants
+        .Include(x => x.Activity)
+        .Include(x=>x.Activity.Creator)
+        .FirstOrDefault(x => x.Id == participantId);
+        
         if (p != null)
         {
             p.Status = "Rejected";
+
+            var notification = new Notification
+            {
+                Content = "Rejected",
+                ActivityId = p.ActivityId,
+                Activity = p.Activity,
+                ApplicationUserId = p.UserId,
+                StatusRead = false
+            };
+
+            _context.Notifications.Add(notification);
             _context.SaveChanges();
+
+            return RedirectToAction("Index", new { Id = p.ActivityId });
         }
-        return RedirectToAction("Index", new { activityId = p.ActivityId });
+
+        return NotFound();
+        }
     }
-}
+
