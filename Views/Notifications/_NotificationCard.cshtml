@@ -1,20 +1,15 @@
 @model Notification
-<a asp-controller="Activity" asp-action="Detail" asp-route-id="@Model.ActivityId">
-    <div class="card-post">
-        <div class="left-detail">
-            <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
+<div class="left-detail">
+    <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
+</div>
+<div class="middle-detail">
+    <h2 class="event-header">@Model.Activity?.Name</h2>
+    <div class="description">
+        <p class="creator">by @Model.Activity?.Creator</p> 
+        <div class="notify">
+            <p>Notify:</p>
+            <p class="notify @Model.Content">@Model.Content</p>
         </div>
-        <div class="middle-detail">
-            <h2 class="event-header">@Model.Activity?.Name</h2>
-            <div class="description">
-                <p class="creator">by @Model.Activity?.Creator?.UserName</p>
 
-                <div class="notify">
-                    <p>Notify:</p>
-                    <p class="notify">@Model.Content</p>
-                </div>
-                
-            </div>
-        </div>
     </div>
-</a>
+</div>

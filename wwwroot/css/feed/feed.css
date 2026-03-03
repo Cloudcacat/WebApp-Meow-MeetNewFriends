@@ -311,6 +311,13 @@ button {
         margin: 0 1rem;
         padding: 4rem 8rem 1.5rem 8rem;
     }
+}
+
+@media (max-width: 768px) {
+    .page {
+        margin: 0 1rem;
+        padding: 4rem 8rem 1.5rem 8rem;
+    }
 
     .add-circle {
         bottom: 1rem;
