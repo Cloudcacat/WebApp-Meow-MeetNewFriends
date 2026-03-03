@@ -44,7 +44,7 @@
         <a asp-controller="Activity" 
             asp-action="Edit" 
             asp-route-id="@Model.Activity.Id">
-            <img class="edit-button" 
+            <img class="edit-icon" 
                     src="/assets/icon/tabler-edit.svg" 
                     alt="edit-icon" />
         </a>
@@ -228,7 +228,7 @@
         }
         else
         {
-            <button class="btn btn-white" disabled style="opacity: 0.5; cursor: not-allowed;">Closed</button>
+            <button class="btn btn-red" disabled style="opacity: 0.5; cursor: not-allowed;">Closed</button>
         }
     }
 </section>

@@ -26,6 +26,8 @@
     padding: 20px 40px;
     box-shadow: 0 0 8px var(--primary-default);
     margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
   }
 
   .card h2 {
@@ -165,7 +167,7 @@
     display: none;
   }
   
-  .toggle-replies, .toggle-more, .edit-icon, .avatar, .detail .label {
+  .toggle-replies, .toggle-more, .avatar, .detail .label {
     display: flex;
     cursor: pointer;
     align-self: flex-start;
@@ -207,12 +209,21 @@
     flex-direction: column;
   }
 
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .edit-area {
+    margin-left: auto;
+    display: flex;
+  }
+  
   .edit-icon {
     width: 24px;
     height: 24px;
     cursor: pointer;
-    align-self: flex-end;
-    margin-bottom: 8px;
   }
 
   /* ===== MOBILE ===== */
