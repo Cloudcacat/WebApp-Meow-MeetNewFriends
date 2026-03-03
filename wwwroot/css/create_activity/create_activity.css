@@ -160,7 +160,7 @@ input[type="checkbox"] {
 @media (max-width: 768px) {
   
     .form_card {
-        padding: 35px 30px;
+        padding: 35px 40px;
     }
 
     .col_item, .col_small, .half_width {
