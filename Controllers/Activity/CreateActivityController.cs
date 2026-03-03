@@ -84,7 +84,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
                 optionCloseByMax = model.optionCloseByMax,
                 CloseDate = correctCloseDate,
                 Description = model.Description,
-                
+                Status ="Open",
                 Question = (model.QuestionTexts != null && model.QuestionTexts.Any()) 
                            ? model.QuestionTexts.Where(q => !string.IsNullOrWhiteSpace(q)).ToList() 
                            : null,
