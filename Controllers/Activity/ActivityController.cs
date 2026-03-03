@@ -1,5 +1,6 @@
 namespace WebApp_Meow_MeetNewFriends.Data;
 
+using WebApp_Meow_MeetNewFriends.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
@@ -19,14 +20,14 @@ public class ActivityController : Controller
     {
         var activity = await _context.Activities
             .Include(a => a.Creator)
-            .Include(a => a.Participants)
             .FirstOrDefaultAsync(a => a.Id == id);
 
         if (activity == null) return NotFound();
 
         var commentsQuery = _context.Comments
             .Where(c => c.ActivityId == id)
-            .OrderByDescending(c => c.CreatedAt);
+            .OrderByDescending(c => c.CreatedAt)
+            .Include(c => c.User);
 
         var topComments = await commentsQuery
             .Take(2)
@@ -36,6 +37,7 @@ public class ActivityController : Controller
                 Content = c.Content,
                 CreatedAt = c.CreatedAt,
                 UserName = c.User.UserName!,
+                UserId = c.UserId,
                 ProfilePicture = c.User.ProfilePicture,
                 ReplyCount = c.Replies.Count()
             })
@@ -44,22 +46,31 @@ public class ActivityController : Controller
         var totalCommentCount = await commentsQuery.CountAsync();
 
         ApplicationUser? currentUser = null;
+        Participant? currentParticipation = null;
 
-        if (User.Identity!.IsAuthenticated)
+        if (User.Identity != null && User.Identity.IsAuthenticated)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             currentUser = await _context.Users
                 .FirstOrDefaultAsync(u => u.Id == userId);
+
+            currentParticipation = await _context.Participants
+                .FirstOrDefaultAsync(p =>
+                    p.ActivityId == id &&
+                    p.UserId == userId);
         }
+
         var vm = new ActivityDetailViewModel
         {
             Activity = activity,
+            CurrentUserParticipation = currentParticipation,
             TopComments = topComments,
             ExtraCommentCount = totalCommentCount - topComments.Count,
             CurrentUserName = currentUser?.UserName,
             CurrentUserProfilePicture = currentUser?.ProfilePicture
         };
+
         return View(vm);
     }
 
@@ -71,6 +82,7 @@ public class ActivityController : Controller
         var currentUserName = User.Identity?.Name;
         var activity = await _context.Activities
             .Include(a => a.Participants)
+            .Include(a => a.Creator)
             .FirstOrDefaultAsync(a => a.Id == activityId);
 
         if (activity == null) return NotFound();
@@ -81,7 +93,7 @@ public class ActivityController : Controller
         {
             return RedirectToAction("AnswerQuestion", "Activity", new { id = activityId });
         }
-        else if (!hasQuestions & !activity.optionCloseByMax)
+        else if (!hasQuestions && !activity.optionCloseByMax)
         {
             var newParticipant = new Participant
             {
@@ -91,6 +103,7 @@ public class ActivityController : Controller
                 JoinedAt = DateTime.UtcNow,
                 Status = "Pending"
             };
+    
             _context.Participants.Add(newParticipant);
 
             var notification = new Notification
@@ -118,9 +131,16 @@ public class ActivityController : Controller
                 JoinedAt = DateTime.UtcNow,
                 Status = "Approved"
             };
-            _context.Participants.Add(newParticipant);
 
-            int newTotalParticipants = activity.Participants.Count + 1;
+            _context.Participants.Add(newParticipant);
+            await _context.SaveChangesAsync();
+
+            if (await _context.Participants.CountAsync(p => p.ActivityId == activityId) 
+                >= activity.MaxParticipants)
+            {
+                activity.Status = "Closed";
+                await _context.SaveChangesAsync();
+            }
 
             var notificationCreator = new Notification
             {
@@ -142,23 +162,7 @@ public class ActivityController : Controller
                 Timestamp = DateTime.UtcNow
             };
             _context.Notifications.Add(notificationCreator);
-            _context.Notifications.Add(notificationParticipant);
-
-            if (newTotalParticipants == activity.MaxParticipants)
-            {
-                activity.Status = "Closed";
-
-                var notificationClose = new Notification
-                {
-                    Content = $"'{activity.Name}' is now full.",
-                    ActivityId = activityId,
-                    Activity = activity,
-                    ApplicationUserId = activity.CreatorId,
-                    StatusRead = false,
-                    Timestamp = DateTime.UtcNow
-                };
-                _context.Notifications.Add(notificationClose);
-            }
+            _context.Notifications.Add(notificationParticipant);            
 
             await _context.SaveChangesAsync();
 

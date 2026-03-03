@@ -40,12 +40,19 @@ public partial class Program
                     ?? throw new InvalidOperationException("Google ClientSecret not found.");
             });
 
+        builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.Cookie.SameSite = SameSiteMode.Lax;
+            });
+
         // MVC
         builder.Services.AddControllersWithViews();
 
         // Custom Services
         builder.Services.AddScoped<S3Service>();
 
+        //notificationtestservice
+        builder.Services.AddHostedService<ActivityNotificationService>();
         var app = builder.Build();
 
         // Middleware
@@ -70,6 +77,4 @@ public partial class Program
             name: "default",
             pattern: "{controller=Home}/{action=Index}/{id?}");
 
-        app.Run();
-    }
-}
+app.Run();}}

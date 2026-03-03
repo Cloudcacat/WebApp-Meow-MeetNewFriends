@@ -1,8 +1,13 @@
 const configEl = document.getElementById('activity-config');
 const globalActivityId = configEl ? configEl.dataset.activityId : '';
 const globalUserName = configEl ? configEl.dataset.userName : '';
-const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/images/default.png';
+const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/assets/image/profile-default.svg';
 
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll('.comment-text').forEach(function(el) {
+        el.innerHTML = formatMentions(el.innerHTML);
+    });
+});
 
 document.addEventListener('click', async function (e) {
 
@@ -17,16 +22,19 @@ document.addEventListener('click', async function (e) {
 
         comments.forEach(comment => {
             const showRepliesHtml = comment.replyCount > 0 
-                ? `<p class="label toggle-replies" data-comment-id="${comment.id}" data-count="${comment.replyCount}">↪ Show replies (${comment.replyCount})</p>` 
-                : '';
+            ? `<p class="label toggle-replies" data-comment-id="${comment.id}" data-count="${comment.replyCount}">
+                 <img src="/assets/icon/show.svg" alt="reply icon" class="reply-icon-img" />
+                 <span>Show replies (${comment.replyCount})</span>
+               </p>` 
+            : '';
 
             const html = `
                 <div class="comment-item" data-comment-id="${comment.id}">
                     <div class="comment-box">
-                        <img src="${comment.profilePicture ?? '/images/default.png'}" class="avatar"/>
+                        <img src="${comment.profilePicture ?? '/assets/image/profile-default.svg'}" class="avatar"/>
                         <div class="detail">
                             <p class="label">${comment.userName}</p>
-                            <p>${comment.content}</p>
+                            <p class="comment-text">${comment.content}</p>
                             <p class="label reply-btn">Reply</p>
                             ${showRepliesHtml}
                         </div>
@@ -59,12 +67,16 @@ document.addEventListener('click', async function (e) {
         const mainCommentId = commentItem.dataset.commentId;
         let tagPrefix = "";
 
+        let mentionedUserId = "";
+
         if (btn.classList.contains('nested-reply')) {
             const nameElement = btn.closest('.detail').querySelector('.username-text');
             if (nameElement) {
                 const username = nameElement.innerText.trim();
-                tagPrefix = `@${username} `; 
+                tagPrefix = `@${username} `;
             }
+        
+            mentionedUserId = btn.closest('.comment-box').dataset.userid || "";
         }
 
         let replyInputBox = commentItem.querySelector('.reply-input-container');
@@ -81,7 +93,7 @@ document.addEventListener('click', async function (e) {
             replyInputBox.innerHTML = `
                 <img src="${globalUserAvatar}" class="avatar" />
                 <div class="detail" style="width: 100%;">
-                    <input type="text" class="sub-reply-input" placeholder="Write a reply..." data-main-comment-id="${mainCommentId}" style="width: 100%;" />
+                    <input type="text" class="sub-reply-input" data-mentioned-user-id="${userId}" placeholder="Write a reply..." data-main-comment-id="${mainCommentId}" style="width: 100%;" />
                 </div>
             `;
             
@@ -97,34 +109,48 @@ document.addEventListener('click', async function (e) {
         return;
     }
 
-    if (e.target.classList.contains('toggle-replies')) {
-        const btn = e.target;
-        const count = btn.dataset.count;
-        const container = btn.closest('.comment-item').querySelector('.replies');
-
+    const toggleBtn = e.target.closest('.toggle-replies');
+    if (toggleBtn) {
+        const count = toggleBtn.dataset.count;
+        const container = toggleBtn.closest('.comment-item').querySelector('.replies');
+    
         if (!container.classList.contains('loaded')) {
-            const commentId = btn.dataset.commentId;
+            const commentId = toggleBtn.dataset.commentId;
             const res = await fetch(`/Reply/GetByComment?commentId=${commentId}`);
             const replies = await res.json();
-
+            
             replies.forEach(r => {
                 container.insertAdjacentHTML('beforeend', `
-                    <div class="comment-box reply">
-                        <img src="${r.profilePicture ?? '/images/default.png'}" class="avatar" />
+                    <div class="comment-box reply" data-userid="${r.userId}">
+                        <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
+                            <img src="${r.profilePicture ?? '/assets/image/profile-default.svg'}" class="avatar" />
+                        </a>  
                         <div class="detail">
-                            <p class="label username-text">${r.userName}</p>
-                            <p>${r.content}</p>
+                            <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
+                                <p class="label username-text">${r.userName}</p>
+                            </a>
+                            <p class="comment-text">${r.content}</p>
                             <p class="label reply-btn nested-reply">Reply</p> 
                         </div>
                     </div>
                 `);
             });
-
             container.classList.add('loaded');
         }
-
+    
         container.classList.toggle('hidden');
-        btn.textContent = container.classList.contains('hidden') ? `↪ Show replies (${count})` : '↩ Hide replies';
+        
+        if (container.classList.contains('hidden')) {
+            toggleBtn.innerHTML = `
+                <img src="/assets/icon/show.svg" alt="reply icon" class="reply-icon-img" />
+                <span>Show replies (${count})</span>
+            `;
+        } else {
+            toggleBtn.innerHTML = `
+                <img src="/assets/icon/hide.svg" alt="hide icon" class="reply-icon-img" />
+                <span>Hide replies</span>
+            `;
+        }
         return;
     }
 
@@ -143,6 +169,7 @@ document.addEventListener("keypress", function (e) {
             const inputField = e.target;
             const content = inputField.value.trim();
             const mainCommentId = inputField.getAttribute("data-main-comment-id");
+            const mentionedUserId = inputField.dataset.mentionedUserId || null;
 
             if (content === "") return;
             inputField.disabled = true;
@@ -152,17 +179,18 @@ document.addEventListener("keypress", function (e) {
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({
                     commentId: mainCommentId,
-                    content: content
+                    content: content,
+                    mentionedUserId: mentionedUserId
                 })
             })
             .then(response => {
                 if (response.ok) {
                     const newReplyHtml = `
-                        <div class="comment-box reply">
+                        <div class="comment-box reply" data-userid="${r.userId}">
                             <img src="${globalUserAvatar}" class="avatar" />
                             <div class="detail">
                                 <p class="label username-text">${globalUserName}</p>
-                                <p>${content}</p>
+                                <p class="comment-text">${formatMentions(content)}</p>
                                 <p class="label reply-btn nested-reply">Reply</p> 
                             </div>
                         </div>
@@ -174,15 +202,15 @@ document.addEventListener("keypress", function (e) {
 
                     inputField.closest('.reply-input-container').remove();
                 } else if (response.status === 401) {
-                    alert("กรุณาเข้าสู่ระบบก่อนตอบกลับ");
+                    alert("please log in to reply");
                     inputField.disabled = false;
                 } else {
-                    alert("เกิดข้อผิดพลาด");
+                    alert("Something went wrong while posting the reply");
                     inputField.disabled = false;
                 }
             })
             .catch(() => {
-                alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้");
+                alert("can't connect to server");
                 inputField.disabled = false;
             });
         }
@@ -218,7 +246,7 @@ document.addEventListener("keypress", function (e) {
                                 <img src="${globalUserAvatar}" class="avatar" />
                                 <div class="detail">
                                     <p class="label">${globalUserName}</p>
-                                    <p>${content}</p>
+                                    <p class="comment-text">${content}</p>
                                     <p class="label reply-btn">Reply</p>
                                 </div>
                             </div>

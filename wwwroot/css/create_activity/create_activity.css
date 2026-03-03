@@ -1,0 +1,195 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    padding: 0px 0px 0px 0px;
+    background-color: var(--primary-subtle);
+
+
+}
+
+.main_container {
+    width: 100%;
+   
+
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.page_title {
+    font-family: 'Lexend Deca', sans-serif;
+    color: var(--primary-text-header);
+    margin-bottom: 25px;
+    padding-top: 4rem;
+}
+
+.form_card {
+    background-color: rgb(255, 255, 255);
+    padding: 2em 2em; 
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(103, 93, 154, 0.08);
+    border: 1px solid var(--primary-default);
+
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.full_width {
+    width: 100%;
+}
+
+
+.half_width {
+    width: calc(50% - 10px);
+}
+
+.col_item {
+    flex: 1;          
+    min-width: 150px; 
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary-text-body);
+}
+
+.form_control {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: white;
+    border: 1px solid var(--primary-default);
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    
+}
+
+.form_control:focus {
+    border-color: var(--primary-default);
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+textarea.form_control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.radio_header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    color: var(--primary-default);
+}
+
+input[type="checkbox"] {
+    width: 18px;    
+    height: 18px;
+    margin: 0;
+    accent-color: var(--primary-default); 
+    
+}
+.action_buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px; 
+    width: 100%;
+}
+
+.btn {
+    padding: 12px 32px;
+    border-radius: 12px; 
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+
+    border: none;
+    transition: all 0.2s ease;
+}
+
+
+.btn_cancel {
+    background-color: white;
+    color: var(--primary-text-header);
+    border: 1px solid var(--primary-lighter); 
+}
+
+.btn_cancel:hover {
+    background-color: var(--primary-subtle);
+}
+
+.btn_next {
+    background-color: var(--primary-default);
+    color: white;
+    box-shadow: 0 4px 12px rgba(108, 78, 217, 0.4); 
+}
+
+.btn_next:hover {
+    background-color: var(--primary-darker);
+}
+
+.error_star {
+    color: var(--error-default); 
+
+    margin-left: 4px;
+}
+
+.form_control.error_border {
+    border-color: var(--error-default);
+}
+
+.error_text {
+    color: var(--error-default);
+    padding: 4px ;
+    display: none;
+
+}
+@media (max-width: 768px) {
+  
+    .form_card {
+        padding: 35px 40px;
+    }
+
+    .col_item, .col_small, .half_width {
+        width: 100% ;
+        flex: none ;
+    }
+
+   
+    .action_buttons {
+        gap: 10px; 
+    }
+
+    .btn {
+        width: 48%; 
+        padding: 12px 0; 
+        text-align: center; 
+    }
+    .page_title {
+    font-family: 'Lexend Deca', sans-serif;
+    color: var(--primary-text-header);
+    margin-bottom: 25px;
+    margin-left: 20px;
+    padding-top: 4rem;
+}
+.main_container {
+    width: 100%;
+    padding: 35px;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+}

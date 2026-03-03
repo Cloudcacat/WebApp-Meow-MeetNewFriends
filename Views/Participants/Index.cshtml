@@ -1,0 +1,248 @@
+@using Microsoft.EntityFrameworkCore.Infrastructure
+@{
+    ViewData["Title"] = "Participants";
+}
+
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/participants/participants.css" asp-append-version="true" />
+}
+
+@model Activity
+@{ 
+    var approvedCount = Model.Participants?
+        .Count(p => p.Status == "Approved");
+
+    var totalApplicants = Model.Participants?.Count;
+
+    var max = Model.MaxParticipants;
+
+    var approved = Model.Participants?
+        .Where(p => p.Status == "Approved")
+        .ToList();
+
+    
+    var others = Model.Participants?
+        .Where(p => p.Status != "Approved")
+        .ToList();
+}
+
+
+
+<script>
+function toggleAnswer(id) {
+    var el = document.getElementById("answer-" + id);
+    var btn = document.getElementById("btn-" + id);
+
+    el.classList.toggle("hidden");
+
+    if (el.classList.contains("hidden")) {
+        btn.innerText = "Show Answer";
+    } else {
+        btn.innerText = "Hide Answer";
+    }
+}
+</script>
+
+<div class='body'>
+<div class='participants'>
+    <h3 class='text-head'>Activity Detail</h3>
+    <div class='activity-detail-container'>
+
+            @* <div class="status">
+                <div class="empty-circle"></div>
+                <p>@(Model.Status)</p>
+            </div> *@
+        <a asp-controller="Activity" 
+        asp-action="Edit" 
+        asp-route-id="@Model.Id">
+        <img class="edit-button" 
+            src="~/assets/icon/parti-edit-icon.svg" 
+            alt="edit" />
+        </a>
+        <div class='activity-detail-i'>
+            <img class="act-pic"src="@(Model.CoverImageUrl ??Url.Content("~/assets/image/act-default.png"))"alt="activity image" />
+            <div class='activity-detail-ii'>
+                <div class='activity-detail-info'>
+                    <div class='activity-detail-info-left'>
+                        <p class='text-p0'>@Model.Name</p>
+
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="text-p1">
+                        by @Model.Creator?.UserName
+                        </a> 
+                        <p class='cat-tag'>@Model.Category</p>
+                        <div class='info-container'>
+                            <p class='text-p1'>Sign-up deadline</p>
+                            <p class='text-p2'>@Model.CloseDate</p>
+                        </div>
+                    </div>
+                    <div class='activity-detail-info-right'>
+                        <div class='info-container'>
+                            <img class='info-icon'src="~/assets/icon/group-size.svg" alt="group-size-icon" />
+                            <p class='text-p1'>Group size</p>
+                            <p class='text-p2'>@Model.MaxParticipants</p>
+                        </div>
+                        <div class='info-container'>
+                            <img class='info-icon' src="~/assets/icon/date.svg" alt="date-icon" />
+                            <p class='text-p1'>Activity date</p>
+                            <p class='text-p2'>@Model.ActivityDate</p>
+                        </div>
+                        <div class='info-container'>
+                            <img class='info-icon'src="~/assets/icon/place.svg" alt="place-icon" />
+                            <p class='text-p1'>Place</p>
+                            <p class='text-p2'>@Model.Place</p>
+                        </div>
+                    </div>
+                </div>
+                <div class='activity-detail-description'>
+                    <p class='text-p1'>Detail</p>
+                    <div class='activity-detail-description-container'>
+                        <p class='text-p2'>@(Model.Description ?? "There are no additional details for this activity.")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div class='participants-container'>
+        <div class='approved-participants'>
+            <h3 class='text-p0'>Participants (@approvedCount / @max)</h3>
+            <div class='participants-list'>
+                @if (approved != null && approved.Any())
+                {
+                @foreach (var p in approved)
+                {
+                                    Console.WriteLine("??");
+
+                                    Console.WriteLine(p.Answers);
+                Console.WriteLine(Model.Question);
+                <div class="participant-card">
+                    <div class='participant-card-i'>
+                    <div class='participant-info'>
+                        @{
+                            var profileImage = string.IsNullOrEmpty(p.User?.ProfilePicture)
+                            ? Url.Content("~/assets/image/profile-default.png")
+                            : p.User.ProfilePicture;
+                        }
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        <img src="@profileImage" class="profile-img" />
+                        </a> 
+                    
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        @p.User?.UserName
+                        </a>                   
+                    </div>
+                    <div class='answer-section'>
+                    @if (Model.Question != null)
+                    {
+                        <button class='show-answer'id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
+                    }
+                    </div>
+                    <div class='ap-rj'>
+                        <p class='status'>@p.Status</p>
+                    </div>
+                    </div>
+                    @if (Model.Question != null){
+                    <div class='ans-container hidden'id="answer-@p.Id">
+                        @if (Model.Question != null){
+                            @for (int i = 0; i < Model.Question.Count; i++)
+                        {
+                            <div class='QnA'>
+                                <p class='text-p1'>@Model.Question[i]</p>
+                                <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
+                            </div>
+                        }
+                        }
+                        
+                        </div>
+                    }
+                    </div>
+                }
+                }
+                else
+                {
+                <p class='text-p1'>No participant</p>                
+                }
+            </div>
+        </div>
+
+        <div class='pending-participants'>
+        <h3 class='text-p0'>Join requests (@totalApplicants)</h3>
+        <div class='participants-list'>
+        @if (others != null && others.Any())
+        {
+            @foreach (var p in others)
+            {
+
+                <div class="participant-card">
+                    <div class='participant-card-i'>
+                    <div class='participant-info'>
+                        @{
+                            var profileImage = string.IsNullOrEmpty(p.User?.ProfilePicture)
+                            ? Url.Content("~/assets/image/profile-default.png")
+                            : p.User.ProfilePicture;
+                        }
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                        <img src="@profileImage" class="profile-img" />
+                        </a> 
+
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                            @p.User?.UserName
+                        </a> 
+                    </div>
+                    <div class='participant-card-btn'>
+                        <div class='answer-section'>
+                        @if (Model.Question != null)
+                        {   
+                            <button class='show-answer' id="btn-@p.Id" onclick="toggleAnswer(@p.Id)">Show Answer</button>
+                        }
+                        </div>
+                    @if (p.Status == "Pending")
+                    {
+                    <div class='ap-rj'>
+                    <form asp-action="Approve" method="post">
+                        <input type="hidden" name="participantId" value="@p.Id" />
+                        <button type="submit" class='approve-btn'>Approve</button>
+                    </form>
+                    <form asp-action="Reject" method="post" class='rj-btn-form'>
+                        <input type="hidden" name="participantId" value="@p.Id" />
+                        <button type="submit" class='reject-btn'>Reject</button>
+                    </form>
+                    </div>
+                    }
+                    else
+                    {
+                        <p class='status'>@p.Status</p>
+                    }
+                    </div>
+                    </div>
+                    @if (Model.Question != null){
+                    <div class='ans-container hidden'id="answer-@p.Id">
+                            @for (int i = 0; i < Model.Question.Count; i++)
+                        {
+                            <div class='QnA'>
+                                <p class='text-p1'>@Model.Question[i]</p>
+                                <p class='text-p2'>@(p.Answers?[i] ?? "-")</p>
+                            </div>
+                        }
+                            </div>
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <p class='text-p1'>No join requests</p>
+        }
+        </div>
+        </div>
+    </div>
+    <div class='end-button'>
+        <a asp-controller="Activity"asp-action="Detail" asp-route-id="@Model.Id" class="btn-back">Back</a>
+    </div>
+</div>
+</div>

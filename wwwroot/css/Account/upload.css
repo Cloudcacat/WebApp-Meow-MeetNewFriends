@@ -9,6 +9,13 @@
     min-height: 100vh;
 }
 
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+
 .register-container .auth-card {
     width: 50%;
     min-width: 320px;
@@ -53,6 +60,11 @@
     transition: background-color 0.2s, transform 0.1s;
 }
 
+.next-button {
+    width: auto;
+    padding: 0.75rem 2.5rem;
+}
+
 .auth-button:hover {
     background-color: var(--primary-darker);
     transform: translateY(-1px);
@@ -69,6 +81,7 @@
     cursor: pointer;
     transition: border-color 0.2s;
     position: relative;
+    margin-bottom: 1rem;
 }
 
 .drop-zone.drag-over {
@@ -142,23 +155,6 @@
     z-index: 10;
 }
 
-.form-actions-spread {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 2rem;
-}
-
-.back-button {
-    padding: 0.6rem 1.8rem;
-    border: 1.5px solid var(--primary-lighter);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--text-body);
-    text-decoration: none;
-    font-weight: 500;
-    transition: background 0.2s;
-}
 
 .field-error {
     display: block;
@@ -166,9 +162,17 @@
     margin-top: 0.3rem;
 }
 
-.back-button:hover {
-    background: var(--primary-subtle);
+.field-error ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
+
+.field-error ul li {
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
 
 @media (max-width: 992px) {
 
@@ -180,7 +184,7 @@
 
     .auth-card {
         padding: 1.5rem 2rem;
-        width: 100%;
+        width: 60%;
         max-width: 600px;
         min-width: 320px;
     }
@@ -190,21 +194,12 @@
         padding: 0.75rem;
     }
 
+    .auth-card p{
+        margin:0;
+    }
+
     .drop-zone {
         height: 28vh;
-    }
-
-    .form-actions-spread {
-        flex-direction: column;
-        justify-content: center;
-        gap: 1rem;
-    }
-
-    .back-button {
-        width: 100%;
-        padding: 0.75rem;
-        box-sizing: border-box;
-        text-align: center;
     }
 
 }

@@ -60,6 +60,12 @@
 
 .form-input:focus {
     border-color: var(--primary-default);
+    background-color: rgb(253, 255, 254);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+input.input-validation-error {
+    border-color: red;
 }
 
 .password-wrapper {
@@ -104,6 +110,17 @@ input::-webkit-credentials-auto-fill-button {
     color: var(--error-default);
     font-size: 0.82em;
     margin-top: 0.3rem;
+}
+
+.field-error ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.field-error ul li {
+    display: block;
+    margin-bottom: 0.2rem;
 }
 
 .forgot-link {
@@ -227,7 +244,9 @@ input::-webkit-credentials-auto-fill-button {
     }
 
     .auth-card {
-        width: 100%;
+        padding: 1.5em 2em;
+        width: 60%;
+        max-width: 600px;
         min-width: 320px;
         box-sizing: border-box;
     }

@@ -36,3 +36,12 @@
   .btn-white:hover{
     background: var(--grey-default);
   }
+
+  .btn-red {
+    background: white;
+    color: var(--error-default);
+  }
+
+  .btn-red:hover{
+    background: var(--grey-default);
+  }

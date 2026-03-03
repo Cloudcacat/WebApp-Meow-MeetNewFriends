@@ -1,0 +1,122 @@
+@model WebApp_Meow_MeetNewFriends.Models.ViewModels.CreateActivityViewModel
+
+@{
+    ViewData["Title"] = "Upload Picture";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/create_activity/create_activity.css">
+    <link rel="stylesheet" href="~/css/create_activity/create_activity_add_pic.css">
+    
+    <style>
+        .upload_box {
+            transition: all 0.3s ease; /* ให้เปลี่ยนสีแบบสมูทๆ */
+        }
+        .upload_box.drag-over {
+            background-color: #e6e0ff; 
+            border: 2px dashed #6C4ED9;
+            transform: scale(1.02); /* ขยายกล่องนิดนึงให้ดูมีลูกเล่น */
+        }
+    </style>
+}
+
+<div class="main_container">
+    <h1 class="page_title">Upload picture</h1>
+    
+    <div class="form_card upload_card">
+        
+        <form asp-action="UploadPicture" asp-controller="Activity" method="post" enctype="multipart/form-data">
+         
+            <input type="hidden" name="id" value="@ViewBag.ActivityId" />
+            
+            <h2 class="upload_title" style="text-align: center; margin-bottom: 20px; color: var(--primary-text-header);">Upload your activity picture</h2>
+            
+            <label for="file_upload" class="upload_box" id="drop_zone">
+                <img id="image_preview" src="" alt="Image Preview" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                
+                <div id="upload_text_area" style="text-align: center;">
+                    <p class="upload_text">Drag & Drop or <span class="highlight_text">Choose file</span> to upload</p>
+                    <p class="highlight_text">png, jpeg</p>
+                </div>
+
+                <input type="file" id="file_upload" name="CoverImage" class="hidden_file_input" accept="image/png, image/jpeg" style="display: none;">
+            </label>
+            
+            <div class="action_buttons">
+                @* <a href="/Activity/Edit/@ViewBag.ActivityId" class="btn btn_cancel">Back to Edit Data</a> *@
+                <button type="submit" class="btn btn_next" id="btn_create">Done</button>
+            </div>
+
+        </form>
+
+    </div> 
+</div>
+
+@section Scripts {
+    <script>
+        const fileUpload = document.getElementById('file_upload');
+        const imagePreview = document.getElementById('image_preview');
+        const uploadTextArea = document.getElementById('upload_text_area');
+        const dropZone = document.getElementById('drop_zone'); // 🚀 ประกาศตัวแปรกล่องรับรูป
+
+        // 🌟 แยกฟังก์ชันโชว์รูปออกมา เพื่อให้ใช้ร่วมกันได้ทั้งตอน 'คลิก' และตอน 'ลากวาง'
+        function handleFilePreview(file) {
+            if (file) {
+                // เช็คว่าเป็นไฟล์รูปภาพไหม (เผื่อคนลาก PDF มาใส่)
+                if (!file.type.match('image.*')) {
+                    alert('upload only png or jpeg file');
+                    return;
+                }
+
+                const imageUrl = URL.createObjectURL(file);
+                imagePreview.src = imageUrl;
+                imagePreview.style.display = 'block';
+                uploadTextArea.style.display = 'none';
+            } else {
+                imagePreview.src = '';
+                imagePreview.style.display = 'none';
+                uploadTextArea.style.display = 'block';
+            }
+        }
+
+        // 1. ระบบเดิม: กรณีคนคลิกเลือกไฟล์ผ่านหน้าต่างปกติ
+        fileUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0]; 
+            handleFilePreview(file);
+        });
+
+        
+
+        // ป้องกันเบราว์เซอร์เปิดรูปทับหน้าเว็บ & ใส่ไฮไลท์ตอนลากรูปมาจ่อ
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        // เอาสีไฮไลท์ออก ตอนลากรูปออกไปนอกกล่อง
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+        });
+
+        // จังหวะที่ปล่อยเมาส์วางรูปลงกล่อง
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over'); // เอาสีไฮไลท์ออก
+
+            // เช็คว่ามีไฟล์ติดมากับเมาส์ไหม
+            if (e.dataTransfer.files.length > 0) {
+                const droppedFile = e.dataTransfer.files[0];
+                
+             
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(droppedFile);
+                fileUpload.files = dataTransfer.files;
+
+                // สั่งให้โชว์รูป Preview ได้เลย!
+                handleFilePreview(droppedFile);
+            }
+        });
+
+    </script>
+}

@@ -1,33 +1,22 @@
 * {
     box-sizing: border-box;
-    /* font-size: 1.25rem; */
     color: var(--primary-text-body);
     padding: 0px;
   }
 
-  h2 {
-    /* font-size: 1.5rem; */
-    /* margin-top: 20px; */
-  }
-
   h3 {
-    /* font-size: 1.25 rem; */
     color: var(--primary-text-header);
   }
 
   body {
     margin: 0;
     overflow-y: scroll;
-    /* background: #ebe6fa; */
   }
 
   .container {
     max-width: 1000px;
     margin: 0px auto; 
-    /* padding-top: 4rem;
-    padding-left: 1rem;
-    padding-right: 1rem; */
-    padding: 4rem 1rem 1rem 1rem;
+    padding: 4rem 2rem 2rem 2rem;
   }
   
   /* card */
@@ -37,21 +26,20 @@
     padding: 20px 40px;
     box-shadow: 0 0 8px var(--primary-default);
     margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
   }
 
   .card h2 {
     margin-top: auto; 
   }
 
-  /* ===== Activity Layout (DESKTOP DEFAULT) ===== */
   .activity {
     display: flex;
     gap: 40px;
-    /* justify-content: space-between; */
     align-items: center;
     padding: 20px 0px;
   }
-
 
   /* LEFT */
   .activity-left {
@@ -61,6 +49,7 @@
   
   .activity-img {
     width: 250px;
+    border-radius: 10px;
   }
   
   /* RIGHT */
@@ -68,7 +57,6 @@
   .activity-right {
     flex: 1;
     display: flex;
-    /* align-content: flex-start; */
     flex-direction: column;
     gap: 20px;
   }
@@ -112,40 +100,8 @@
     background: var(--primary-subtle);
     padding: 5px 20px;
     border-radius: 20px;
-    /* font-size: 1rem; */
     margin-bottom: 16px;
-  }
-
-  
-  /* ===== MOBILE ===== */
-  @media (max-width: 767px) {
-  
-    .activity {
-      flex-direction: column;
-      align-items: stretch;
-    }
-  
-    .activity-right {
-      justify-content: center;
-      align-items: center;
-    }
-
-    .activity-left {
-      display: flex;
-      justify-content: center;
-    }
-  
-    .activity-top {
-      flex-direction: column;
-      gap: 16px;
-    }
-  
-    .detail-box {
-      text-align: center;
-    }
-    
-  }
- 
+  } 
 
   /* Comment */
   .comment-item {
@@ -211,16 +167,19 @@
     display: none;
   }
   
-  .toggle-replies, .toggle-more, .edit-icon, .avatar, .detail .label {
+  .toggle-replies, .toggle-more, .avatar, .detail .label {
+    display: flex;
     cursor: pointer;
     align-self: flex-start;
     text-decoration: none;
+    align-items: center;
+    gap: 6px;
   }
 
   .detail a {
     text-decoration: none;
     color: inherit; 
-} 
+  } 
   
   .replies {
     margin-left: 48px;
@@ -231,9 +190,18 @@
     margin-bottom: 8px;
   }
   
-  
+  .reply-icon-img {
+    width: 15px; 
+    height: 15px;
+    object-fit: contain;
+  }
+
   .reply-item {
     margin-top: 6px;
+  }
+
+  .toggle-replies span{
+    color: var(--primary-text-header);
   }
 
   .owner-activity {
@@ -241,10 +209,87 @@
     flex-direction: column;
   }
 
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .edit-area {
+    margin-left: auto;
+    display: flex;
+  }
+  
   .edit-icon {
     width: 24px;
     height: 24px;
     cursor: pointer;
-    align-self: flex-end;
-    margin-bottom: 8px;
+  }
+
+  .status {
+    border-radius: 20px;
+    /* flex:1 ; */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    border: 2px solid #0B0B0B;
+    padding: 0.4rem 0.8rem;
+}
+
+  .status p {
+    margin: 0;
+  }
+
+  .empty-circle {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+  }
+
+  .empty-circle.Open, .empty-circle.Approved {
+    background-color: var(--success-default);
+  }
+
+  .empty-circle.Closed, .empty-circle.Rejected {
+    background-color: var(--error-default);
+  }
+
+  .empty-circle.Pending {
+    background-color: var(--warning-default);
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+  
+    .activity {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .activity-right {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .activity-left {
+      display: flex;
+      justify-content: center;
+    }
+
+    .activity-img {
+        max-width: 100%;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+  
+    .activity-top {
+      flex-direction: column;
+      gap: 16px;
+    }
+  
+    .detail-box {
+      text-align: center;
+    }
+    
   }
