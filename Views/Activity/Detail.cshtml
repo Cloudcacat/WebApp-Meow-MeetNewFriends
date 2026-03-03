@@ -197,7 +197,12 @@
                 <partial name="Components/_Button" model='("Close Sign-up", "btn-white", (string?)null, "submit")' />
             </form>
         }
-        <partial name="Components/_Button" model='("View Participants", "btn-purple", "/Activity/ParticipantView", "")' />
+        <partial name="Components/_Button"
+         model='("View Participants",
+                "btn-purple",
+                Url.Action("Index", "Participants", new { id = Model.Activity.Id }),
+                "")' />
+        
     }
     else
     {
