@@ -1,4 +1,5 @@
 @model RegisterViewModel
+@using System.Globalization
 
 @{
     ViewData["Title"] = "Register";
@@ -6,6 +7,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/Account/register.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Components/calendar.css" asp-append-version="true" />
 }
 
 <div class="register-container">
@@ -45,7 +47,11 @@
                 </div>
                 <div class="form-group">
                     <label asp-for="BirthDay">Birth date</label>
-                    <input asp-for="BirthDay" class="form-input" type="date" />
+                    <div class="date-picker-wrapper">
+                        <input type="hidden" asp-for="BirthDay" id="birthDayHidden" />
+                        <input type="text" class="form-input" id="birthDay" placeholder="dd/mm/yyyy" readonly />
+                        <div class="calendar" id="calendar"></div>
+                    </div>
                 </div>
                 <div class="form-group">
                     <label asp-for="PhoneNumber">Phone number</label>
@@ -89,7 +95,7 @@
                 <label>Pick your interest</label>
                 <div class="interest-grid">
                     @foreach (var interest in new[] { "Sport","Education","Music","Drama","Game","Movie",
-                            "Mental Healing","Traveling","Photography","Health","Make Friend","Food & Cafe","ECT"})
+                            "Mental Healing","Traveling","Photography","Health","Make Friend","Food & Cafe","etc."})
                     {
                         <label class="interest-tag">
                             <input type="checkbox" name="SelectedInterests" value="@interest" hidden />
@@ -111,4 +117,15 @@
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
     <script src="~/js/Account/register.js" asp-append-version="true"></script>
+    <script src="~/js/calendar.js" asp-append-version="true"></script>
+    <script>
+        var maxAllowedDate = '@DateTime.Now.AddYears(-15).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+        createDatePicker({
+            inputId: 'birthDay',
+            hiddenId: 'birthDayHidden',
+            calendarId: 'calendar',
+            minDate: '1900-01-01',
+            maxDate: maxAllowedDate
+        });
+    </script>
 }

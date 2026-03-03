@@ -1,3 +1,4 @@
+@model NotifyModel
 @{
     ViewData["Title"] = "Notification Page";
 }
@@ -16,7 +17,26 @@
     <div class="header">
         <h1>Notifications</h1>
     </div>
-    <div class="feed-post" >
-        <partial name="_UserNotifications" />
+    <div class="feed-post">
+        @foreach (var item in @Model.UnreadNotifications)
+        {
+            <a asp-controller="Activity" asp-action="Detail" asp-route-id="@item.ActivityId">
+                <div class="card-post unread">
+
+                    <partial name="_NotificationCard" model="item" />
+
+                </div>
+            </a>
+        }
+        @foreach (var item in @Model.ReadNotifications)
+        {
+            <a asp-controller="Activity" asp-action="Detail" asp-route-id="@item.ActivityId">
+                <div class="card-post read">
+
+                    <partial name="_NotificationCard" model="item" />
+
+                </div>
+            </a>
+        }
     </div>
 </div>

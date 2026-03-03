@@ -67,14 +67,16 @@ a {
     margin: 0 0 2rem 0;
 }
 
-.notify-approved {
-    color: green;
+.notify.Approved {
+    color: var(--success-default);
 }
-.notify-rejected {
-    color: red;
+
+.notify-Rejected {
+    color: var(--error-default);
 }
-.notify-pending {
-    color: #f7c00f;
+
+.notify{
+    color:var(--primary-text);
 }
 .event-header-noti {
     margin: 2rem 0 0 0;

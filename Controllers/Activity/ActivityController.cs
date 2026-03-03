@@ -74,6 +74,7 @@ public class ActivityController : Controller
         var currentUserName = User.Identity?.Name;
         var activity = await _context.Activities
             .Include(a => a.Participants)
+            .Include(a => a.Creator)
             .FirstOrDefaultAsync(a => a.Id == activityId);
 
         if (activity == null) return NotFound();
@@ -94,6 +95,7 @@ public class ActivityController : Controller
                 JoinedAt = DateTime.UtcNow,
                 Status = "Pending"
             };
+    
             _context.Participants.Add(newParticipant);
 
             var notification = new Notification
