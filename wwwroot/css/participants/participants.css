@@ -57,7 +57,7 @@
     width: 80%;
     padding-top: 20px;
     align-items: self-start;
-    gap: 15px;
+    gap: 30px;
 }
 
 /* ครึ่งบนของpage activity detail */
@@ -395,5 +395,11 @@
         display: flex;
         width: stretch;
         flex-direction: column;
+    }
+    .ap-rj {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 5px;
     }
 }
