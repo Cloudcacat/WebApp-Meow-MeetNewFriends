@@ -85,7 +85,7 @@ public class ActivityController : Controller
         {
             return RedirectToAction("AnswerQuestion", "Activity", new { id = activityId });
         }
-        else if (!hasQuestions & !activity.optionCloseByMax)
+        else if (!hasQuestions && !activity.optionCloseByMax)
         {
             var newParticipant = new Participant
             {
@@ -123,9 +123,16 @@ public class ActivityController : Controller
                 JoinedAt = DateTime.UtcNow,
                 Status = "Approved"
             };
-            _context.Participants.Add(newParticipant);
 
-            int newTotalParticipants = activity.Participants.Count + 1;
+            _context.Participants.Add(newParticipant);
+            await _context.SaveChangesAsync();
+
+            if (await _context.Participants.CountAsync(p => p.ActivityId == activityId) 
+                >= activity.MaxParticipants)
+            {
+                activity.Status = "Closed";
+                await _context.SaveChangesAsync();
+            }
 
             var notificationCreator = new Notification
             {
@@ -147,23 +154,7 @@ public class ActivityController : Controller
                 Timestamp = DateTime.UtcNow
             };
             _context.Notifications.Add(notificationCreator);
-            _context.Notifications.Add(notificationParticipant);
-
-            if (newTotalParticipants == activity.MaxParticipants)
-            {
-                activity.Status = "Closed";
-
-                var notificationClose = new Notification
-                {
-                    Content = $"'{activity.Name}' is now full.",
-                    ActivityId = activityId,
-                    Activity = activity,
-                    ApplicationUserId = activity.CreatorId,
-                    StatusRead = false,
-                    Timestamp = DateTime.UtcNow
-                };
-                _context.Notifications.Add(notificationClose);
-            }
+            _context.Notifications.Add(notificationParticipant);            
 
             await _context.SaveChangesAsync();
 
