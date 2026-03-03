@@ -12,7 +12,7 @@
 "Health",
 "Make Friend",
 "Food & Cafe",
-"ECT"};
+"ETC"};
 }
 
 @section Styles {
@@ -28,6 +28,13 @@
 }
 
 <div class="page">
+
+    <div class="wave-bg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path fill="var(--primary-text)" d="M0,0 L1440,0 L1440,200 Q1080,320 720,240 Q360,160 0,280 Z" />
+        </svg>
+    </div>
+
     <div class="header-container">
         <div class="logo-main">
             <img src="~/assets/icon/logo-white.svg" alt="main-icon" />
@@ -39,24 +46,44 @@
             </h3>
         </div>
     </div>
-
-    <div class="middle-bar">
-        <button style="border:none;" class="filter-button">
-            <img src=" ~/assets/icon/rivet-icons_filter-solid.svg" alt="filter-icon" />
-        </button>
-        <div class="search-div">
-            <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
-            <input class="search-bar" type="search" id="search-input" name="search-input" placeholder="Search...">
-
+    <div class="filter-bar">
+        <div class="middle-bar">
+            <div style="position: relative;">
+                <button style="border:none;" class="filter-button" id="filterBtn">
+                    <img src="~/assets/icon/rivet-icons_filter-solid.svg" alt="filter-icon" />
+                </button>
+                <div id="filterdropdown" class="dropdown-overlay" style="display:none;">
+                    <div class="sort-option" data-sort="ActivityDate">Sort by Activity Date</div>
+                    <div class="sort-option" data-sort="CloseDate">Sort by Closed Sign-up Date</div>
+                    <div class="sort-option activity-type">Sort by Activity Type</div>
+                </div>
+            </div>
+            <div class="search-div">
+                <img style="margin: 0 20px;" src="~/assets/icon/search_icon.svg" alt="filter-icon" />
+                <input class="search-bar" type="search" id="search-input" name="search-input" placeholder="Search...">
+            </div>
+        </div>
+        <div class="filter-wrapper">
+            <button class="filter-arrow left" id="filterLeft">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </button>
+            <div class="filter" id="filterScroll">
+                @foreach (dynamic item in category_list)
+                {
+                    <partial name="_Filterbutton" model="(item)" />
+                }
+            </div>
+            <button class="filter-arrow right" id="filterRight">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </button>
         </div>
 
-    </div>
-    <div style="position: relative;">
-        <div id="filterdropdown" class="dropdown-overlay" style="display:none;">
-            <div class="sort-option" data-sort="ActivityDate">Sort by Activity Date</div>
-            <div class="sort-option" data-sort="CloseDate">Sort by Closed Sign-up Date</div>
-            <div class="sort-option activity-type">Sort by Activity Type</div>
-        </div>
     </div>
     <div id="filterPopup" class="popup-overlay" style="display:none;">
         <div class="popup-box">
@@ -75,16 +102,8 @@
             <button class="popupbutton cancel-btn">Cancel</button>
 
         </div>
-
     </div>
-    <div class="filter">
 
-        @foreach (dynamic item in category_list)
-        {
-            <partial name="_Filterbutton" model="(item)" />
-        }
-
-    </div>
     <script type="text/javascript" src="~/js/filter-button.js"></script>
     <div class="feed-post">
         <partial name="_ActivityFilter" />
@@ -96,3 +115,7 @@
     </div>
 
 </div>
+
+@section Scripts {
+    <script src="~/js/filterScroll.js" asp-append-version="true"></script>
+}
