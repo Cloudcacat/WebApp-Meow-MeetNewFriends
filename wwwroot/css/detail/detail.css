@@ -226,6 +226,39 @@
     cursor: pointer;
   }
 
+  .status {
+    border-radius: 20px;
+    /* flex:1 ; */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    border: 2px solid #0B0B0B;
+    padding: 0.4rem 0.8rem;
+}
+
+  .status p {
+    margin: 0;
+  }
+
+  .empty-circle {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+  }
+
+  .empty-circle.Open, .empty-circle.Approved {
+    background-color: var(--success-default);
+  }
+
+  .empty-circle.Closed, .empty-circle.Rejected {
+    background-color: var(--error-default);
+  }
+
+  .empty-circle.Pending {
+    background-color: var(--warning-default);
+  }
+
   /* ===== MOBILE ===== */
   @media (max-width: 768px) {
   

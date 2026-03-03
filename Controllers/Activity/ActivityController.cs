@@ -20,7 +20,6 @@ public class ActivityController : Controller
     {
         var activity = await _context.Activities
             .Include(a => a.Creator)
-            .Include(a => a.Participants)
             .FirstOrDefaultAsync(a => a.Id == id);
 
         if (activity == null) return NotFound();
@@ -47,22 +46,31 @@ public class ActivityController : Controller
         var totalCommentCount = await commentsQuery.CountAsync();
 
         ApplicationUser? currentUser = null;
+        Participant? currentParticipation = null;
 
-        if (User.Identity!.IsAuthenticated)
+        if (User.Identity != null && User.Identity.IsAuthenticated)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             currentUser = await _context.Users
                 .FirstOrDefaultAsync(u => u.Id == userId);
+
+            currentParticipation = await _context.Participants
+                .FirstOrDefaultAsync(p =>
+                    p.ActivityId == id &&
+                    p.UserId == userId);
         }
+
         var vm = new ActivityDetailViewModel
         {
             Activity = activity,
+            CurrentUserParticipation = currentParticipation,
             TopComments = topComments,
             ExtraCommentCount = totalCommentCount - topComments.Count,
             CurrentUserName = currentUser?.UserName,
             CurrentUserProfilePicture = currentUser?.ProfilePicture
         };
+
         return View(vm);
     }
 

@@ -39,16 +39,28 @@
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
 <section class="card">
-    @if (isOwner)
-    {
-        <a asp-controller="Activity" 
-            asp-action="Edit" 
-            asp-route-id="@Model.Activity.Id">
-            <img class="edit-icon" 
-                    src="/assets/icon/tabler-edit.svg" 
-                    alt="edit-icon" />
-        </a>
-    }
+    <div class="header-row">
+        <div class="status">
+            @if (isOwner) {
+                <div class="empty-circle @Model.Activity?.Status"></div>
+                <p>@Model.Activity?.Status</p>
+            }
+            else {
+                <div class="empty-circle @Model.CurrentUserParticipation?.Status"></div>
+                <p>@Model.CurrentUserParticipation?.Status</p>
+            }
+        </div>
+        @if (isOwner)
+        {
+            <div><a class="edit-area" asp-controller="Activity" 
+                asp-action="Edit" 
+                asp-route-id="@Model.Activity.Id">
+                <img class="edit-icon" 
+                        src="/assets/icon/tabler-edit.svg" 
+                        alt="edit-icon" />
+            </a></div>
+        }
+    </div>
   <div class="activity">
 
     <!-- LEFT -->
