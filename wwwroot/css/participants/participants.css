@@ -74,16 +74,36 @@
     background: #FAF8FF;
     box-shadow: 0 0 4px 0 #614EB2;
 }
-.status {
-    border-radius: 20px;
-    flex:1 ;
+.activity-detail-top {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.status-bar {
     display: flex;
     align-items: center;
-    /* margin: 2rem 2rem 0 2rem; */
-    gap: 0.5rem;
-    width: fit-content;
-    border: 2px solid #0B0B0B;
-    padding: 0.4rem 0.8rem;
+    gap: 5px;
+    padding: 2px 15px;
+    border-radius: 20px;
+    border: 2px solid #201163;
+    background: #FAF8FF;
+    
+}
+
+.empty-circle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* OPEN = เขียว */
+.status-bar.open .empty-circle {
+    background-color: #1BD288;
+}
+
+/* CLOSE = แดง */
+.status-bar.closed .empty-circle {
+    background-color: #E54735;
 }
 
 .edit-button {
