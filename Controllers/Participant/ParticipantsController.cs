@@ -28,59 +28,26 @@ public class ParticipantsController : Controller
 
         return View(activity);
     }
-
-//     public async Task<IActionResult> AutoApprove(int activityId)
-// {
-//     var activity = await _context.Activities
-//         .Include(a => a.Participants)
-//         .FirstOrDefaultAsync(a => a.Id == activityId);
-
-//     if (activity == null)
-//         return NotFound();
-
-//     if (activity.optionCloseByMax)
-//     {
-        
-//         var approvedCount = activity.Participants
-//             .Count(p => p.Status == "Approved");
-
-//         int remainingSlots = activity.MaxParticipants - approvedCount;
-
-//         if (remainingSlots > 0)
-//         {
-//             var pendingParticipants = activity.Participants
-//                 .Where(p => p.Status == "Pending")
-//                 .OrderBy(p => p.JoinedAt)
-//                 .Take(remainingSlots)
-//                 .ToList();
-
-//             foreach (var participant in pendingParticipants)
-//             {
-//                 participant.Status = "Approved";
-//             }
-
-//             await _context.SaveChangesAsync();
-//         }
-//         if (activity.Participants.Count(p => p.Status == "Approved") >= activity.MaxParticipants)
-// {
-//         activity.Status = "Closed";
-// }
-//     }
-
-//     return RedirectToAction("Details", new { id = activityId });
-//     }
     
     [HttpPost]
     public IActionResult Approve(int participantId)
-    {
-        
+    {   
         var p = _context.Participants
-        .Include(x => x.Activity)
-        .FirstOrDefault(x => x.Id == participantId);
-        if (p != null)
-        {
-            p.Status = "Approved";
+            .Include(x => x.Activity)
+            .FirstOrDefault(x => x.Id == participantId);
 
+        if (p == null)
+            return NotFound();
+
+        var activity = p.Activity;
+
+        var approvedCount = _context.Participants
+            .Count(x => x.ActivityId == activity.Id && x.Status == "Approved");
+        
+        if (approvedCount < activity.MaxParticipants)
+        {
+            Console.WriteLine("approvedCount<activity.MaxParticipants so can Approved");
+            p.Status = "Approved";
             var notification = new Notification
             {
                 Content = "Approved",
@@ -91,13 +58,50 @@ public class ParticipantsController : Controller
             };
 
             _context.Notifications.Add(notification);
+
+            if (approvedCount +1 >= activity.MaxParticipants)
+            {
+                Console.WriteLine("approvedCount +1 >= MaxParticipants");
+                _context.SaveChanges();
+                Console.WriteLine("Then Save and close");
+                activity.Status = "Closed";
+                var pendingList = _context.Participants
+                    .Where(x => x.ActivityId == activity.Id && x.Status == "Pending")
+                    .ToList();
+
+                foreach (var pending in pendingList)
+                {
+                    pending.Status = "Rejected";
+                }
+            }
             _context.SaveChanges();
-
-            return RedirectToAction("Index", new { Id = p.ActivityId });
+            Console.WriteLine("Done");
         }
+        return RedirectToAction("Index", new { Id = p.ActivityId });
+        // var p = _context.Participants
+        // .Include(x => x.Activity)
+        // .FirstOrDefault(x => x.Id == participantId);
+        // if (p != null)
+        // {
+        //     p.Status = "Approved";
 
-        return NotFound();
-        }
+        //     var notification = new Notification
+        //     {
+        //         Content = "Approved",
+        //         ActivityId = p.ActivityId,
+        //         Activity = p.Activity,
+        //         ApplicationUserId = p.UserId,
+        //         StatusRead = false
+        //     };
+
+        //     _context.Notifications.Add(notification);
+        //     _context.SaveChanges();
+
+        //     return RedirectToAction("Index", new { Id = p.ActivityId });
+        // }
+
+        // return NotFound();
+    }
 
     [HttpPost]
     public IActionResult Reject(int participantId)

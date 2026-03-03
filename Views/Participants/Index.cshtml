@@ -50,11 +50,12 @@ function toggleAnswer(id) {
 <div class='participants'>
     <h3 class='text-head'>Activity Detail</h3>
     <div class='activity-detail-container'>
-
-            @* <div class="status">
-                <div class="empty-circle"></div>
-                <p>@(Model.Status)</p>
-            </div> *@
+        <div class='activity-detail-top'>
+        <div class="status-bar @(Model.Status?.ToLower())">
+            <div class="empty-circle"></div>
+            <p class="text-p1">@Model.Status</p>
+        </div>
+           
         <a asp-controller="Activity" 
         asp-action="Edit" 
         asp-route-id="@Model.Id">
@@ -62,6 +63,7 @@ function toggleAnswer(id) {
             src="~/assets/icon/parti-edit-icon.svg" 
             alt="edit" />
         </a>
+        </div>
         <div class='activity-detail-i'>
             <img class="act-pic"src="@(Model.CoverImageUrl ??Url.Content("~/assets/image/act-default.png"))"alt="activity image" />
             <div class='activity-detail-ii'>
@@ -82,7 +84,7 @@ function toggleAnswer(id) {
                         <div class='info-container'>
                             <img class='info-icon'src="~/assets/icon/group-size.svg" alt="group-size-icon" />
                             <p class='text-p1'>Group size</p>
-                            <p class='text-p2'>@Model.MaxParticipants</p>
+                            <p class='text-p2'>@approvedCount/@Model.MaxParticipants</p>
                         </div>
                         <div class='info-container'>
                             <img class='info-icon' src="~/assets/icon/date.svg" alt="date-icon" />
@@ -116,10 +118,7 @@ function toggleAnswer(id) {
                 {
                 @foreach (var p in approved)
                 {
-                                    Console.WriteLine("??");
-
-                                    Console.WriteLine(p.Answers);
-                Console.WriteLine(Model.Question);
+                        
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>

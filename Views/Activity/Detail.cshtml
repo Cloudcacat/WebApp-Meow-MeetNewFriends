@@ -24,7 +24,8 @@
                     
     bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now) || 
                     Model.Activity.Status == "Closed" || 
-                    (Model.Activity.Participants != null && Model.Activity.Participants.Count() >= Model.Activity.MaxParticipants);
+                    (Model.Activity.Participants != null && approvedCount >= Model.Activity.MaxParticipants);
+                    @* (Model.Activity.Participants != null && Model.Activity.Participants.Count() >= Model.Activity.MaxParticipants); *@
 }
 
 <!-- Main -->
