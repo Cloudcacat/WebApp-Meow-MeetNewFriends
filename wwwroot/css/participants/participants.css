@@ -9,11 +9,12 @@
     font-weight: 600;
     line-height: 24px;
     letter-spacing: -0.26px;
+    margin: 0%;
 }
 .text-p0 {
     color: var(--Text-header, #201163);
     font-family: Inter;
-    font-size: 24px;
+    font-size: 20px;
     font-style: normal;
     font-weight: 530;
     line-height: 0px;
@@ -22,7 +23,7 @@
 .text-p1 {
     color: var(--Text-header, #201163);
     font-family: Inter;
-    font-size: 20px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 400;
     line-height: 0px; 
@@ -32,7 +33,7 @@
 .text-p2 {
     color: #8158D4;
     font-family: Inter;
-    font-size: 20px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 400;
     line-height: 0px; 
@@ -45,7 +46,7 @@
 .body {
     display: flex;
     width: 100%;
-    padding: 70px 0px;
+    padding: 2rem 0rem;
     justify-content: center;
     background: #E1DBF6;
 
@@ -54,8 +55,9 @@
 .participants {
     display: flex;
     flex-direction: column;
-    width: 80%;
-    padding-top: 20px;
+    width: 1000px;
+    /* padding-top: 20px; */
+    margin: 4rem 3rem;
     align-items: self-start;
     gap: 30px;
 }
@@ -70,7 +72,18 @@
 
     border-radius: 20px;
     background: #FAF8FF;
-    box-shadow: 0 0 8px 0 #614EB2;
+    box-shadow: 0 0 4px 0 #614EB2;
+}
+.status {
+    border-radius: 20px;
+    flex:1 ;
+    display: flex;
+    align-items: center;
+    /* margin: 2rem 2rem 0 2rem; */
+    gap: 0.5rem;
+    width: fit-content;
+    border: 2px solid #0B0B0B;
+    padding: 0.4rem 0.8rem;
 }
 
 .edit-button {
@@ -148,7 +161,7 @@
 
     border-radius: 5px;
     background: #FAF8FF;
-    box-shadow: 0 0 4px 0 #614EB2;
+    box-shadow: 0 0 2px 0 #614EB2;
 }
 .activity-detail-description-container p {
     padding: 10px 10px;
@@ -162,10 +175,11 @@
     align-items: self-start;
     width: stretch;
     padding: 20px 40px;
+    gap: 15px;
 
     border-radius: 20px;
     background: #FAF8FF;
-    box-shadow: 0 0 8px 0 #614EB2;
+    box-shadow: 0 0 4px 0 #614EB2;
 }
 .approved-participants {
     display: flex;
@@ -207,14 +221,14 @@
     font-weight: 600;
 }
 .profile-img {
-    width: 30px;
-    height: 30px;
+    width: 50px;
+    height: 50px;
     object-fit: cover;
     border-radius: 50%;
 }
 .participant-card-btn {
     display: flex;
-
+    align-items: center;
 }
 .answer-section {
     display: flex;
@@ -233,10 +247,10 @@
 
     color: #614EB2;
     font-family: "Lexend Deca";
-    font-size: 20px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 500;
-    line-height: 24px; /* 120% */
+    line-height: 24px;
     letter-spacing: -0.26px;
     text-decoration: underline;
 }
@@ -268,16 +282,16 @@
 }
 .approve-btn {
     height: fit-content;
-    padding: 10px 10px;
+    padding: 10px 15px;
     cursor: pointer;
 
-    border-radius: 10px;
+    border-radius: 8px;
     background: #614EB2;
     border: none;
 
     color: #FAF8FF;
     font-family: "Lexend Deca";
-    font-size: 20px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 600;
     line-height: 20px; 
@@ -286,16 +300,16 @@
 
 .reject-btn {
     height: fit-content;
-    padding: 10px 10px;
+    padding: 10px 15px;
     cursor: pointer;
 
-    border-radius: 10px;
+    border-radius: 8px;
     border: 2px solid #614EB2;
     background: #FAF8FF;
 
     color: #614EB2;
     font-family: "Lexend Deca";
-    font-size: 20px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 600;
     line-height: 20px;
@@ -305,16 +319,16 @@
 .status {
     height: fit-content;
     justify-content: flex-start;
-    padding: 10px 10px;
+    padding: 10px 15px;
     margin: 0%;
 
-    border-radius: 10px;
+    border-radius: 8px;
     border: 2px solid #614EB2;
     background: #FAF8FF;
 
     color: #614EB2;
     font-family: "Lexend Deca";
-    font-size: 20px;
+    font-size: 16px;
     font-style: normal;
     font-weight: 600;
     line-height: 20px; 
@@ -328,16 +342,16 @@
 }
 .btn-back {
     display: flex;
-    padding: 15px 25px;
+    padding: 10px 15px;
     align-items: center;
     gap: 10px;
 
-    border-radius: 10px;
+    border-radius: 8px;
     background: #FAF8FF;
 
     color: #614EB2;
     font-family: "Lexend Deca";
-    font-size: 24px;
+    font-size: 20px;
     font-style: normal;
     font-weight: 600;
     line-height: 24px; 
@@ -347,7 +361,7 @@
 
 
 /* smaller */
-@media (max-width: 1170px) {
+@media (max-width: 860px) {
     .activity-detail-container {
     display: flex;
     flex-direction: column;
@@ -357,13 +371,27 @@
 
     border-radius: 20px;
     background: #FAF8FF;
-    box-shadow: 0 0 8px 0 #614EB2;
+    box-shadow: 0 0 4px 0 #614EB2;
     }
     .activity-detail-i {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: stretch;
+    }
+    .ap-rj {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: fit-content;
+        gap: 5px;
+    }
+    .reject-btn {
+        width: 100%;
+    }
+    .rj-btn-form {
+        width: 100%;
     }
 
 }
@@ -372,34 +400,18 @@
 
 /* min */
 @media (max-width: 768px) {
-    .activity-detail-container {
-    display: flex;
-    flex-direction: column;
-    align-items: self-end;
-    width: stretch;
-    padding: 20px 40px;
-
-    border-radius: 20px;
-    background: #FAF8FF;
-    box-shadow: 0 0 8px 0 #614EB2;
-    }
-
-    .activity-detail-i {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: stretch;
-    }
-
-    .activity-detail-info {
-        display: flex;
-        width: stretch;
-        flex-direction: column;
-    }
     .ap-rj {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         justify-content: flex-start;
+        width: fit-content;
         gap: 5px;
+    }
+    .reject-btn {
+        width: 100%;
+    }
+    .rj-btn-form {
+        width: 100%;
     }
 }

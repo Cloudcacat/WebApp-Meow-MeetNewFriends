@@ -50,6 +50,11 @@ function toggleAnswer(id) {
 <div class='participants'>
     <h3 class='text-head'>Activity Detail</h3>
     <div class='activity-detail-container'>
+
+            @* <div class="status">
+                <div class="empty-circle"></div>
+                <p>@(Model.Status)</p>
+            </div> *@
         <a asp-controller="Activity" 
         asp-action="Edit" 
         asp-route-id="@Model.Id">
@@ -66,7 +71,7 @@ function toggleAnswer(id) {
 
                         <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="text-p1">
                         by @Model.Creator?.UserName
-                    </a> 
+                        </a> 
                         <p class='cat-tag'>@Model.Category</p>
                         <div class='info-container'>
                             <p class='text-p1'>Sign-up deadline</p>
@@ -129,8 +134,7 @@ function toggleAnswer(id) {
                     
                         <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
                         @p.User?.UserName
-                        </a> 
-                    
+                        </a>                   
                     </div>
                     <div class='answer-section'>
                     @if (Model.Question != null)
@@ -186,9 +190,9 @@ function toggleAnswer(id) {
                         <img src="@profileImage" class="profile-img" />
                         </a> 
 
-                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
-                        @p.User?.UserName
-                    </a> 
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                            @p.User?.UserName
+                        </a> 
                     </div>
                     <div class='participant-card-btn'>
                         <div class='answer-section'>
@@ -204,7 +208,7 @@ function toggleAnswer(id) {
                         <input type="hidden" name="participantId" value="@p.Id" />
                         <button type="submit" class='approve-btn'>Approve</button>
                     </form>
-                    <form asp-action="Reject" method="post">
+                    <form asp-action="Reject" method="post" class='rj-btn-form'>
                         <input type="hidden" name="participantId" value="@p.Id" />
                         <button type="submit" class='reject-btn'>Reject</button>
                     </form>
