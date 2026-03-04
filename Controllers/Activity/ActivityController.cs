@@ -84,7 +84,6 @@ public class ActivityController : Controller
             .Include(a => a.Participants)
             .Include(a => a.Creator)
             .FirstOrDefaultAsync(a => a.Id == activityId);
-
         if (activity == null) return NotFound();
 
         bool hasQuestions = activity.Question != null && activity.Question.Any();
@@ -103,6 +102,7 @@ public class ActivityController : Controller
                 JoinedAt = DateTime.UtcNow,
                 Status = "Pending"
             };
+            
     
             _context.Participants.Add(newParticipant);
 

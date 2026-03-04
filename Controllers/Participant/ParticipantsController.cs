@@ -34,13 +34,15 @@ public class ParticipantsController : Controller
     {   
         var p = _context.Participants
             .Include(x => x.Activity)
+            .ThenInclude(a => a.Creator)
             .FirstOrDefault(x => x.Id == participantId);
 
         if (p == null)
             return NotFound();
 
         var activity = p.Activity;
-
+        // Console.WriteLine(activity.Creator.UserName);
+        // Console.WriteLine(p.Activity.Creator.UserName);
         var approvedCount = _context.Participants
             .Count(x => x.ActivityId == activity.Id && x.Status == "Approved");
         
@@ -109,7 +111,7 @@ public class ParticipantsController : Controller
  
         var p = _context.Participants
         .Include(x => x.Activity)
-        .Include(x=>x.Activity.Creator)
+         .ThenInclude(a => a.Creator)
         .FirstOrDefault(x => x.Id == participantId);
         
         if (p != null)

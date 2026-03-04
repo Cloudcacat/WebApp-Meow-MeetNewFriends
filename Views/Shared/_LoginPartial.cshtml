@@ -8,6 +8,8 @@
                       ViewContext.RouteData.Values["action"]?.ToString() == "Login";
     var isRegisterPage = ViewContext.RouteData.Values["controller"]?.ToString() == "Account" && 
                          ViewContext.RouteData.Values["action"]?.ToString() == "Register";
+    var unreadCount = Context.Items["UnreadCount"] as int? ?? 0;
+
 }
 
 @if (!isLoginPage && !isRegisterPage)
@@ -15,9 +17,16 @@
     <div class="navbar-nav">
     @if (SignInManager.IsSignedIn(User))
     {
-        <a class="nav-icon" asp-controller="Notifications" asp-action="Index">
+        <div class="nav-icon noti">
+            <a class="nav-icon" asp-controller="Notifications" asp-action="Index">
             <img src="~/assets/icon/notification.svg" alt="Notification" />
-        </a>
+            @if(unreadCount>0){
+                <div class="notification-badge">@unreadCount</div>
+            }
+            
+            </a>
+        </div>
+        
         <form asp-controller="Profile" asp-action="Index"  asp-route-username="@User.Identity?.Name" method="get">
             <button type="submit" class="nav-icon">
                 <img src="~/assets/icon/profile.svg" alt="account" />

@@ -20,35 +20,47 @@ public class NotificationsController : Controller
     }
     [Authorize]
     public async Task<IActionResult> Index()
-{
-    var user = await _userManager.GetUserAsync(HttpContext.User);
+    {
+        var user = await _userManager.GetUserAsync(HttpContext.User);
 
-    var notifications = await _context.Notifications
+        var notifications = await _context.Notifications
+            .Include(n => n.Activity)
+                .ThenInclude(a => a.Creator)
         .Where(n => n.ApplicationUser.Id == user.Id)
-        .Include(n=>n.Activity)
-        .ToListAsync();
-    var model = new NotifyModel{};
+            .ToListAsync();
+        var model = new NotifyModel { };
+
         if (notifications.Any())
         {
             model = new NotifyModel
-    {
-        User = user,
-        
-        UnreadNotifications = notifications
-            .Where(n => !n.StatusRead)
-            .OrderByDescending(n => n.Timestamp),
+            {
+                User = user,
+                CardNotifications = notifications
+            .OrderBy(n => n.StatusRead)         
+        .ThenByDescending(n => n.Timestamp),
 
-        ReadNotifications = notifications
-            .Where(n => n.StatusRead)
-            .OrderByDescending(n => n.Timestamp)
-    }; 
+            };
         }
         else
         {
             return View("blank");
         }
 
-    return View(model);
-}
+        return View(model);
+    }
+
+    public async Task<IActionResult> Read(int id)
+    {
+        var notification = await _context.Notifications
+            .FirstOrDefaultAsync(n => n.Id == id);
+
+        if (notification == null) return NotFound();
+
+        notification.StatusRead = true;
+        await _context.SaveChangesAsync();
+
+        return Ok();
+    }
+
 
 }
