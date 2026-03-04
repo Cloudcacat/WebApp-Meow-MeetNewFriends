@@ -40,16 +40,23 @@
 <h2>Activity Detail</h2>
 <section class="card">
     <div class="header-row">
-        <div class="status">
-            @if (isOwner) {
-                <div class="empty-circle @Model.Activity?.Status"></div>
-                <p>@Model.Activity?.Status</p>
-            }
-            else {
-                <div class="empty-circle @Model.CurrentUserParticipation?.Status"></div>
-                <p>@Model.CurrentUserParticipation?.Status</p>
-            }
-        </div>
+        @if (isJoined){
+            <div class="status">
+                @if (isOwner) {
+                    <div class="empty-circle @Model.Activity?.Status"></div>
+                    <p>@Model.Activity?.Status</p>
+                }
+                else {
+                    <div class="empty-circle @Model.CurrentUserParticipation?.Status"></div>
+                    <p>@Model.CurrentUserParticipation?.Status</p>
+                }
+            </div>
+        }
+        else
+        {
+            <div></div>
+        }
+
         @if (isOwner)
         {
             <div><a class="edit-area" asp-controller="Activity" 
