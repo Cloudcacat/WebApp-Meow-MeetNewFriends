@@ -68,6 +68,7 @@ public class ActivityController : Controller
             TopComments = topComments,
             ExtraCommentCount = totalCommentCount - topComments.Count,
             CurrentUserName = currentUser?.UserName,
+            CurrentUserId = currentUser?.Id,
             CurrentUserProfilePicture = currentUser?.ProfilePicture
         };
 

@@ -34,7 +34,8 @@
 <div id="activity-config" 
      data-activity-id="@Model.Activity.Id"
      data-user-name="@Model.CurrentUserName"
-     data-user-avatar="@(Model.CurrentUserProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))">
+     data-user-avatar="@(Model.CurrentUserProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))"
+     data-user-id="@Model.CurrentUserId" 
 </div>
 
 <!-- Activity Detail -->
@@ -167,7 +168,7 @@
     @foreach (var comment in Model.TopComments)
     {
         <div class="comment-item" data-comment-id="@comment.Id">
-            <div class="comment-box">
+            <div class="comment-box" data-userid="@comment.UserId">
                 <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><img src="@(comment.ProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))" class="avatar" /></a>
                 
                 <div class="detail">

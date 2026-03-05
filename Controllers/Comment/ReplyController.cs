@@ -20,6 +20,7 @@ public class ReplyController : Controller
         var replies = await _context.Replies
             .Include(r => r.User)
             .Where(r => r.CommentId == commentId)
+            .OrderBy(r => r.CreatedAt)
             .ToListAsync();
 
         var result = new List<object>();
@@ -32,6 +33,7 @@ public class ReplyController : Controller
             {
                 r.Id,
                 Content = formattedContent,
+                UserId = r.UserId,
                 UserName = r.User.UserName,
                 r.User.ProfilePicture
             });
@@ -52,7 +54,7 @@ public class ReplyController : Controller
 
         var match = Regex.Match(content, @"@([a-zA-Z0-9_]+)");
 
-        if (match.Success)
+        if (match.Success && !string.IsNullOrEmpty(mentionedUserId) && mentionedUserId != "null")
         {
             content = content.Remove(match.Index, match.Length)
                             .Insert(match.Index, $"@[{mentionedUserId}]");
@@ -70,7 +72,9 @@ public class ReplyController : Controller
         _context.Replies.Add(reply);
         await _context.SaveChangesAsync();
 
-        return Ok();
+        var formattedContent = await FormatMentions(reply.Content);
+
+        return Ok(new { formattedContent });
     }
 
     private async Task<string> FormatMentions(string content)

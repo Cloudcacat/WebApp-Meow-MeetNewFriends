@@ -30,6 +30,7 @@ public class CommentController : Controller
                 c.Id,
                 c.Content,
                 UserName = c.User.UserName,
+                UserId = c.UserId,
                 ProfilePicture = c.User.ProfilePicture,
                 ReplyCount = c.Replies.Count()
             })

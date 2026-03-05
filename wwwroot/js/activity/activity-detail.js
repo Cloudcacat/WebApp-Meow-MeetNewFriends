@@ -2,10 +2,13 @@ const configEl = document.getElementById('activity-config');
 const globalActivityId = configEl ? configEl.dataset.activityId : '';
 const globalUserName = configEl ? configEl.dataset.userName : '';
 const globalUserAvatar = configEl ? configEl.dataset.userAvatar : '/assets/image/profile-default.svg';
+const globalUserId = configEl ? configEl.dataset.userId : '';
 
 document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll('.comment-text').forEach(function(el) {
-        el.innerHTML = formatMentions(el.innerHTML);
+    document.querySelectorAll('.comment-text').forEach(el => {
+        if (!el.querySelector('.mention-link')) {
+            el.innerHTML = formatMentions(el.innerHTML);
+        }
     });
 });
 
@@ -30,7 +33,7 @@ document.addEventListener('click', async function (e) {
 
             const html = `
                 <div class="comment-item" data-comment-id="${comment.id}">
-                    <div class="comment-box">
+                    <div class="comment-box" data-userid="${comment.userId}">
                         <img src="${comment.profilePicture ?? '/assets/image/profile-default.svg'}" class="avatar"/>
                         <div class="detail">
                             <p class="label">${comment.userName}</p>
@@ -57,54 +60,42 @@ document.addEventListener('click', async function (e) {
         const btn = e.target;
         const commentItem = btn.closest('.comment-item');
         if (!commentItem) return;
-
-        document.querySelectorAll('.reply-input-container').forEach(container => {
-            if (container.closest('.comment-item') !== commentItem) {
-                container.remove();
-            }
-        });
-
+    
         const mainCommentId = commentItem.dataset.commentId;
-        let tagPrefix = "";
-
-        let mentionedUserId = "";
-
-        if (btn.classList.contains('nested-reply')) {
-            const nameElement = btn.closest('.detail').querySelector('.username-text');
-            if (nameElement) {
-                const username = nameElement.innerText.trim();
-                tagPrefix = `@${username} `;
-            }
-        
-            mentionedUserId = btn.closest('.comment-box').dataset.userid || "";
-        }
-
-        let replyInputBox = commentItem.querySelector('.reply-input-container');
-        
-        if (!replyInputBox) {
-            const repliesContainer = commentItem.querySelector('.replies');
-            if (!repliesContainer) return;
-            
-            repliesContainer.classList.remove('hidden');
-            
-            replyInputBox = document.createElement('div');
-            replyInputBox.className = 'comment-box reply-input-container reply-item'; 
-            
-            replyInputBox.innerHTML = `
-                <img src="${globalUserAvatar}" class="avatar" />
-                <div class="detail" style="width: 100%;">
-                    <input type="text" class="sub-reply-input" data-mentioned-user-id="${userId}" placeholder="Write a reply..." data-main-comment-id="${mainCommentId}" style="width: 100%;" />
-                </div>
-            `;
-            
-            repliesContainer.insertAdjacentElement('beforeend', replyInputBox);
-        }
-
+    
+        document.querySelectorAll('.reply-input-container').forEach(el => el.remove());
+    
+        const commentBox = btn.closest('.comment-box');
+        const nameElement = commentBox.querySelector('.label, .username-text');
+        const username = nameElement ? nameElement.innerText.trim() : '';
+        const mentionedUserId = commentBox.dataset.userid || "";
+        const tagPrefix = username ? `@${username} ` : '';
+    
+        const repliesContainer = commentItem.querySelector('.replies');
+        if (!repliesContainer) return;
+    
+        repliesContainer.classList.remove('hidden');
+    
+        const replyInputBox = document.createElement('div');
+        replyInputBox.className = 'comment-box reply-input-container reply-item';
+        replyInputBox.innerHTML = `
+            <img src="${globalUserAvatar}" class="avatar" />
+            <div class="detail" style="width: 100%;">
+                <input type="text" class="sub-reply-input"
+                       data-mentioned-user-id="${mentionedUserId}"
+                       placeholder="Write a reply..."
+                       data-main-comment-id="${mainCommentId}"
+                       style="width: 100%;" />
+            </div>
+        `;
+    
+        repliesContainer.insertAdjacentElement('beforeend', replyInputBox);
+    
         const inputField = replyInputBox.querySelector('.sub-reply-input');
         if (tagPrefix) {
             inputField.value = tagPrefix;
         }
-        
+    
         setTimeout(() => inputField.focus(), 50);
         return;
     }
@@ -130,7 +121,7 @@ document.addEventListener('click', async function (e) {
                                 <p class="label username-text">${r.userName}</p>
                             </a>
                             <p class="comment-text">${r.content}</p>
-                            <p class="label reply-btn nested-reply">Reply</p> 
+                            <p class="label reply-btn reply">Reply</p> 
                         </div>
                     </div>
                 `);
@@ -169,7 +160,7 @@ document.addEventListener("keypress", function (e) {
             const inputField = e.target;
             const content = inputField.value.trim();
             const mainCommentId = inputField.getAttribute("data-main-comment-id");
-            const mentionedUserId = inputField.dataset.mentionedUserId || null;
+            const mentionedUserId = inputField.dataset.mentionedUserId || "";
 
             if (content === "") return;
             inputField.disabled = true;
@@ -183,18 +174,20 @@ document.addEventListener("keypress", function (e) {
                     mentionedUserId: mentionedUserId
                 })
             })
-            .then(response => {
+            .then(async response => {
                 if (response.ok) {
+                    const data = await response.json();
+            
                     const newReplyHtml = `
-                        <div class="comment-box reply" data-userid="${r.userId}">
-                            <img src="${globalUserAvatar}" class="avatar" />
-                            <div class="detail">
-                                <p class="label username-text">${globalUserName}</p>
-                                <p class="comment-text">${formatMentions(content)}</p>
-                                <p class="label reply-btn nested-reply">Reply</p> 
-                            </div>
+                    <div class="comment-box reply" data-userid="${globalUserId}">
+                        <img src="${globalUserAvatar}" class="avatar" />
+                        <div class="detail">
+                            <p class="label username-text">${globalUserName}</p>
+                            <p class="comment-text">${data.formattedContent}</p>
+                            <p class="label reply-btn reply">Reply</p> 
                         </div>
-                    `;
+                    </div>
+                `;
 
                     const container = inputField.closest('.comment-item').querySelector('.replies');
                     container.classList.remove('hidden'); 
@@ -242,7 +235,7 @@ document.addEventListener("keypress", function (e) {
 
                     const newCommentHtml = `
                         <div class="comment-item" data-comment-id="${newCommentId}">
-                            <div class="comment-box">
+                            <div class="comment-box" data-userid="${globalUserId}"> 
                                 <img src="${globalUserAvatar}" class="avatar" />
                                 <div class="detail">
                                     <p class="label">${globalUserName}</p>
