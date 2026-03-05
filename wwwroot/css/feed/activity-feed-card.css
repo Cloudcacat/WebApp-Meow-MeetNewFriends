@@ -68,7 +68,7 @@ a {
     width: 10rem; 
     height: 10rem; 
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: 10px;
 
     
 }
@@ -227,9 +227,6 @@ p {
 }
 
 @media (max-width: 768px) {
-    .page {
-        margin: 0 1rem;
-    }
 
     .card-post {
         display:flex;

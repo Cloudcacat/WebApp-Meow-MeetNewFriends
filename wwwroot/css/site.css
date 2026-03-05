@@ -33,7 +33,10 @@
     /* ================= SUCCESS ================= */
     --success-default: #27B67A;
 }
-
+.main {
+    margin: 0;
+    padding: 0;
+}
 /* Default body font */
 body {
     font-family: 'Inter', sans-serif;

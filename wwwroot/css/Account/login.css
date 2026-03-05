@@ -16,6 +16,7 @@
     width: 100%;
     max-width: 460px;
     box-shadow: 0 4px 24px rgba(108, 78, 217, 0.08);
+    box-shadow: 0 0 8px var(--primary-default);
 }
 
 .auth-card h1 {
@@ -240,6 +241,10 @@ input::-webkit-credentials-auto-fill-button {
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        /* height: 100vh; */
+        padding-top:5rem;
+        padding-bottom: 1rem;
+        /* box-sizing: border-box; */
         height: 100vh;
     }
 
