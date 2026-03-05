@@ -41,17 +41,21 @@
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
 <section class="card">
-    <div class="header-row">
-        <div class="status">
-            @if (isOwner) {
+    <div class="header-row">        
+        @if (isOwner) {
+            <div class="status">
                 <div class="empty-circle @Model.Activity?.Status"></div>
                 <p>@Model.Activity?.Status</p>
-            }
-            else {
+            </div>
+        }
+        else if (isJoined) {
+            <div class="status">
                 <div class="empty-circle @Model.CurrentUserParticipation?.Status"></div>
                 <p>@Model.CurrentUserParticipation?.Status</p>
-            }
-        </div>
+            </div>
+        }
+
+
         @if (isOwner)
         {
             <div><a class="edit-area" asp-controller="Activity" 
@@ -226,11 +230,18 @@
     {
         @if (isJoined && !isClosed)
         {
-            <form method="post" asp-action="Leave" asp-controller="Activity">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="activityId" value="@Model.Activity.Id" />
-                <partial name="Components/_Button" model='("Leave", "btn-white", (string?)null, "submit")' />
-            </form>
+            @if (Model.CurrentUserParticipation?.Status != "Approved") 
+            {
+                <form method="post" asp-action="Leave" asp-controller="Activity">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="activityId" value="@Model.Activity.Id" />
+                    <partial name="Components/_Button" model='("Leave", "btn-red", (string?)null, "submit")' />
+                </form>
+            }
+            else
+            {
+                <button class="btn btn-red" disabled style="opacity: 0.5; cursor: not-allowed;">Leave</button>
+            }
         }
         else if (!isClosed)
         {
