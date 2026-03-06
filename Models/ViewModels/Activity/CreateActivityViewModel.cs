@@ -25,6 +25,7 @@ namespace WebApp_Meow_MeetNewFriends.Models.ViewModels
         [Required]
         public DateOnly CloseDate { get; set; }
 
+        // public required string Status { get;set;}
         
         public string? Description { get; set; }
         public int MinAge { get; set; }

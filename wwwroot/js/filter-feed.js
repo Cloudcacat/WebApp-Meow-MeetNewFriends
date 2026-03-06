@@ -12,8 +12,9 @@ function applyFilter(categories) {
         });
     } else {
         params = "category=All"; 
+        categories.push("All");
     }
-    console.log(categories);
+
     if (categories.includes("All")) {
     document.querySelectorAll(".filter-tag").forEach(function (tag) {
         const tagValue = tag.innerText; 
@@ -24,7 +25,7 @@ function applyFilter(categories) {
         }
     });
 }
-    console.log(categories);
+
     if (currentSort) {
         params += (params ? "&" : "") + "sort=" + encodeURIComponent(currentSort);
     }

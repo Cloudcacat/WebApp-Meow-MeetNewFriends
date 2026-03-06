@@ -50,6 +50,12 @@ function toggleAnswer(id) {
 <div class='participants'>
     <h3 class='text-head'>Activity Detail</h3>
     <div class='activity-detail-container'>
+        <div class='activity-detail-top'>
+        <div class="status-bar @(Model.Status?.ToLower())">
+            <div class="empty-circle"></div>
+            <p class="text-p1">@Model.Status</p>
+        </div>
+           
         <a asp-controller="Activity" 
         asp-action="Edit" 
         asp-route-id="@Model.Id">
@@ -57,16 +63,17 @@ function toggleAnswer(id) {
             src="~/assets/icon/parti-edit-icon.svg" 
             alt="edit" />
         </a>
+        </div>
         <div class='activity-detail-i'>
             <img class="act-pic"src="@(Model.CoverImageUrl ??Url.Content("~/assets/image/act-default.png"))"alt="activity image" />
             <div class='activity-detail-ii'>
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
-                        <p class='text-p0'>@Model.Name</p>
+                        <p class='text-head'>@Model.Name</p>
 
-                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="text-p1">
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="by-user">
                         by @Model.Creator?.UserName
-                    </a> 
+                        </a> 
                         <p class='cat-tag'>@Model.Category</p>
                         <div class='info-container'>
                             <p class='text-p1'>Sign-up deadline</p>
@@ -77,7 +84,7 @@ function toggleAnswer(id) {
                         <div class='info-container'>
                             <img class='info-icon'src="~/assets/icon/group-size.svg" alt="group-size-icon" />
                             <p class='text-p1'>Group size</p>
-                            <p class='text-p2'>@Model.MaxParticipants</p>
+                            <p class='text-p2'>@approvedCount/@Model.MaxParticipants</p>
                         </div>
                         <div class='info-container'>
                             <img class='info-icon' src="~/assets/icon/date.svg" alt="date-icon" />
@@ -111,10 +118,7 @@ function toggleAnswer(id) {
                 {
                 @foreach (var p in approved)
                 {
-                                    Console.WriteLine("??");
-
-                                    Console.WriteLine(p.Answers);
-                Console.WriteLine(Model.Question);
+                        
                 <div class="participant-card">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
@@ -129,8 +133,7 @@ function toggleAnswer(id) {
                     
                         <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
                         @p.User?.UserName
-                        </a> 
-                    
+                        </a>                   
                     </div>
                     <div class='answer-section'>
                     @if (Model.Question != null)
@@ -186,9 +189,9 @@ function toggleAnswer(id) {
                         <img src="@profileImage" class="profile-img" />
                         </a> 
 
-                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
-                        @p.User?.UserName
-                    </a> 
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@p.User?.UserName" class="text-p1">
+                            @p.User?.UserName
+                        </a> 
                     </div>
                     <div class='participant-card-btn'>
                         <div class='answer-section'>
@@ -204,7 +207,7 @@ function toggleAnswer(id) {
                         <input type="hidden" name="participantId" value="@p.Id" />
                         <button type="submit" class='approve-btn'>Approve</button>
                     </form>
-                    <form asp-action="Reject" method="post">
+                    <form asp-action="Reject" method="post" class='rj-btn-form'>
                         <input type="hidden" name="participantId" value="@p.Id" />
                         <button type="submit" class='reject-btn'>Reject</button>
                     </form>

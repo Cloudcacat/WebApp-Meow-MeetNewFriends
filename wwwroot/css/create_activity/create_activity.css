@@ -21,6 +21,7 @@ body {
 
     max-width: 800px;
     margin: 40px auto;
+    
 }
 
 .page_title {
@@ -34,9 +35,8 @@ body {
     background-color: rgb(255, 255, 255);
     padding: 2em 2em; 
     border-radius: 20px;
-    box-shadow: 0 8px 24px rgba(103, 93, 154, 0.08);
-    border: 1px solid var(--primary-default);
-
+    box-shadow: 0 0 8px var(--primary-default);
+    /* border: 1px solid var(--primary-default); */
 }
 
 form {

@@ -30,6 +30,7 @@ public class CommentController : Controller
                 c.Id,
                 c.Content,
                 UserName = c.User.UserName,
+                UserId = c.UserId,
                 ProfilePicture = c.User.ProfilePicture,
                 ReplyCount = c.Replies.Count()
             })
@@ -49,6 +50,8 @@ public class CommentController : Controller
             return Unauthorized();
 
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var currentUserName = User.Identity?.Name;
+        var activity = await _context.Activities.FindAsync(activityId);
 
         var comment = new Comment
         {
@@ -59,7 +62,18 @@ public class CommentController : Controller
             User = _context.Users.Find(User.FindFirstValue(ClaimTypes.NameIdentifier)!)!
         };
 
+        var notification = new Notification
+        {
+            Content = $"{currentUserName} commented on '{activity.Name}'",
+            ActivityId = activityId,
+            Activity = activity,
+            ApplicationUserId = activity.CreatorId,
+            StatusRead = false,
+            Timestamp = DateTime.UtcNow
+        };
+
         _context.Comments.Add(comment);
+        _context.Notifications.Add(notification);
         await _context.SaveChangesAsync();
 
         return Json(new { id = comment.Id });

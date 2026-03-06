@@ -121,9 +121,26 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
                 errDateMsg.style.display = 'block';
             } 
             isValid = false;
-            console.log(`❌ ไม่ผ่าน: วันที่จัดกิจกรรมย้อนอดีต`);
+            // console.log(`❌ ไม่ผ่าน: วันที่จัดกิจกรรมย้อนอดีต`);
             
-        } else if (closeDate > actDate || closeDate < today) {
+/*        } else if (closeDate > actDate || closeDate < today) {
+           document.getElementById('signup_deadline').classList.add('error_border');
+            if (errDeadlineMsg) {
+                if (closeDate < today) {
+                    errDeadlineMsg.innerText = 'The sign-up deadline cannot be in the past.';
+                } else {
+                    errDeadlineMsg.innerText = 'The sign-up deadline cannot be after the activity date.';
+                }
+                errDeadlineMsg.style.display = 'block'; 
+            }
+            isValid = false;
+            console.log(`❌ ไม่ผ่าน: ปิดรับสมัครช้ากว่าวันจัดกิจกรรม`);
+            
+        } else {
+            console.log(`✅ ผ่าน: ตรรกะวันเวลาถูกต้อง`);
+        }
+    }*/
+          } else if (closeDate > actDate ) {
            document.getElementById('signup_deadline').classList.add('error_border');
             if (errDeadlineMsg) {
                 if (closeDate < today) {
