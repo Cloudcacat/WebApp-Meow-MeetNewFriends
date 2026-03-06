@@ -6,12 +6,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lexend+Deca:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="~/css/detail/detail.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/detail/detail.css" asp-append-version="true">
 }
 
 @model WebApp_Meow_MeetNewFriends.Models.ViewModels.ActivityDetailViewModel
 @{
-
     var approvedCount = Model.Activity.Participants?.Count(p => p.Status == "Approved") ?? 0;
 }
 
@@ -21,11 +20,13 @@
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
 <section class="card">
+
   <div class="activity">
+
     <!-- LEFT -->
     <div class="activity-left">
-        <img class="activity-img"
-                src="@(Model?.Activity.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))"
+        <img class="activity-img" 
+                src="@(Model?.Activity.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))" 
                 alt="activity pic" />
     </div>
 
@@ -55,7 +56,7 @@
             <p class="meta">
             <img src="/assets/icon/group-size.svg" alt="Group size"/>
             <span class="label">Group size</span>
-            <span class="value">@approvedCount/@Model.Activity.MaxParticipants</span>
+            <span class="value"> @approvedCount/@Model.Activity.MaxParticipants</span>
             </p>
 
             <p class="meta">
@@ -87,25 +88,26 @@
 </section>
 
 <!-- Question -->
-<form method="post" asp-action="SubmitAnswer" asp-controller="Activity">
+<form id="answerForm" method="post" asp-action="SubmitAnswer" asp-controller="Activity" novalidate>
     @Html.AntiForgeryToken()
     <input type="hidden" name="activityId" value="@Model.Activity.Id" />
 
     <section class="card">
-        <p class="label" style="font-weight: 1000;">Questions for Applicants</p>
+        <h2>Questions for Applicants</h2>
         
-        @if (Model.Activity.Question != null)
+    @if (Model.Activity.Question != null)
+    {
+        foreach (var question in Model.Activity.Question)
         {
-            foreach (var question in Model.Activity.Question)
-            {
-                <div class="comment-box mb-3">
-                    <div class="detail">
-                        <p class="label">@question</p>
-                        <input type="text" name="answers" class="form-control" placeholder="Answer the question here" required />
-                    </div>
+            <div class="comment-box" style="margin-bottom: 10px;"> 
+                <div class="detail">
+                    <p class="label" style="cursor: Default;">@question</p>
+                    <input type="text" name="answers" placeholder="Answer the question here" required/>
+                    <span class="error-msg">Please enter an answer</span>
                 </div>
-            }
+            </div>
         }
+    }
     </section>
 
     <div class="actions mt-4">
@@ -114,3 +116,44 @@
 </form>
 
 </main>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById('answerForm');
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                let inputs = form.querySelectorAll('input[name="answers"]');
+                let isAllValid = true;
+
+                inputs.forEach(function (input) {
+                    let container = input.closest('.detail');
+                    let errorMsg = container.querySelector('.error-msg');
+
+                    if (input.value.trim() === '') {
+                        isAllValid = false;
+                        if (errorMsg) errorMsg.style.display = 'block';
+                        input.style.border = '1px solid var(--error-default)';
+                    }
+                });
+
+                if (!isAllValid) {
+                    e.preventDefault();
+                }
+            });
+
+            let answerInputs = form.querySelectorAll('input[name="answers"]');
+            answerInputs.forEach(function (input) {
+                input.addEventListener('input', function () {
+                    if (this.value.trim() !== '') {
+                        this.style.border = '';
+                        let container = this.closest('.detail');
+                        let errorMsg = container.querySelector('.error-msg');
+                        if (errorMsg) errorMsg.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+}

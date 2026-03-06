@@ -204,7 +204,12 @@ public class ActivityController : Controller
         if (activity == null || activity.Question == null || !activity.Question.Any()) 
             return RedirectToAction("Detail", new { id = id });
 
-        return View(activity); 
+        var vm = new ActivityDetailViewModel
+        {
+            Activity = activity,
+        };
+        return View(vm);
+        
     }
 
     [HttpPost]

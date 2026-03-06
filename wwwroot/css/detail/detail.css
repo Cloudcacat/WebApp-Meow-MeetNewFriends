@@ -19,7 +19,6 @@
     padding: 4rem 2rem 2rem 2rem;
   }
   
-  /* card */
   .card {
     background: var(--grey-subtle);
     border-radius: 20px;
@@ -42,7 +41,6 @@
     flex-wrap: wrap;
   }
 
-  /* LEFT */
   .activity-left {
     display: flex;
     justify-content: center;
@@ -53,8 +51,6 @@
     border-radius: 10px;
   }
   
-  /* RIGHT */
-
   .activity-right {
     flex: 1;
     display: flex;
@@ -62,7 +58,6 @@
     gap: 20px;
   }
   
-  /* TOP (title + meta) */
   .activity-top {
     display: flex;
     justify-content: space-between;
@@ -70,7 +65,6 @@
     gap: 20px;
   }
   
-  /* BOTTOM (detail) */
   .activity-bottom {
     margin-top: 4px;
   }
@@ -86,7 +80,7 @@
   .meta {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 10px;
     margin-top: auto;
   }
   
@@ -134,7 +128,6 @@
       border: solid 1px var(--primary-default);
   }
   
- 
   .comment-box input {
     width: 100%;
     padding: 10px 12px;
@@ -143,10 +136,15 @@
     background: transparent;
     margin-top: 4px;
     margin-bottom: 12px;
-}
+  }
 
   .comment-box input::placeholder {
     color: var(--primary-text-body);
+  }
+
+  .comment-box input:focus {
+    outline: none;
+    border-color: var(--primary-default);
   }
   
   .replies {
@@ -258,6 +256,13 @@
 
   .empty-circle.Pending {
     background-color: var(--warning-default);
+  }
+
+  .error-msg {
+    color: var(--error-default);
+    font-size: small;
+    display: none;
+    margin: -10px 0 10px 5px;
   }
 
   /* ===== MOBILE ===== */
