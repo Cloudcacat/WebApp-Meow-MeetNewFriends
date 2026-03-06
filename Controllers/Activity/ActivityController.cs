@@ -20,6 +20,7 @@ public class ActivityController : Controller
     {
         var activity = await _context.Activities
             .Include(a => a.Creator)
+            .Include(a=> a.Participants)
             .FirstOrDefaultAsync(a => a.Id == id);
 
         if (activity == null) return NotFound();
