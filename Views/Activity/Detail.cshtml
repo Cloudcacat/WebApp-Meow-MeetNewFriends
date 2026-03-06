@@ -56,7 +56,7 @@
         }
 
 
-        @if (isOwner)
+        @if (isOwner && !isClosed)
         {
             <div><a class="edit-area" asp-controller="Activity" 
                 asp-action="Edit" 
@@ -135,9 +135,7 @@
       <!-- BOTTOM -->
       <div class="activity-bottom">
         <p class="meta"><span class="label">Detail</span></p>
-        <div class="detail-box">
-          @(Model.Activity.Description ?? "There are no additional details for this activity.")
-        </div>
+        <div class="detail-box">@(Model.Activity.Description ?? "There are no additional details for this activity.")</div>
       </div>
 
     </div>
@@ -154,7 +152,7 @@
         <div class="comment-box">
             <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.CurrentUserName"><img src="@(Model.CurrentUserProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))" class="avatar" /></a>
             <div class="detail">
-                <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.CurrentUserName"><p class="label">@Model.CurrentUserName</p></a>
+                <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.CurrentUserName"><p class="acc-name">@Model.CurrentUserName</p></a>
                 <input type="text"
                     id="mainCommentInput"
                     placeholder="Add your comment here ..." 
@@ -176,7 +174,7 @@
                 <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><img src="@(comment.ProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))" class="avatar" /></a>
                 
                 <div class="detail">
-                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><p class="label">@comment.UserName</p></a>
+                    <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><p class="acc-name">@comment.UserName</p></a>
                     <p class="comment-text">@comment.Content</p>
 
                     <p class="label reply-btn">reply</p>
