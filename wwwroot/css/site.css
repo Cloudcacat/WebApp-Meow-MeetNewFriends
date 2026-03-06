@@ -33,10 +33,13 @@
     /* ================= SUCCESS ================= */
     --success-default: #27B67A;
 }
-
+.main {
+    margin: 0;
+    padding: 0;
+}
 /* Default body font */
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter','Noto Sans Thai', sans-serif;
     background-color: var(--primary-subtle);
     padding: 0px;
     margin: 0px;
@@ -44,7 +47,7 @@ body {
 
 /* Headings */
 h1, h2, h3 {
-    font-family: 'Lexend Deca', sans-serif;
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
     color: var(--primary-text-header);
     font-weight: 700;
 }
@@ -125,4 +128,28 @@ h1, h2, h3 {
 /* Card titles */
 .card-title {
     font-family: 'Lexend Deca', sans-serif;
+}
+
+.nav-icon.noti {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon.noti .notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: red;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
 }

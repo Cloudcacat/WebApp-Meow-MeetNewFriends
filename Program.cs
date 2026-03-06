@@ -53,6 +53,12 @@ public partial class Program
 
         //notificationtestservice
         builder.Services.AddHostedService<ActivityNotificationService>();
+        builder.Services.AddScoped<NotificationCountFilter>();
+        builder.Services.AddControllersWithViews(options =>
+        {
+            options.Filters.AddService<NotificationCountFilter>();
+        });
+
         var app = builder.Build();
 
         // Middleware
@@ -77,4 +83,6 @@ public partial class Program
             name: "default",
             pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();}}
+        app.Run();
+    }
+}

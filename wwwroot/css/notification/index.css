@@ -1,7 +1,7 @@
 .page {
     margin: 0 auto;
-    padding: 5rem 10rem 1.5rem 10rem;
-    max-width: 1200px;
+    padding: 4rem 2rem 2rem 2rem;
+    max-width: 1000px;
     gap: 1rem;
     display: flex;
     flex-direction: column;
@@ -64,7 +64,7 @@ a {
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
-    margin: 0 0 2rem 0;
+    /* margin: 0 0 2rem 0; */
 }
 
 .notify.Approved {

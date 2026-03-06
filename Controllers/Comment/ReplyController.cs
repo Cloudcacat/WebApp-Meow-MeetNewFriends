@@ -20,6 +20,7 @@ public class ReplyController : Controller
         var replies = await _context.Replies
             .Include(r => r.User)
             .Where(r => r.CommentId == commentId)
+            .OrderBy(r => r.CreatedAt)
             .ToListAsync();
 
         var result = new List<object>();
@@ -32,6 +33,7 @@ public class ReplyController : Controller
             {
                 r.Id,
                 Content = formattedContent,
+                UserId = r.UserId,
                 UserName = r.User.UserName,
                 r.User.ProfilePicture
             });
@@ -42,6 +44,7 @@ public class ReplyController : Controller
     
     [HttpPost]
     public async Task<IActionResult> Create(
+        int activityId,
         int commentId,
         string content,
         string? mentionedUserId)
@@ -50,9 +53,12 @@ public class ReplyController : Controller
         if (userId == null)
             return Unauthorized();
 
+        var currentUserName = User.Identity?.Name;
+        var activity = await _context.Activities.FindAsync(activityId);
         var match = Regex.Match(content, @"@([a-zA-Z0-9_]+)");
+    
 
-        if (match.Success)
+        if (match.Success && !string.IsNullOrEmpty(mentionedUserId) && mentionedUserId != "null")
         {
             content = content.Remove(match.Index, match.Length)
                             .Insert(match.Index, $"@[{mentionedUserId}]");
@@ -67,10 +73,23 @@ public class ReplyController : Controller
             User = await _context.Users.FindAsync(userId)
         };
 
+        var notification = new Notification
+        {
+            Content = $"{currentUserName} replied to your comment on '{activity.Name}'",
+            ActivityId = activityId,
+            Activity = activity,
+            ApplicationUserId = mentionedUserId,
+            StatusRead = false,
+            Timestamp = DateTime.UtcNow
+        };
+
         _context.Replies.Add(reply);
+        _context.Notifications.Add(notification);
         await _context.SaveChangesAsync();
 
-        return Ok();
+        var formattedContent = await FormatMentions(reply.Content);
+
+        return Ok(new { formattedContent });
     }
 
     private async Task<string> FormatMentions(string content)

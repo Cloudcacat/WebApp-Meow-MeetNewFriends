@@ -40,9 +40,18 @@ a {
     align-items: center;
 }
 
-.card-post:hover {
+.card-post.read{
+    background-color: #EFEAFF;
+    box-shadow: 0 0 8px var(--primary-default);
+}
+.card-post.unread:hover {
     box-shadow: 0 0 8px var(--primary-darker);
-    background: var(--grey-subtle);
+    background: var(--grey-default);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+.card-post.read:hover {
+    background: #DFD5FF;
     transform: translateY(-2px);
     cursor: pointer;
 }
@@ -59,7 +68,7 @@ a {
     width: 10rem; 
     height: 10rem; 
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: 10px;
 
     
 }
@@ -217,10 +226,17 @@ p {
     text-decoration: none;
 }
 
+@media (max-width:1100px){
+    .group-size {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+}
+}
+
 @media (max-width: 768px) {
-    .page {
-        margin: 0 1rem;
-    }
 
     .card-post {
         display:flex;

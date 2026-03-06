@@ -24,30 +24,38 @@ public class FeedController : Controller
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var user = await _userManager.GetUserAsync(HttpContext.User);
+
+
         var query = _context.Activities
             .AsNoTracking()
+            .Where(a => a.CloseDate >= today && a.Status != "Closed")
             .Include(a => a.Creator)
             .Include(a => a.Participants)
-            .Where(a => a.CloseDate >= today)
             .AsQueryable();
+
+        var activities = await query
+            .OrderByDescending(a => a.Timestamp)
+            .ToListAsync();
 
         if (user != null)
         {
             query = query.Where(a => a.CreatorId != user.Id);
-            if (user.BirthDay != null && user.BirthDay.HasValue)
+            if (user.BirthDay.HasValue)
             {
-
                 var age = today.Year - user.BirthDay.Value.Year;
                 if (user.BirthDay.Value > today.AddYears(-age))
                     age--;
                 query = query.Where(a => a.MinAge <= age);
             }
 
+            if (user.Interests != null && user.Interests.Any())
+            {
+                activities = activities
+            .OrderByDescending(a => user.Interests.Contains(a.Category) ? 1 : 0)
+            .ThenByDescending(a => a.Timestamp)
+            .ToList();
+            }
         }
-
-        var activities = await query
-            .OrderByDescending(a => a.Timestamp)
-            .ToListAsync();
 
         var model = activities.Select(a => new ActivityCardModel
         {
@@ -68,11 +76,26 @@ public class FeedController : Controller
     public async Task<IActionResult> Filter(List<string> category, string sort)
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var query = _context.Activities
             .AsNoTracking()
+            .Where(a => a.CloseDate >= today && a.Status != "Closed")
             .Include(a => a.Creator)
             .Include(a => a.Participants)
             .AsQueryable();
+        if (user != null)
+        {
+            query = query.Where(a => a.CreatorId != user.Id);
+            if (user.BirthDay.HasValue)
+            {
+                var age = today.Year - user.BirthDay.Value.Year;
+                if (user.BirthDay.Value > today.AddYears(-age))
+                    age--;
+                query = query.Where(a => a.MinAge <= age);
+            }
+
+        }
+
         if (category != null && category.Count > 0 && !category.Contains("All"))
         {
             query = query.Where(a => category.Contains(a.Category));
@@ -90,7 +113,7 @@ public class FeedController : Controller
             Creator = a.Creator,
             Activity = a
         }).ToList();
-        
+
 
         return PartialView("_ActivityFilter", new ViewUserModelActivity
         {
@@ -104,19 +127,34 @@ public class FeedController : Controller
     {
         var user = await _userManager.GetUserAsync(HttpContext.User);
 
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var query = _context.Activities
             .AsNoTracking()
+            .Where(a => a.CloseDate >= today && a.Status != "Closed")
             .Include(a => a.Creator)
             .Include(a => a.Participants)
+            .AsSplitQuery()
             .AsQueryable();
+        if (user != null)
+        {
+            query = query.Where(a => a.CreatorId != user.Id);
+            if (user.BirthDay.HasValue)
+            {
+                var age = today.Year - user.BirthDay.Value.Year;
+                if (user.BirthDay.Value > today.AddYears(-age))
+                    age--;
+                query = query.Where(a => a.MinAge <= age);
+            }
+
+        }
 
         if (!string.IsNullOrEmpty(search_input))
         {
-            var lower = search_input.ToLower();
+            var words = search_input.ToLower().Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
             query = query.Where(a =>
-                a.Name.ToLower().Contains(lower) ||
-                (a.Description != null && a.Description.ToLower().Contains(lower))
-            );
+        words.Any(w => a.Name.ToLower().Contains(w)) ||
+        words.Any(w => a.Description != null && a.Description.ToLower().Contains(w))
+    );
         }
 
         var activities = await query.ToListAsync();

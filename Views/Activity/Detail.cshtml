@@ -24,7 +24,8 @@
                     
     bool isClosed = Model.Activity.CloseDate < DateOnly.FromDateTime(DateTime.Now) || 
                     Model.Activity.Status == "Closed" || 
-                    (Model.Activity.Participants != null && Model.Activity.Participants.Count() >= Model.Activity.MaxParticipants);
+                    (Model.Activity.Participants != null && approvedCount >= Model.Activity.MaxParticipants);
+                    @* (Model.Activity.Participants != null && Model.Activity.Participants.Count() >= Model.Activity.MaxParticipants); *@
 }
 
 <!-- Main -->
@@ -33,29 +34,27 @@
 <div id="activity-config" 
      data-activity-id="@Model.Activity.Id"
      data-user-name="@Model.CurrentUserName"
-     data-user-avatar="@(Model.CurrentUserProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))">
+     data-user-avatar="@(Model.CurrentUserProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))"
+     data-user-id="@Model.CurrentUserId" 
 </div>
 
 <!-- Activity Detail -->
 <h2>Activity Detail</h2>
 <section class="card">
-    <div class="header-row">
-        @if (isJoined){
+    <div class="header-row">        
+        @if (isOwner) {
             <div class="status">
-                @if (isOwner) {
-                    <div class="empty-circle @Model.Activity?.Status"></div>
-                    <p>@Model.Activity?.Status</p>
-                }
-                else {
-                    <div class="empty-circle @Model.CurrentUserParticipation?.Status"></div>
-                    <p>@Model.CurrentUserParticipation?.Status</p>
-                }
+                <div class="empty-circle @Model.Activity?.Status"></div>
+                <p>@Model.Activity?.Status</p>
             </div>
         }
-        else
-        {
-            <div></div>
+        else if (isJoined) {
+            <div class="status">
+                <div class="empty-circle @Model.CurrentUserParticipation?.Status"></div>
+                <p>@Model.CurrentUserParticipation?.Status</p>
+            </div>
         }
+
 
         @if (isOwner)
         {
@@ -173,7 +172,7 @@
     @foreach (var comment in Model.TopComments)
     {
         <div class="comment-item" data-comment-id="@comment.Id">
-            <div class="comment-box">
+            <div class="comment-box" data-userid="@comment.UserId">
                 <a asp-controller="Profile" asp-action="Index" asp-route-username="@comment.UserName"><img src="@(comment.ProfilePicture ?? Url.Content("/assets/image/profile-default.svg"))" class="avatar" /></a>
                 
                 <div class="detail">
@@ -231,11 +230,18 @@
     {
         @if (isJoined && !isClosed)
         {
-            <form method="post" asp-action="Leave" asp-controller="Activity">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="activityId" value="@Model.Activity.Id" />
-                <partial name="Components/_Button" model='("Leave", "btn-white", (string?)null, "submit")' />
-            </form>
+            @if (Model.CurrentUserParticipation?.Status != "Approved") 
+            {
+                <form method="post" asp-action="Leave" asp-controller="Activity">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="activityId" value="@Model.Activity.Id" />
+                    <partial name="Components/_Button" model='("Leave", "btn-red", (string?)null, "submit")' />
+                </form>
+            }
+            else
+            {
+                <button class="btn btn-red" disabled style="opacity: 0.5; cursor: not-allowed;">Leave</button>
+            }
         }
         else if (!isClosed)
         {
