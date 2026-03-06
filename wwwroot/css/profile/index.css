@@ -159,6 +159,32 @@ button {
     gap: 5px;
 }
 
+.add-post {
+    display: flex;
+    justify-content: flex-end;
+    margin: 1rem 0 0 0;
+}
+
+.add-circle {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: #614EB2;
+    display: flex;
+    align-self: flex-end;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+}
+
+.add-circle img {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+}
+
 
 @media (max-width: 768px) {
     .page {
