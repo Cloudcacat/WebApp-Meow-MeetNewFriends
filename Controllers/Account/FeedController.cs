@@ -45,7 +45,6 @@ public class FeedController : Controller
                 query = query.Where(a => a.MinAge <= age);
             }
 
-            
         }
         var activities = await query
             .OrderByDescending(a => a.Timestamp)
@@ -89,7 +88,6 @@ public class FeedController : Controller
             .AsQueryable();
         if (user != null)
         {
-            query = query.Where(a => a.CreatorId != user.Id);
             if (user.BirthDay.HasValue)
             {
                 var age = today.Year - user.BirthDay.Value.Year;
