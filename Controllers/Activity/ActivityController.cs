@@ -193,16 +193,32 @@ public class ActivityController : Controller
     public async Task<IActionResult> Leave(int activityId)
     {
         var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var currentUserName = User.Identity?.Name;
+
+        var activity = await _context.Activities
+            .FirstOrDefaultAsync(m => m.Id == activityId);
 
         var participant = await _context.Participants
             .FirstOrDefaultAsync(p => p.ActivityId == activityId && p.UserId == currentUserId);
 
         _context.Participants.Remove(participant);
+
+        var notification = new Notification
+        {
+            Content = $"{currentUserName} left '{activity.Name}'",
+            ActivityId = activityId,
+            Activity = activity,
+            ApplicationUserId = activity.CreatorId,
+            StatusRead = false,
+            Timestamp = DateTime.UtcNow
+        };
+        _context.Notifications.Add(notification);
+
         await _context.SaveChangesAsync();
 
         return RedirectToAction("Detail", new { id = activityId });
     }
-
+    
     [HttpGet]
     [Authorize]
     public async Task<IActionResult> AnswerQuestion(int id)
