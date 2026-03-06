@@ -2,7 +2,15 @@ function createDatePicker(options) {
     const input = document.getElementById(options.inputId);
     const hiddenInput = document.getElementById(options.hiddenId);
     const calendar = document.getElementById(options.calendarId);
+    const icon = options.iconId ? document.getElementById(options.iconId) : input.parentElement.querySelector('.input-icon');
 
+    if (icon) {
+        icon.style.cursor = 'pointer';
+        icon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isOpen) { closeCalendar(); } else { openCalendar(); }
+        });
+    }
     // Parse min/max
     const minDate = options.minDate ? parseDate(options.minDate) : null;
     const maxDate = options.maxDate ? parseDate(options.maxDate) : null;
@@ -12,6 +20,8 @@ function createDatePicker(options) {
     let mode = 'days';
     let yearRangeStart = Math.floor(currentDate.getFullYear() / 12) * 12;
     let isOpen = false;
+
+
 
     function parseDate(str) {
         if (!str) return null;
@@ -51,9 +61,10 @@ function createDatePicker(options) {
         isOpen = true;
         calendar.classList.add('open');
         mode = 'days';
-        // Show maxDate month if no date selected yet
-        if (!selectedDate && maxDate) {
-            currentDate = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
+        if (!selectedDate) {
+            currentDate = new Date(); // always start at today
+        } else {
+            currentDate = new Date(selectedDate); // or selected date if already picked
         }
         render();
     }
@@ -86,8 +97,8 @@ function createDatePicker(options) {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
         const today = new Date();
-        const monthNames = ['January','February','March','April','May','June',
-                            'July','August','September','October','November','December'];
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'];
 
         const header = document.createElement('div');
         header.className = 'cal-header';
@@ -104,7 +115,7 @@ function createDatePicker(options) {
 
         const dayLabels = document.createElement('div');
         dayLabels.className = 'cal-days-header';
-        ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => {
+        ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].forEach(d => {
             const span = document.createElement('div');
             span.textContent = d;
             dayLabels.appendChild(span);
@@ -168,8 +179,8 @@ function createDatePicker(options) {
     }
 
     function renderMonths() {
-        const monthNames = ['Jan','Feb','Mar','Apr','May','Jun',
-                            'Jul','Aug','Sep','Oct','Nov','Dec'];
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+            'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const header = document.createElement('div');
         header.className = 'cal-header';
         header.innerHTML = `

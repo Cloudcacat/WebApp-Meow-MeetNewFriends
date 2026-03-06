@@ -48,18 +48,19 @@
     width: 100%;
     padding: 2rem 0rem;
     justify-content: center;
-    background: #E1DBF6;
+    /* background: #E1DBF6; */
 
 }
 
 .participants {
     display: flex;
     flex-direction: column;
-    width: 1000px;
-    /* padding-top: 20px; */
-    margin: 4rem 3rem;
+    max-width: 936px;
+    width: 100%;
+    padding: 3.5rem 2rem 2rem 2rem;
+    margin: 0px auto;
     align-items: self-start;
-    gap: 30px;
+    gap: 25px;
 }
 
 /* ครึ่งบนของpage activity detail */
@@ -69,10 +70,11 @@
     align-items: self-end;
     width: stretch;
     padding: 20px 40px;
+    gap: 20px;
 
     border-radius: 20px;
     background: #FAF8FF;
-    box-shadow: 0 0 4px 0 #614EB2;
+    box-shadow: 0 0 8px 0 #614EB2;
 }
 .activity-detail-top {
     display: flex;
@@ -107,7 +109,7 @@
 }
 
 .edit-button {
-    width: 30px;
+    width: 25px;
 }
 
 /* รูป+ข้อมูลActivity */
@@ -131,17 +133,32 @@
     display: flex;
     width: stretch;
     justify-content: space-between;
+    gap: 10px;
 }
 .activity-detail-info-left {
     display: flex;
     flex-direction: column;
-    width: max-content;
-    gap: 15px;
+    max-width: 360px;
+    width: fit-content;
+    /* width: max-content; */
+    gap: 10px;
+}
+.by-user{
+    color: #8158D4;
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 0px; 
+    letter-spacing: -0.26px;
+    text-decoration: none;
+    margin: 15px 0px;
 }
 .activity-detail-info-right {
     display: flex;
     flex-direction: column;
     width: max-content;
+    gap: 10px;
 }
 .info-container {
     display: flex;
@@ -152,19 +169,21 @@
     width: 25px;
 }
 .cat-tag {
-    color: var(--Text-header, #201163);
+    color: #8158D4;
     font-family: Inter;
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
-    line-height: 10px; /* 150% */
+    line-height: 0px; 
     letter-spacing: -0.26px;
+    text-decoration: none;
 
     width: max-content;
-    padding: 10px 15px;
-
+    padding: 15px 20px;
+    margin: 0%;
     border-radius: 15px;
-    background: #DAD0FF;
+    /* background: #DAD0FF; */
+    background: var(--primary-subtle);
 }
 .act-pic {
     width: 250px;
@@ -199,7 +218,7 @@
 
     border-radius: 20px;
     background: #FAF8FF;
-    box-shadow: 0 0 4px 0 #614EB2;
+    box-shadow: 0 0 8px 0 #614EB2;
 }
 .approved-participants {
     display: flex;
@@ -398,6 +417,14 @@
     flex-direction: column;
     align-items: center;
     width: stretch;
+    }
+    .activity-detail-info-left {
+    display: flex;
+    flex-direction: column;
+    max-width: 370px;
+    width: fit-content;
+    /* width: max-content; */
+    gap: 10px;
     }
     .ap-rj {
         display: flex;

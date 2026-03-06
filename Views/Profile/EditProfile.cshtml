@@ -59,7 +59,7 @@
                     <div class="date-picker-wrapper form-input" style="padding: 0.45rem;">
                         <input type="hidden" asp-for="BirthDay" id="birthDayHidden" />
                         <input type="text" id="birthDay" placeholder="dd/mm/yyyy" readonly />
-                        <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
+                        <span class="input-icon" id="birthDayIcon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
                         <div class="calendar" id="calendar"></div>
                     </div>
                 </div>
@@ -112,6 +112,7 @@
                 hiddenId: 'birthDayHidden',
                 calendarId: 'calendar',
                 minDate: '1900-01-01',
+                iconId: 'birthDayIcon',
                 maxDate: maxAllowedDate
             });
     </script>

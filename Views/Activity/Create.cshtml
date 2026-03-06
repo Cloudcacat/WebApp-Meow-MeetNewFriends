@@ -23,6 +23,7 @@
 @section Styles {
     <link rel="stylesheet" href="~/css/create_activity/create_activity.css">
     <link rel="stylesheet" href="~/css/Components/calendar.css" asp-append-version="true" />
+
     
     <style>
         .form_control {
@@ -55,11 +56,20 @@
                 <div style="flex: 1;">
                     <label>Category <span class="error_star" id="star_category">*</span></label>
                     <select id="category" name="Category" class="form_control">
-                        <option value="">Select Category</option>
-                        @foreach (dynamic item in category_list)
-                        {
-                            <option value="@item">@item</option>
-                        }
+                        <option value="">Select Category</option> 
+                        <option value="Music">Music</option>
+                        <option value="Sport">Sport</option>
+                        <option value="Game">Game</option>
+                        <option value="Movie">Movie</option>
+                        <option value="Education">Education</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Photography">Photography</option>
+                        <option value="Food & Cafe">Food & Cafe</option>
+                        <option value="Health & Fitness">Health & Fitness</option>
+                        <option value="Make Friend">Make Friend</option>
+                        <option value="Venting & Mental healing">Venting & Mental healing</option>
+                        <option value=".etc">.etc</option>
                     </select>
                     <small id="er_activity_category" class="error_text">Please enter activity category.</small>
                 </div>
@@ -72,18 +82,6 @@
 
             <div style="display: flex; gap: 20px; margin-bottom: 15px; width: 100%;">
                 <div style="flex: 1;">
-                    <label>Activity date <span class="error_star" id="star_date">*</span></label>
-                    
-                    <div class="date-picker-wrapper form_control">
-                        <input type="hidden" asp-for="ActivityDate" id="activityDateHidden" />
-                        <input type="text" name="ActivityDate" id="activity_date" placeholder="dd/mm/yyyy" readonly />
-                        <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
-                        <div class="calendar" id="calendarActivityDate"></div>
-                    </div>
-                    <small id="er_activity_date" class="error_text">Please enter activity date.</small>
-                </div>
-
-                <div style="flex: 1;">
                     <label>Sign-up deadline <span class="error_star" id="star_deadline">*</span></label>
                     <div class="date-picker-wrapper form_control">
                         <input type="hidden" asp-for="CloseDate" id="closeDateHidden" />
@@ -93,6 +91,17 @@
                     </div>
                     @* <input type="date" id="signup_deadline" name="CloseDate" class="form_control"> *@
                     <small id="er_sign_up_deadline" class="error_text">Please enter sign-up deadline.</small>
+                </div>
+                
+                <div style="flex: 1;">
+                    <label>Activity date <span class="error_star" id="star_date">*</span></label>
+                    <div class="date-picker-wrapper form_control">
+                        <input type="hidden" asp-for="ActivityDate" id="activityDateHidden" />
+                        <input type="text" name="ActivityDate" id="activity_date" placeholder="dd/mm/yyyy" readonly />
+                        <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
+                        <div class="calendar" id="calendarActivityDate"></div>
+                    </div>
+                    <small id="er_activity_date" class="error_text">Please enter activity date.</small>
                 </div>
             </div>
 
@@ -152,20 +161,22 @@
     <script src="~/js/create_activity.js" asp-append-version="true"></script>
     <script src="~/js/calendar.js" asp-append-version="true"></script>
     <script>
-        var maxAllowedDate = '@DateTime.Now.AddYears(-15).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+        var Start = '@DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+        var End = '@DateTime.Now.AddYears(100).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+        var StartAct = '@DateTime.Now.AddDays(2).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
         createDatePicker({
             inputId: 'activity_date',
             hiddenId: 'activityDateHidden',
             calendarId: 'calendarActivityDate',
-            minDate: '1900-01-01',
-            maxDate: maxAllowedDate
+            minDate: StartAct,
+            maxDate: End
         });
         createDatePicker({
             inputId: 'signup_deadline',
             hiddenId: 'closeDateHidden',
             calendarId: 'calendarCloseDate',
-            minDate: '1900-01-01',
-            maxDate: maxAllowedDate
+            minDate: Start,
+            maxDate: End
         });
     </script>
 }
