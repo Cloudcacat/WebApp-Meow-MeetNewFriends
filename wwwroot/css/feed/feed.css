@@ -277,7 +277,7 @@ body {
     width: 300px;
     gap: 1rem;
     max-height: 80vh;
-    overflow-y: auto; 
+    overflow-y: auto;
 }
 
 .checkbox-item {
@@ -333,20 +333,23 @@ button {
     box-sizing: border-box;
 }
 
-.popupbutton.apply-btn{
+.popupbutton.apply-btn {
     background-color: #614EB2;
-    color:white;
+    color: white;
 }
-.popupbutton:hover{
+
+.popupbutton:hover {
     background-color: var(--primary-darker);
     transform: translateY(-1px);
-    color:white;
+    color: white;
 }
-.applycategorybutton{
-    display :flex;
+
+.applycategorybutton {
+    display: flex;
     flex-direction: row;
     justify-content: space-between;
 }
+
 .filter {
     display: flex;
     flex-direction: row;
@@ -492,7 +495,7 @@ button {
         padding: 0;
     }
 
-    .wave-bg svg{
+    .wave-bg svg {
         margin: 0;
         padding: 0;
     }
@@ -555,12 +558,12 @@ button {
         /* margin-left: 1rem; */
     }
 
-    .search-div input{
+    .search-div input {
         margin: auto 1rem;
     }
 
-    .search-div img{
-        display : None;
+    .search-div img {
+        display: None;
     }
 
     h3 {

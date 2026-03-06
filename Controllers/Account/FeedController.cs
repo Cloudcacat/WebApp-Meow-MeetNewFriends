@@ -33,21 +33,25 @@ public class FeedController : Controller
             .Include(a => a.Participants)
             .AsQueryable();
 
-        var activities = await query
-            .OrderByDescending(a => a.Timestamp)
-            .ToListAsync();
-
+        
         if (user != null)
         {
-            query = query.Where(a => a.CreatorId != user.Id);
             if (user.BirthDay.HasValue)
             {
                 var age = today.Year - user.BirthDay.Value.Year;
+
                 if (user.BirthDay.Value > today.AddYears(-age))
                     age--;
                 query = query.Where(a => a.MinAge <= age);
             }
 
+            
+        }
+        var activities = await query
+            .OrderByDescending(a => a.Timestamp)
+            .ToListAsync();
+        if (user != null)
+        {
             if (user.Interests != null && user.Interests.Any())
             {
                 activities = activities
@@ -56,7 +60,7 @@ public class FeedController : Controller
             .ToList();
             }
         }
-
+        
         var model = activities.Select(a => new ActivityCardModel
         {
             Creator = a.Creator,
