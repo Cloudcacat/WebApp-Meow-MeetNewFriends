@@ -9,6 +9,12 @@
     <link rel="stylesheet" href="~/css/detail/detail.css" asp-append-version="true" />
 }
 
+@model WebApp_Meow_MeetNewFriends.Models.ViewModels.ActivityDetailViewModel
+@{
+
+    var approvedCount = Model.Activity.Participants?.Count(p => p.Status == "Approved") ?? 0;
+}
+
 <!-- Main -->
 <main class="container">
 
@@ -16,12 +22,11 @@
 <h2>Activity Detail</h2>
 <section class="card">
   <div class="activity">
-
     <!-- LEFT -->
     <div class="activity-left">
-      <img src= "@Model.CoverImageUrl"
-           alt="activity pic"
-           class="activity-img" />
+        <img class="activity-img"
+                src="@(Model?.Activity.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))"
+                alt="activity pic" />
     </div>
 
     <!-- RIGHT -->
@@ -32,16 +37,14 @@
 
         <!-- LEFT : main info -->
         <div class="activity-info">
-
-            <h2>@Model.Name</h2>
-
-            <p>by @Model.Creator.UserName</p> 
-
-            <span class="tag">@Model.Category</span>
+            <h2>@Model!.Activity.Name</h2>
+            <p><a style="text-decoration:none" asp-controller="Profile" asp-action="Index" asp-route-username="@Model!.Activity.Creator.UserName">
+                by @Model!.Activity.Creator.UserName </a></p>
+            <span class="tag">@Model!.Activity.Category</span>
 
             <p class="meta">
             <span class="label">Sign-up Deadline</span>
-            <span class="value">@Model.CloseDate</span>
+            <span class="value">@Model!.Activity.CloseDate</span>
             </p>
 
         </div>
@@ -50,21 +53,21 @@
         <div class="activity-meta">
 
             <p class="meta">
-            <img src="/assets/icon/people.svg" alt="Group size"/>
+            <img src="/assets/icon/group-size.svg" alt="Group size"/>
             <span class="label">Group size</span>
-            <span class="value">ii /@Model.MaxParticipants</span>
+            <span class="value">@approvedCount/@Model.Activity.MaxParticipants</span>
             </p>
 
             <p class="meta">
-            <img src="/assets/icon/calendar.svg" alt="Date"/>
+            <img src="/assets/icon/date.svg" alt="Date"/>
             <span class="label">Activity Date</span>
-            <span class="value">@Model.ActivityDate</span>
+            <span class="value">@Model.Activity.ActivityDate</span>
             </p>
 
             <p class="meta">
             <img src="/assets/icon/place.svg" alt="Location"/>
             <span class="label">Place</span>
-            <span class="value">@Model.Place</span>
+            <span class="value">@Model.Activity.Place</span>
             </p>
 
         </div>
@@ -75,7 +78,7 @@
       <div class="activity-bottom">
         <p class="meta"><span class="label">Detail</span></p>
         <div class="detail-box">
-          @Model.Description
+          @(Model.Activity.Description ?? "There are no additional details for this activity.")
         </div>
       </div>
 
@@ -86,15 +89,14 @@
 <!-- Question -->
 <form method="post" asp-action="SubmitAnswer" asp-controller="Activity">
     @Html.AntiForgeryToken()
-    <input type="hidden" name="activityId" value="@Model.Id" />
+    <input type="hidden" name="activityId" value="@Model.Activity.Id" />
 
     <section class="card">
         <p class="label" style="font-weight: 1000;">Questions for Applicants</p>
         
-        @if (Model.Question != null)
+        @if (Model.Activity.Question != null)
         {
-            @* วนลูปสร้างคำถามแค่รอบเดียวพอครับ *@
-            foreach (var question in Model.Question)
+            foreach (var question in Model.Activity.Question)
             {
                 <div class="comment-box mb-3">
                     <div class="detail">
