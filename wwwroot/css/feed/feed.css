@@ -13,6 +13,7 @@ body {
     display: flex;
     flex-direction: column;
     align-content: center;
+    padding-top: 4rem;
 }
 
 .wave-bg {
@@ -45,6 +46,7 @@ body {
     position: relative;
     max-width: 1000px;
     margin: 0px auto;
+    box-sizing: content-box;
     padding: 0rem 2rem 2rem 2rem;
 }
 

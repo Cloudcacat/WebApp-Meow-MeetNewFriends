@@ -121,7 +121,7 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
                 errDateMsg.style.display = 'block';
             } 
             isValid = false;
-            console.log(`❌ ไม่ผ่าน: วันที่จัดกิจกรรมย้อนอดีต`);
+            // console.log(`❌ ไม่ผ่าน: วันที่จัดกิจกรรมย้อนอดีต`);
             
 /*        } else if (closeDate > actDate || closeDate < today) {
            document.getElementById('signup_deadline').classList.add('error_border');
@@ -156,7 +156,7 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         } else {
             console.log(`✅ ผ่าน: ตรรกะวันเวลาถูกต้อง`);
         }
-    }*/
+    }
 
    if (qCheck && qCheck.checked) {
         const qItems = document.querySelectorAll('.question_item');

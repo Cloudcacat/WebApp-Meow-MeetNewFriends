@@ -61,9 +61,10 @@ function createDatePicker(options) {
         isOpen = true;
         calendar.classList.add('open');
         mode = 'days';
-        // Show maxDate month if no date selected yet
-        if (!selectedDate && maxDate) {
-            currentDate = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
+        if (!selectedDate) {
+            currentDate = new Date(); // always start at today
+        } else {
+            currentDate = new Date(selectedDate); // or selected date if already picked
         }
         render();
     }
