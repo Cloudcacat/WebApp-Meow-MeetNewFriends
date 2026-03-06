@@ -7,7 +7,6 @@ using System.IO;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization; 
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace WebApp_Meow_MeetNewFriends.Controllers
 {
@@ -32,7 +31,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
         }
 
         // ==========================================
-        // 🟢 ส่วนของ Create (สร้างกิจกรรม)
+        // ส่วนของ Create 
         // ==========================================
         [HttpGet]
         public IActionResult Create()
@@ -43,7 +42,6 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateActivityViewModel model)
         {
-            
             Console.WriteLine("\n==================================");
             Console.WriteLine("📥 หน้าเว็บส่งข้อมูลมาให้ Create แล้ว!");
 
@@ -51,13 +49,8 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             {
                 var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
                 Console.WriteLine("❌ เซฟไม่ได้! เพราะติด Error หลังบ้านตรงนี้: " + string.Join(", ", errors));
-                Console.WriteLine("==================================\n");
-                
                 return View(model);
             }
-
-            Console.WriteLine("✅ ข้อมูลผ่านเกณฑ์ C# 100%! กำลังเซฟลง Database...");
-            Console.WriteLine("==================================\n");
 
             var correctActivityDate = model.ActivityDate;
             if (correctActivityDate.Year < 2000) correctActivityDate = correctActivityDate.AddYears(543);
@@ -68,10 +61,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             else if (correctCloseDate.Year > 2500) correctCloseDate = correctCloseDate.AddYears(-543);
             
             var user = await _userManager.GetUserAsync(User);
-            if (user == null) 
-            {
-                return Unauthorized(); 
-            }
+            if (user == null) return Unauthorized(); 
 
             var newActivity = new Activity
             {
@@ -84,8 +74,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
                 optionCloseByMax = model.optionCloseByMax,
                 CloseDate = correctCloseDate,
                 Description = model.Description,
-                Status = "Open",
-                
+                Status ="Open",
                 Question = (model.QuestionTexts != null && model.QuestionTexts.Any()) 
                            ? model.QuestionTexts.Where(q => !string.IsNullOrWhiteSpace(q)).ToList() 
                            : null,
@@ -99,12 +88,21 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             return RedirectToAction("UploadPicture", new { id = newActivity.Id });
         }
 
-       
+        // ==========================================
+        // ส่วนของ Edit 
+        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
             var activity = await _context.Activities.FindAsync(id);
             if (activity == null) return NotFound();
+
+           
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || activity.CreatorId != user.Id)
+            {
+                return Redirect("/Feed"); 
+            }
 
             var model = new EditActivityViewModel
             {
@@ -127,23 +125,20 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(EditActivityViewModel model)
         {
-            Console.WriteLine("\n==================================");
-            Console.WriteLine("📥 หน้าเว็บส่งข้อมูลมาให้ Edit แล้ว!");
-
             if (!ModelState.IsValid)
             {
-                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
-                Console.WriteLine("❌ เซฟไม่ได้! เพราะติด Error หลังบ้านตรงนี้: " + string.Join(", ", errors));
-                Console.WriteLine("==================================\n");
-                
                 return View(model); 
             }
 
-            Console.WriteLine("✅ ข้อมูลผ่านเกณฑ์ C# 100%! กำลังอัปเดต Database...");
-            Console.WriteLine("==================================\n");
-
             var activity = await _context.Activities.FindAsync(model.Id);
             if (activity == null) return NotFound();
+
+        
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || activity.CreatorId != user.Id)
+            {
+                 return Redirect("/Feed"); 
+            }
 
             var correctActivityDate = model.ActivityDate;
             if (correctActivityDate.Year < 2000) correctActivityDate = correctActivityDate.AddYears(543);
@@ -172,10 +167,22 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             return RedirectToAction("Detail","Activity", new { id = model.Id });
         }
 
-
+        // ==========================================
+        //  ส่วนของ UploadPicture
+        // ==========================================
         [HttpGet]
-        public IActionResult UploadPicture(int id)
+        public async Task<IActionResult> UploadPicture(int id)
         {
+            var activity = await _context.Activities.FindAsync(id);
+            if (activity == null) return NotFound();
+
+            
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || activity.CreatorId != user.Id)
+            {
+                return Redirect("/Feed"); 
+            }
+
             ViewBag.ActivityId = id;
             return View();
         }
@@ -183,16 +190,21 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
         [HttpPost]
         public async Task<IActionResult> UploadPicture(int id, IFormFile CoverImage)
         {
+            var activity = await _context.Activities.FindAsync(id);
+            if (activity == null) return NotFound();
+
+          
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null || activity.CreatorId != user.Id)
+            {
+                return Redirect("/Feed"); 
+            }
+
             if (CoverImage != null)
             {
                 var imageUrl = await _s3Service.UploadFileAsync(CoverImage, "activity-images");
-
-                var activity = await _context.Activities.FindAsync(id);
-                if (activity != null)
-                {
-                    activity.CoverImageUrl = imageUrl;
-                    await _context.SaveChangesAsync();
-                }
+                activity.CoverImageUrl = imageUrl;
+                await _context.SaveChangesAsync();
             }
     
             return RedirectToAction("Detail","Activity", new { id = id });
