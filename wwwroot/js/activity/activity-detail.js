@@ -169,6 +169,7 @@ document.addEventListener("keypress", function (e) {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({
+                    activityId: globalActivityId,
                     commentId: mainCommentId,
                     content: content,
                     mentionedUserId: mentionedUserId
