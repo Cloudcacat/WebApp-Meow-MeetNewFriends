@@ -401,6 +401,9 @@
 
 /* smaller */
 @media (max-width: 860px) {
+    .participants {
+    padding: 4rem 8rem 1.5rem 8rem;
+    }
     .activity-detail-container {
     display: flex;
     flex-direction: column;
