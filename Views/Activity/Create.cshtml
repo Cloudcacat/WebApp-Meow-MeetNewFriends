@@ -63,13 +63,14 @@
                         <option value="Movie">Movie</option>
                         <option value="Education">Education</option>
                         <option value="Drama">Drama</option>
-                        <option value="Travel">Travel</option>
+                        <option value="Traveling">Traveling</option>
                         <option value="Photography">Photography</option>
                         <option value="Food & Cafe">Food & Cafe</option>
-                        <option value="Health & Fitness">Health & Fitness</option>
+                        <option value="Health">Health</option>
                         <option value="Make Friend">Make Friend</option>
-                        <option value="Venting & Mental healing">Venting & Mental healing</option>
+                        <option value="Mental Healing">Mental Healing</option>
                         <option value=".etc">.etc</option>
+                        
                     </select>
                     <small id="er_activity_category" class="error_text">Please enter activity category.</small>
                 </div>
@@ -89,7 +90,7 @@
                         <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
                         <div class="calendar" id="calendarCloseDate"></div>
                     </div>
-                    @* <input type="date" id="signup_deadline" name="CloseDate" class="form_control"> *@
+                 
                     <small id="er_sign_up_deadline" class="error_text">Please enter sign-up deadline.</small>
                 </div>
                 
@@ -141,7 +142,7 @@
                 <label for="q_check" style="display: inline-block; margin-left: 5px; margin-buttom: 10px">Ask a question to applicants (Max 5)</label>
                 <div id="err_msg_no_question" class="error_text" style="margin-left: 25px;">Please add at least one question.</div>
                 
-                <div id="questions_container" class="full_width" style="margin-top: 15px; ">
+                <div id="questions_container" class="full_width" style="margin-top: 15px; display: none">
                     <div id="questions_list">
                     </div>
                     <button type="button" id="btn_add_question" class="btn btn_cancel" style="padding: 8px 16px; font-size: 0.9em; margin-top: 5px;">+ Add Question</button>
