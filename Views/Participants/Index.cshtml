@@ -69,9 +69,9 @@ function toggleAnswer(id) {
             <div class='activity-detail-ii'>
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
-                        <p class='text-p0'>@Model.Name</p>
+                        <p class='text-head'>@Model.Name</p>
 
-                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="text-p1">
+                        <a asp-controller="Profile" asp-action="Index" asp-route-username="@Model.Creator?.UserName" class="by-user">
                         by @Model.Creator?.UserName
                         </a> 
                         <p class='cat-tag'>@Model.Category</p>
