@@ -17,19 +17,19 @@
         <form asp-action="Register" method="post">
 
             <div class="form-group">
-                <label asp-for="Username">Username</label>
-                <input asp-for="Username" class="form-input" placeholder="Username" />
+                <label asp-for="Username">Username<span style="color: var(--error-default);"> *</span></label>
+                <input asp-for="Username" class="form-input" placeholder="Username" maxlength="20"/>
                 <span asp-validation-for="Username" class="field-error"></span>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
-                    <label asp-for="FirstName">First name</label>
+                    <label asp-for="FirstName" >First name<span style="color: var(--error-default);"> *</span></label>
                     <input asp-for="FirstName" class="form-input" placeholder="First name" />
                     <span asp-validation-for="FirstName" class="field-error"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="LastName">Last name</label>
+                    <label asp-for="LastName">Last name<span style="color: var(--error-default);"> *</span></label>
                     <input asp-for="LastName" class="form-input" placeholder="Last name" />
                     <span asp-validation-for="LastName" class="field-error"></span>
                 </div>
@@ -63,19 +63,19 @@
                 </div>
                 <div class="form-group">
                     <label asp-for="PhoneNumber">Phone number</label>
-                    <input asp-for="PhoneNumber" class="form-input" placeholder="Phone number" />
+                    <input asp-for="PhoneNumber" class="form-input" placeholder="Phone number" maxlength="10" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')"/>
                     <span asp-validation-for="PhoneNumber" class="field-error"></span>
                 </div>
             </div>
 
             <div class="form-group">
-                <label asp-for="Email">E-mail</label>
+                <label asp-for="Email">E-mail<span style="color: var(--error-default);"> *</span></label>
                 <input asp-for="Email" class="form-input" placeholder="Enter your email" />
                 <span asp-validation-for="Email" class="field-error"></span>
             </div>
 
             <div class="form-group">
-                <label asp-for="Password">Password</label>
+                <label asp-for="Password">Password<span style="color: var(--error-default);"> *</span></label>
                 <div class="password-wrapper">
                     <input asp-for="Password" id="passwordInput" class="form-input" type="password"
                            placeholder="Enter your password" />
@@ -87,7 +87,7 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="ConfirmPassword">Confirm Password</label>
+                <label asp-for="ConfirmPassword">Confirm Password<span style="color: var(--error-default);"> *</span></label>
                 <div class="password-wrapper">
                     <input asp-for="ConfirmPassword" id="confirmPasswordInput" class="form-input" type="password"
                            placeholder="Confirm your password" />

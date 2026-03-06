@@ -40,6 +40,7 @@ a {
     align-items: center;
 }
 
+
 .card-post.read{
     background-color: #EFEAFF;
     box-shadow: 0 0 8px var(--primary-default);
@@ -156,7 +157,7 @@ p {
     display: flex;
     align-items: center;
     width: fit-content;
-    background-color: #DAD0FF;
+    background-color: var(--primary-subtle);
     padding: 0.4rem 0.8rem;
 }
 
@@ -221,6 +222,11 @@ p {
     margin: 1rem 2rem;
 }
 
+.location {
+    color :#8158D4;
+}
+
+
 .see-detail-text {
     color: #0B0B0B;
     text-decoration: none;
@@ -233,7 +239,11 @@ p {
         gap: 0.5rem;
         align-items: center;
         flex-wrap: wrap;
-}
+    }
+    .right-detail {
+        padding:0;
+        margin:0;
+    }
 }
 
 @media (max-width: 768px) {
@@ -249,8 +259,11 @@ p {
     .left-detail
     .left-detail-noti
 
-    .middle-detail,
-    .right-detail 
+    .middle-detail
+    .right-detail {
+        padding:0;
+        margin:0;
+    }
 
     .filter {
         padding: 0;

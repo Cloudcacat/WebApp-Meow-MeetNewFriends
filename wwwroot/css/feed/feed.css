@@ -266,18 +266,27 @@ body {
     justify-content: center;
     align-items: center;
     backdrop-filter: blur(5px) !important;
+    padding: 6rem 2rem 2rem 2rem;
 }
 
 .popup-box {
     display: flex;
     flex-direction: column;
     background: white;
-    padding: 20px;
+    padding: 2rem;
     border-radius: 12px;
     width: 300px;
-    gap: 1rem;
+    /* gap: 1rem; */
     max-height: 80vh;
-    overflow-y: auto;
+}
+
+.inp-cbx {
+    accent-color: var(--primary-text);
+}
+
+.popup-box h3 {
+    margin: 0;
+    text-align: center;
 }
 
 .checkbox-item {

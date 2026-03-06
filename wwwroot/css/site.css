@@ -45,6 +45,18 @@ body {
     margin: 0px;
 }
 
+p {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+}
+
+button {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+}
+
+input {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+}
+
 /* Headings */
 h1, h2, h3 {
     font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;

@@ -112,8 +112,8 @@ public class AccountController : Controller
             return RedirectToAction("Index", "Home");
 
         if (file == null)
-            return View("UploadProfileImage");
-
+            return RedirectToAction("Index", "Profile");
+        
         var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
         var allowedContentTypes = new[] { "image/jpeg", "image/png" };
 
@@ -210,6 +210,7 @@ public class AccountController : Controller
 
         // ไม่มี account → เอา email จาก Google
         var email = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Email);
+        // var name = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Name);
 
         if (email == null)
             return RedirectToAction(nameof(Login));
@@ -222,7 +223,8 @@ public class AccountController : Controller
             // auto register
             user = new ApplicationUser
             {
-                UserName = email,
+                // UserName = name.Substring(0, Math.Min(20, name.Length)) ?? email.Split('@')[0].Substring(0, Math.Min(20, email.Split('@')[0].Length)),
+                UserName = email.Split('@')[0].Substring(0, Math.Min(20, email.Split('@')[0].Length)),
                 Email = email
             };
 

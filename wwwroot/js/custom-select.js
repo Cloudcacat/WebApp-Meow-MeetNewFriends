@@ -4,6 +4,12 @@ document.querySelectorAll('.custom-select').forEach(select => {
     const label = select.querySelector('span');
     const hidden = select.previousElementSibling; // the hidden input
 
+    const hiddenVal = hidden.value;
+    if (hiddenVal) {
+        label.textContent = hiddenVal;
+        trigger.classList.add('has-value');
+    }
+
     trigger.addEventListener('click', () => {
         select.classList.toggle('open');
     });

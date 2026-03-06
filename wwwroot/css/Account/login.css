@@ -59,6 +59,11 @@
     transition: border-color 0.2s;
 }
 
+::placeholder {
+    color: var(--text-caption);
+    opacity: 1;
+}
+
 .form-input:focus {
     border-color: var(--primary-default);
     background-color: rgb(253, 255, 254);
