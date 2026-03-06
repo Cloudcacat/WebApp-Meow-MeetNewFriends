@@ -104,8 +104,8 @@ public class ActivityController : Controller
                 JoinedAt = DateTime.UtcNow,
                 Status = "Pending"
             };
-            
-    
+
+
             _context.Participants.Add(newParticipant);
 
             var notification = new Notification
@@ -137,10 +137,21 @@ public class ActivityController : Controller
             _context.Participants.Add(newParticipant);
             await _context.SaveChangesAsync();
 
-            if (await _context.Participants.CountAsync(p => p.ActivityId == activityId) 
-                >= activity.MaxParticipants)
+            if (await _context.Participants.CountAsync(p => p.ActivityId == activityId) >= activity.MaxParticipants)
             {
                 activity.Status = "Closed";
+
+                var notification = new Notification
+                {
+                    Content = $"'{activity.Name}' is full now",
+                    ActivityId = activityId,
+                    Activity = activity,
+                    ApplicationUserId = activity.CreatorId,
+                    StatusRead = false,
+                    Timestamp = DateTime.UtcNow
+                };
+                _context.Notifications.Add(notification);
+
                 await _context.SaveChangesAsync();
             }
 
@@ -156,7 +167,7 @@ public class ActivityController : Controller
 
             var notificationParticipant = new Notification
             {
-                Content = $"{currentUserName} joined '{activity.Name}'",
+                Content = "Approved",
                 ActivityId = activityId,
                 Activity = activity,
                 ApplicationUserId = currentUserId,
@@ -164,7 +175,7 @@ public class ActivityController : Controller
                 Timestamp = DateTime.UtcNow
             };
             _context.Notifications.Add(notificationCreator);
-            _context.Notifications.Add(notificationParticipant);            
+            _context.Notifications.Add(notificationParticipant);
 
             await _context.SaveChangesAsync();
 
@@ -175,7 +186,7 @@ public class ActivityController : Controller
             return RedirectToAction("Detail", new { id = activityId });
         }
     }
-    
+
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
