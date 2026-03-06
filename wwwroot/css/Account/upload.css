@@ -7,12 +7,14 @@
     margin: auto;
     box-sizing: border-box;
     min-height: 100vh;
+    /* box-shadow: 0 0 8px var(--primary-default); */
 }
 
 .form-actions {
     display: flex;
     justify-content: flex-end;
     margin-top: 1.5rem;
+    
 }
 
 
@@ -23,6 +25,7 @@
     height: auto;
     text-align: left;
     margin: auto;
+    box-shadow: 0 0 8px var(--primary-default);
 }
 
 .register-container h1 {

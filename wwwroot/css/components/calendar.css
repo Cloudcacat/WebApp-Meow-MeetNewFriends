@@ -1,7 +1,38 @@
 .date-picker-wrapper {
     position: relative;
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
+
+.date-picker-wrapper:focus-within {
+    border-color: var(--primary-default);
+    box-shadow: 0 0 0 1px var(--primary-lighter);
+}
+
+#birthDay {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 1em;
+}
+#activity_date {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 1em;
+}
+#signup_deadline {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 1em;
+}
+
+
 
 .calendar {
     display: none;
@@ -15,6 +46,7 @@
     box-shadow: 0 4px 16px rgba(0,0,0,0.12);
     z-index: 999;
     padding: 12px;
+    border: 1.5px solid #c9bef5; 
 }
 
 .calendar.open {
@@ -72,7 +104,7 @@
     background: none;
     border: none;
     padding: 7px 0;
-    border-radius: 50%;
+    border-radius: 0.5rem;
     font-size: 13px;
     cursor: pointer;
     color: #333;
@@ -80,7 +112,7 @@
 }
 
 .cal-days button:hover:not(:disabled) {
-    background: #f0f0f0;
+    background: #f0eeff;
 }
 
 .cal-days button.today {
@@ -124,7 +156,11 @@
     transition: background 0.15s;
 }
 
-.cal-month-year-grid button:hover,
+.cal-month-year-grid button:hover{
+    background: #f0eeff;
+    color: var(--primary-default);
+    border-color: #c9bef5;
+}
 .cal-month-year-grid button.selected {
     background: var(--primary-default);
     color: #fff;
