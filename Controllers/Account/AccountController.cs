@@ -113,7 +113,7 @@ public class AccountController : Controller
 
         if (file == null)
             return RedirectToAction("Index", "Profile");
-        
+
         var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
         var allowedContentTypes = new[] { "image/jpeg", "image/png" };
 
@@ -209,22 +209,29 @@ public class AccountController : Controller
         }
 
         // ไม่มี account → เอา email จาก Google
-        var email = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Email);
+        // var email = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Email);
         // var name = info.Principal.FindFirstValue(System.Security.Claims.ClaimTypes.Name);
+        var email = info.Principal.FindFirstValue(ClaimTypes.Email);
+        var name = info.Principal.FindFirstValue(ClaimTypes.Name);
+        var givenName = info.Principal.FindFirstValue(ClaimTypes.GivenName);
 
         if (email == null)
             return RedirectToAction(nameof(Login));
 
-        // เช็คว่ามี user ด้วย email นี้ไหม
         var user = await _userManager.FindByEmailAsync(email);
 
         if (user == null)
         {
-            // auto register
+            var rawName = givenName ?? name ?? email.Split('@')[0];
+            var username = new string(rawName.Where(c => char.IsLetterOrDigit(c)).ToArray());
+            username = username.Substring(0, Math.Min(20, username.Length));
+
+            if (await _userManager.FindByNameAsync(username) != null)
+                username = username.Substring(0, Math.Min(15, username.Length)) + new Random().Next(1000, 9999);
+
             user = new ApplicationUser
             {
-                // UserName = name.Substring(0, Math.Min(20, name.Length)) ?? email.Split('@')[0].Substring(0, Math.Min(20, email.Split('@')[0].Length)),
-                UserName = email.Split('@')[0].Substring(0, Math.Min(20, email.Split('@')[0].Length)),
+                UserName = username,
                 Email = email
             };
 

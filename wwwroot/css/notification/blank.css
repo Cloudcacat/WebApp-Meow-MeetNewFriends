@@ -2,8 +2,12 @@
     background-color: white;
     padding:5rem 5rem;
     border-radius: 20px;
-    overflow-x: auto;
-    overflow-y: hidden;
+    height: 84vh;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 0;
 }
 .blank img{
     flex: 1;
@@ -19,6 +23,8 @@
         display: flex;
         flex-wrap: wrap;
     }
-
+    .blank p{
+        text-align: center;
+    }
 
 }
