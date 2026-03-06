@@ -44,6 +44,7 @@ public class ReplyController : Controller
     
     [HttpPost]
     public async Task<IActionResult> Create(
+        int activityId,
         int commentId,
         string content,
         string? mentionedUserId)
@@ -52,7 +53,10 @@ public class ReplyController : Controller
         if (userId == null)
             return Unauthorized();
 
+        var currentUserName = User.Identity?.Name;
+        var activity = await _context.Activities.FindAsync(activityId);
         var match = Regex.Match(content, @"@([a-zA-Z0-9_]+)");
+    
 
         if (match.Success && !string.IsNullOrEmpty(mentionedUserId) && mentionedUserId != "null")
         {
@@ -69,7 +73,18 @@ public class ReplyController : Controller
             User = await _context.Users.FindAsync(userId)
         };
 
+        var notification = new Notification
+        {
+            Content = $"{currentUserName} replied to your comment on '{activity.Name}'",
+            ActivityId = activityId,
+            Activity = activity,
+            ApplicationUserId = mentionedUserId,
+            StatusRead = false,
+            Timestamp = DateTime.UtcNow
+        };
+
         _context.Replies.Add(reply);
+        _context.Notifications.Add(notification);
         await _context.SaveChangesAsync();
 
         var formattedContent = await FormatMentions(reply.Content);
