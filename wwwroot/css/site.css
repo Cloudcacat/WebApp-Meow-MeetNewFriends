@@ -39,7 +39,7 @@
 }
 /* Default body font */
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter','Noto Sans Thai', sans-serif;
     background-color: var(--primary-subtle);
     padding: 0px;
     margin: 0px;
@@ -47,7 +47,7 @@ body {
 
 /* Headings */
 h1, h2, h3 {
-    font-family: 'Lexend Deca', sans-serif;
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
     color: var(--primary-text-header);
     font-weight: 700;
 }

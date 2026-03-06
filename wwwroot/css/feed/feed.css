@@ -8,8 +8,7 @@ body {
     background: transparent;
     position: relative;
     margin: 0;
-    padding: 4rem 10rem 1.5rem 10rem;
-    max-width: 1200px;
+    width: 100%;
     gap: 0.5rem;
     display: flex;
     flex-direction: column;
@@ -35,6 +34,7 @@ body {
 .wave-shape {
     width: 100%;
     height: 360px;
+    margin-bottom: -2px;
     background-color: var(--primary-text);
 }
 
@@ -99,7 +99,7 @@ body {
     align-items: center;
     gap: 0.5rem;
     position: relative;
-    margin: 1rem 0;
+    margin: 0;
     width: 100%;
 }
 
@@ -149,7 +149,7 @@ body {
     align-items: center;
     width: fit-content;
     white-space: nowrap;
-    padding: 0.4rem 2rem;
+    padding: 0.4rem 1rem;
     background-color: #ffffff;
     font-size: medium;
     font-weight: 700;
@@ -274,6 +274,8 @@ body {
     border-radius: 12px;
     width: 300px;
     gap: 1rem;
+    max-height: 80vh;
+    overflow-y: auto; 
 }
 
 .checkbox-item {
@@ -438,7 +440,6 @@ button {
         padding: 0;
     }
 
-
     .wave-shape {
         width: 100%;
         height: 380px;
@@ -460,10 +461,20 @@ button {
         padding: 0;
     }
 
+    .wave-bg {
+        gap: 0;
+    }
+
     .wave-shape {
         width: 100%;
         height: 380px;
         background-color: var(--primary-text);
+        padding: 0;
+    }
+
+    .wave-bg svg{
+        margin: 0;
+        padding: 0;
     }
 
     .feed-container {
@@ -481,22 +492,6 @@ button {
 
     .header-container {
         margin-top: 1.5rem;
-    }
-
-    .middle-bar {
-        flex-direction: column;
-        width: 100%;
-        height: 100%;
-    }
-
-    .filter-button {
-        width: 100%;
-        overflow: hidden;
-    }
-
-    .filter-button img {
-        align-self: flex-start;
-        margin-left: 1rem;
     }
 
     .filter-tag {
@@ -517,5 +512,38 @@ button {
     .search-div img {
         width: 1.5rem;
         height: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .feed-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 4rem 2rem 2rem 2rem;
+    }
+
+    .filter-button {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .filter-button img {
+        width: 1rem;
+        margin: 0 1rem;
+        /* align-self: flex-start; */
+        /* margin-left: 1rem; */
+    }
+
+    .search-div input{
+        margin: auto 1rem;
+    }
+
+    .search-div img{
+        display : None;
+    }
+
+    h3 {
+        font-size: 0.7rem;
     }
 }

@@ -162,8 +162,8 @@ button {
 
 @media (max-width: 768px) {
     .page {
-        margin: 1rem;
-        padding-top: 4rem;
+        /* margin: 1rem; */
+        padding: 4rem 8rem 1.5rem 8rem;
     }
 
     .profile-card,

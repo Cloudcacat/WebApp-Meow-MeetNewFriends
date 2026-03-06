@@ -261,7 +261,9 @@
 
   /* ===== MOBILE ===== */
   @media (max-width: 768px) {
-  
+    .container {
+      padding: 4rem 8rem 1.5rem 8rem;
+    }
     .activity {
       flex-direction: column;
       align-items: stretch;
