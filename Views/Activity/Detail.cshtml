@@ -207,6 +207,22 @@
 
 <!-- Buttons -->
 <section class="actions">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert-center-box" id="error-alert">
+            <div class="alert-top-row">
+                <span class="message">@TempData["ErrorMessage"]</span>
+                <button class="close-btn" onclick="document.getElementById('error-alert').style.display='none'">&times;</button>
+            </div>
+                
+            @if (TempData["MissingBirthDay"] != null && (bool)TempData["MissingBirthDay"] == true)
+                {
+                    <a asp-controller="Profile" asp-action="EditProfile" asp-route-username="@Model.CurrentUserId" class="update-profile-btn">
+                        Update Profile
+                    </a>
+                }
+        </div>
+    }
     @if (isOwner)
     {
         @if (!isClosed) 
@@ -256,6 +272,8 @@
     }
 </section>
 </main>
+
+
 
 @section Scripts {
     <script src="/js/activity/activity-detail.js" asp-append-version="true"></script>

@@ -285,6 +285,72 @@
     margin: -10px 0 10px 5px;
   }
 
+  .alert-center-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    
+    background-color: var(--primary-default);
+    border-radius: 12px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+}
+
+.alert-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  width: 100%;
+  gap: 15px;
+}
+
+.alert-center-box .message {
+    color: white;
+    text-align: left;
+    font-weight: 600;
+    font-size: 16px;
+    flex-grow: 1;
+}
+
+.alert-center-box .close-btn {
+    background: transparent;
+    margin-top: -15px;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    padding: 0;
+}
+
+.alert-center-box .close-btn:hover {
+    color: black;
+}
+
+.update-profile-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--primary-subtle);
+  color: var(--primary-text-body);
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  box-sizing: border-box;
+}
+
+.update-profile-btn:hover {
+  background-color: var(--grey-subtle);
+}
+
   /* ===== MOBILE ===== */
   @media (max-width: 768px) {
     .container {
