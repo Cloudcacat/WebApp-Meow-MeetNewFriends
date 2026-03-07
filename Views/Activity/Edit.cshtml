@@ -69,7 +69,7 @@
 
                 <div style="flex: 1;">
                     <label>Group size</label>
-                    <input type="number" id="group_size" asp-for="MaxParticipants" class="form_control" min="1">
+                    <input type="number" id="group_size" asp-for="MaxParticipants" class="form_control" min="1" max="9999">
                 </div>
             </div>
 
@@ -121,7 +121,7 @@
 
             <div id="age_input_container" class="half-width" style="display: @(Model.MinAge > 0 ? "block" : "none"); margin-top: 15px ;margin-bottom: 10px;">
                 <label>Minimum Age</label>
-                <input type="number" style="margin-top: 5px"id="min_age_input" asp-for="MinAge" value="@(Model.MinAge > 0 ? Model.MinAge : 18)" class="form_control" min="1" max="99">
+                <input type="number" style="margin-top: 5px"id="min_age_input" asp-for="MinAge" value="@(Model.MinAge > 0 ? Model.MinAge : 15)" class="form_control" min="1" max="99">
             </div>
 
             <div class="full_width" style="margin-top: 15px ;">

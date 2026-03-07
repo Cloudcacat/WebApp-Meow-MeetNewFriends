@@ -41,7 +41,7 @@
 }
 
 <div class="main_container">
-    <h1 class="page_title">Create Activity</h1>
+    <h1 class="page_title">Create Activity</h1>?
     
     <div class="form_card">
         <form id="activity_form" asp-action="Create" asp-controller="Activity" method="post" enctype="multipart/form-data">
@@ -77,7 +77,7 @@
 
                 <div style="flex: 1;">
                     <label>Group size</label>
-                    <input type="number" id="group_size" name="MaxParticipants" class="form_control" value="1" min="1">
+                    <input type="number" id="group_size" name="MaxParticipants" class="form_control" value="1" min="1" max="9999">
                 </div>
             </div>
 
@@ -129,7 +129,7 @@
 
             <div id="age_input_container" class="half-width" style="display: none; margin-top: 15px ;margin-bottom: 10px;">
                 <label>Minimum Age</label>
-                <input type="number" style="margin-top: 5px" id="min_age_input" name="MinAge" class="form_control" value="18" min="1" max="99">
+                <input type="number" style="margin-top: 5px" id="min_age_input" name="MinAge" class="form_control" value="15" min="1" max="99">
             </div>
 
             <div class="full_width" style="margin-top: 15px ;">

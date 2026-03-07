@@ -48,7 +48,7 @@ if (ageCheck) {
     ageCheck.addEventListener('change', function() {
         if (this.checked) {
             ageContainer.style.display = 'block';
-            ageInput.value = 18; 
+            ageInput.value = 15; 
         } else {
             ageContainer.style.display = 'none';
             ageInput.value = 0; 
@@ -190,9 +190,14 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
 const groupSizeInput = document.getElementById('group_size');
 
 if (groupSizeInput) {
-    groupSizeInput.addEventListener('input', function() {
-        if (this.value !== '' && parseFloat(this.value) < 1) {
-            this.value = 1; 
-        }
-    });
-}
+        groupSizeInput.addEventListener('input', function() {
+            if (this.value !== '') {
+                let num = parseFloat(this.value);
+                if (num < 1) {
+                    this.value = 1; 
+                } else if (num > 9999) {
+                    this.value = 9999; 
+                }
+            }
+        });
+    }
