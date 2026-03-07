@@ -15,6 +15,9 @@
     var approvedCount = Model.Participants?
         .Count(p => p.Status == "Approved");
 
+    var pendingCount = Model.Participants?
+        .Count(p => p.Status == "Pending");
+
     var totalApplicants = Model.Participants?.Count;
 
     var max = Model.MaxParticipants;
@@ -44,6 +47,74 @@ function toggleAnswer(id) {
         btn.innerText = "Hide Answer";
     }
 }
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".approve-form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+            const formData = new FormData(form)
+            fetch(form.action, {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    
+                    const participantId = form.querySelector("input[name='participantId']").value;
+                    const card = document.getElementById("participant-" + participantId);
+                    const approvedList = document.getElementById("approved-list");
+                    approvedList.appendChild(card);
+                    const status = card.querySelector(".status");
+                    if (status) {
+                        status.textContent = "Approved";
+                    }
+                    const btnSection = card.querySelector(".ap-rj");
+                    if (btnSection) {
+                        btnSection.innerHTML = "<p class='status'>Approved</p>";
+                    }
+
+                    const approvedCount = document.getElementById("approved-count");
+                    const pendingCount = document.getElementById("pending-count");
+                    approvedCount.textContent = parseInt(approvedCount.textContent) + 1;
+                    pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+                }
+            });
+        });
+    });
+});
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".reject-form").forEach(form => {
+        form.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: "POST",
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+
+                    const participantId = form.querySelector("input[name='participantId']").value;
+                    const card = document.getElementById("participant-" + participantId);
+                    const pendingList = document.getElementById("pending-list");
+                    pendingList.appendChild(card);
+                    const btnSection = card.querySelector(".ap-rj");
+                    if (btnSection) {
+                        btnSection.innerHTML = "<p class='status'>Rejected</p>";
+                    }   
+                    
+                    const pendingCount = document.getElementById("pending-count");
+                    pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+                }
+            });
+        });
+    });
+});
 </script>
 
 <div class='body'>
@@ -53,7 +124,7 @@ function toggleAnswer(id) {
         <div class='activity-detail-top'>
         <div class="status-bar @(Model.Status?.ToLower())">
             <div class="empty-circle"></div>
-            <p class="text-p1">@Model.Status</p>
+            <p class="text-p2">@Model.Status</p>
         </div>
            
         <a asp-controller="Activity" 
@@ -87,14 +158,22 @@ function toggleAnswer(id) {
                             <p class='text-p2'>@approvedCount/@Model.MaxParticipants</p>
                         </div>
                         <div class='info-container'>
-                            <img class='info-icon' src="~/assets/icon/date.svg" alt="date-icon" />
-                            <p class='text-p1'>Activity date</p>
-                            <p class='text-p2'>@Model.ActivityDate</p>
+                            <div class="banner">
+                                <img class='info-icon' src="~/assets/icon/date.svg" alt="date-icon" />
+                                <p class='text-p1'>Activity date</p>
+                            </div>
+                                <div class='value'>
+                                <p class='text-p2'>@Model.ActivityDate</p>
+                            </div>
                         </div>
                         <div class='info-container'>
-                            <img class='info-icon'src="~/assets/icon/place.svg" alt="place-icon" />
-                            <p class='text-p1'>Place</p>
-                            <p class='text-p2'>@Model.Place</p>
+                            <div class="banner">
+                                <img class='info-icon'src="~/assets/icon/place.svg" alt="place-icon" />
+                                <p class='text-p1'>Place</p>
+                            </div>
+                                <div class='value'>
+                                <p class='text-p2'>@Model.Place</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -112,14 +191,16 @@ function toggleAnswer(id) {
     </div>
     <div class='participants-container'>
         <div class='approved-participants'>
-            <h3 class='text-p0'>Participants (@approvedCount / @max)</h3>
-            <div class='participants-list'>
+            <h3 class='text-p0'>
+                Participants (<span id="approved-count">@approvedCount</span> / @max)
+            </h3>
+            <div class='participants-list' id="approved-list">
                 @if (approved != null && approved.Any())
                 {
                 @foreach (var p in approved)
                 {
                         
-                <div class="participant-card">
+                <div class="participant-card" id="participant-@p.Id">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
                         @{
@@ -170,14 +251,16 @@ function toggleAnswer(id) {
         </div>
 
         <div class='pending-participants'>
-        <h3 class='text-p0'>Join requests (@totalApplicants)</h3>
-        <div class='participants-list'>
+        <h3 class='text-p0'>
+            Join requests (<span id="pending-count">@pendingCount</span>)
+        </h3>
+        <div class='participants-list' id="pending-list">
         @if (others != null && others.Any())
         {
             @foreach (var p in others)
             {
 
-                <div class="participant-card">
+                <div class="participant-card " id="participant-@p.Id">
                     <div class='participant-card-i'>
                     <div class='participant-info'>
                         @{
@@ -203,11 +286,11 @@ function toggleAnswer(id) {
                     @if (p.Status == "Pending")
                     {
                     <div class='ap-rj'>
-                    <form asp-action="Approve" method="post">
+                    <form asp-action="Approve" method="post"class="approve-form">
                         <input type="hidden" name="participantId" value="@p.Id" />
                         <button type="submit" class='approve-btn'>Approve</button>
                     </form>
-                    <form asp-action="Reject" method="post" class='rj-btn-form'>
+                    <form asp-action="Reject" method="post" class='reject-form'>
                         <input type="hidden" name="participantId" value="@p.Id" />
                         <button type="submit" class='reject-btn'>Reject</button>
                     </form>

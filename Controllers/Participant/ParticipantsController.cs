@@ -41,8 +41,7 @@ public class ParticipantsController : Controller
             return NotFound();
 
         var activity = p.Activity;
-        // Console.WriteLine(activity.Creator.UserName);
-        // Console.WriteLine(p.Activity.Creator.UserName);
+        
         var approvedCount = _context.Participants
             .Count(x => x.ActivityId == activity.Id && x.Status == "Approved");
         
@@ -74,35 +73,24 @@ public class ParticipantsController : Controller
                 foreach (var pending in pendingList)
                 {
                     pending.Status = "Rejected";
+                    var rejectnotification = new Notification
+                    {
+                        Content = "Rejected",
+                        ActivityId = pending.ActivityId,
+                        Activity = pending.Activity,
+                        ApplicationUserId = pending.UserId,
+                        StatusRead = false
+                    };
+                    
+                    _context.Notifications.Add(rejectnotification);
+                    _context.SaveChanges();
                 }
             }
             _context.SaveChanges();
             Console.WriteLine("Done");
         }
-        return RedirectToAction("Index", new { Id = p.ActivityId });
-        // var p = _context.Participants
-        // .Include(x => x.Activity)
-        // .FirstOrDefault(x => x.Id == participantId);
-        // if (p != null)
-        // {
-        //     p.Status = "Approved";
-
-        //     var notification = new Notification
-        //     {
-        //         Content = "Approved",
-        //         ActivityId = p.ActivityId,
-        //         Activity = p.Activity,
-        //         ApplicationUserId = p.UserId,
-        //         StatusRead = false
-        //     };
-
-        //     _context.Notifications.Add(notification);
-        //     _context.SaveChanges();
-
-        //     return RedirectToAction("Index", new { Id = p.ActivityId });
-        // }
-
-        // return NotFound();
+        return Json(new { success = true });
+        
     }
 
     [HttpPost]
@@ -130,7 +118,7 @@ public class ParticipantsController : Controller
             _context.Notifications.Add(notification);
             _context.SaveChanges();
 
-            return RedirectToAction("Index", new { Id = p.ActivityId });
+            return Json(new { success = true });
         }
 
         return NotFound();
