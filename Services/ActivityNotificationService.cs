@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using WebApp_Meow_MeetNewFriends.Data;
 using WebApp_Meow_MeetNewFriends.Models;
@@ -18,28 +19,30 @@ public class ActivityNotificationService : BackgroundService
             await Task.Delay(TimeSpan.FromMinutes(10), stoppingToken);
         }
     }
-
+    [Authorize]
     private async Task CheckActivitiesAsync()
     {
         using var scope = _scopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var utcNow = DateTime.UtcNow;
+        var gmt7 = TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time");
+        var now = TimeZoneInfo.ConvertTimeFromUtc(utcNow, gmt7);
+        var today = DateOnly.FromDateTime(now);
 
         var activities = await db.Activities
             .Include(a => a.Creator)
-            .Include(a=>a.Participants)
+            .Include(a => a.Participants)
             .AsSplitQuery()
-            .Where(p=>p.Participants.Any(b=>b.Status==null || b.Status=="Pending") && ((p.CloseDate == today.AddDays(-1) && p.Status != "Closed") || (p.CloseDate == today.AddDays(-2) && p.Status == "Closed") )) 
+
             .ToListAsync();
 
         Console.WriteLine($"[{DateTime.UtcNow}] CheckActivitiesAsync started");
         Console.WriteLine($"Activities found: {activities.Count}");
-        foreach (var activity in activities)
+        foreach (var activity in activities.Where(p => (p.CloseDate == today.AddDays(-1) && p.Status != "Closed") || (p.CloseDate == today.AddDays(-2) && p.Status == "Closed")))
         {
             if (activity.CloseDate == today.AddDays(-1))
             {
-                
+
                 bool exists = await db.Notifications.AnyAsync(n =>
                     n.ActivityId == activity.Id &&
                     n.Content.Contains("sign-up is closed"));
@@ -57,33 +60,63 @@ public class ActivityNotificationService : BackgroundService
                         Timestamp = DateTime.UtcNow
                     });
 
-                    activity.Status = "Closed"; 
+                    activity.Status = "Closed";
                 }
             }
             else if (activity.CloseDate == today.AddDays(-2))
             {
-                bool exists = await db.Notifications.AnyAsync(n =>
-                    n.ActivityId == activity.Id &&
-                    n.Content.Contains("cancelled"));
-
-                if (!exists)
+                if (!activity.Participants.Any(a => a.Status == "Approved"))
                 {
-                    Console.WriteLine($"Cancelling: {activity.Name}");
-                    await db.Notifications.AddAsync(new Notification
-                    {
-                        Content = $"{activity.Name} has been cancelled due to not being approved in time.",
-                        ActivityId = activity.Id,
-                        Activity = activity,
-                        ApplicationUserId = activity.CreatorId,
-                        StatusRead = false,
-                        Timestamp = DateTime.UtcNow
-                    });
+                    bool exists = await db.Notifications.AnyAsync(n =>
+                     n.ActivityId == activity.Id &&
+                     n.Content.Contains("cancelled"));
 
-                    activity.Status = "Closed"; 
+                    if (!exists)
+                    {
+                        Console.WriteLine($"Cancelling: {activity.Name}");
+                        await db.Notifications.AddAsync(new Notification
+                        {
+                            Content = $"{activity.Name} has been cancelled due to not being approved in time.",
+                            ActivityId = activity.Id,
+                            Activity = activity,
+                            ApplicationUserId = activity.CreatorId,
+                            StatusRead = false,
+                            Timestamp = DateTime.UtcNow
+                        });
+                    }
+                }
+                if (activity.Participants != null)
+                {
+                    foreach (var pending in activity.Participants)
+                    {
+                        if (pending.Status == "Pending")
+                        {
+                            pending.Status = "Rejected";
+                        }
+
+                    }
                 }
             }
-        }
 
+
+        }
+        var notifications = activities
+    .Where(p => p.CloseDate == today)
+    .SelectMany(a => a.Participants.Select(part => new { Activity = a, Participant = part }))
+    .Where(x => !db.Notifications.Any(n =>
+        n.ActivityId == x.Activity.Id &&
+        n.ApplicationUserId == x.Participant.UserId &&
+        n.Content.Contains("will be on")))
+    .Select(x => new Notification
+    {
+        Content = $"{x.Activity.Name} will be on {x.Activity.ActivityDate}",
+        ActivityId = x.Activity.Id,
+        Activity = x.Activity,
+        ApplicationUserId = x.Participant.UserId,
+        StatusRead = false,
+        Timestamp = DateTime.UtcNow
+    });
+        await db.Notifications.AddRangeAsync(notifications);
         await db.SaveChangesAsync();
     }
 
