@@ -6,7 +6,6 @@ async function refreshBadge() {
 
         const data = await response.json();
         const count = data.count;
-        console.log(count);
         const badge = document.getElementById('noti-badge');
         if (!badge) return;
 

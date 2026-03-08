@@ -33,7 +33,6 @@ public class ActivityNotificationService : BackgroundService
             .Include(a => a.Creator)
             .Include(a => a.Participants)
             .AsSplitQuery()
-
             .ToListAsync();
 
         Console.WriteLine($"[{DateTime.UtcNow}] CheckActivitiesAsync started");
