@@ -24,7 +24,7 @@
 
     var approved = Model.Participants?
         .Where(p => p.Status == "Approved")
-        .ToList();
+        .ToList() ?? new List<Participant>();
 
     
     var others = Model.Participants?
@@ -64,6 +64,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     const participantId = form.querySelector("input[name='participantId']").value;
                     const card = document.getElementById("participant-" + participantId);
                     const approvedList = document.getElementById("approved-list");
+                    const noText = approvedList.querySelector(".no-participant");
+                    if (noText) {
+                        noText.remove();
+                    }
                     approvedList.appendChild(card);
                     const status = card.querySelector(".status");
                     if (status) {
@@ -78,6 +82,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     const pendingCount = document.getElementById("pending-count");
                     approvedCount.textContent = parseInt(approvedCount.textContent) + 1;
                     pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+
+                    const groupSize = document.getElementById("group-size");
+                    groupSize.textContent = parseInt(groupSize.textContent) + 1;
                 }
             });
         });
@@ -107,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     if (btnSection) {
                         btnSection.innerHTML = "<p class='status'>Rejected</p>";
                     }   
-                    
+
                     const pendingCount = document.getElementById("pending-count");
                     pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
                 }
@@ -155,7 +162,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         <div class='info-container'>
                             <img class='info-icon'src="~/assets/icon/group-size.svg" alt="group-size-icon" />
                             <p class='text-p1'>Group size</p>
-                            <p class='text-p2'>@approvedCount/@Model.MaxParticipants</p>
+                            <p class='text-p2'>
+                                <span id="group-size">@approvedCount</span>/@Model.MaxParticipants
+                            </p>
+                            @* <p class='text-p2'>@approvedCount/@Model.MaxParticipants</p> *@
                         </div>
                         <div class='info-container'>
                             <div class="banner">
@@ -195,7 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 Participants (<span id="approved-count">@approvedCount</span> / @max)
             </h3>
             <div class='participants-list' id="approved-list">
-                @if (approved != null && approved.Any())
+                @if (approved.Any())
                 {
                 @foreach (var p in approved)
                 {
@@ -245,7 +255,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
                 else
                 {
-                <p class='text-p1'>No participant</p>                
+                <p class='text-p1 no-participant'>No participant</p>                
                 }
             </div>
         </div>
