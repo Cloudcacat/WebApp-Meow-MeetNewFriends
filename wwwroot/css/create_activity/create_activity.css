@@ -295,8 +295,10 @@ textarea.form_control {
     margin-left: 4px;
 }
 
-.form_control.error_border {
-    border-color: var(--error-default);
+.form_control.error_border,
+.custom-select__trigger.error_border,
+.date-picker-wrapper.error_border {
+    border-color: var(--error-default) ;
 }
 
 .error_text {
