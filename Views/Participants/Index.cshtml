@@ -78,6 +78,19 @@ document.addEventListener("DOMContentLoaded", function () {
                         btnSection.innerHTML = "<p class='status'>Approved</p>";
                     }
 
+                    if (data.rejectedIds && data.rejectedIds.length > 0) {
+                        data.rejectedIds.forEach(function(id) {
+                            const card = document.getElementById("participant-" + id);
+                            if (!card) return;
+                            const btnSection = card.querySelector(".ap-rj");
+                            if (btnSection) {
+                                btnSection.innerHTML = "<p class='status'>Rejected</p>";
+                            }
+                            const pendingCount = document.getElementById("pending-count");
+                            pendingCount.textContent = parseInt(pendingCount.textContent) - 1;
+                            });
+                    }
+
                     const approvedCount = document.getElementById("approved-count");
                     const pendingCount = document.getElementById("pending-count");
                     approvedCount.textContent = parseInt(approvedCount.textContent) + 1;
@@ -202,7 +215,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <div class='participants-container'>
         <div class='approved-participants'>
             <h3 class='text-p0'>
-                Participants (<span id="approved-count">@approvedCount</span> / @max)
+                Participants (<span id="approved-count">@approvedCount</span>/@max)
             </h3>
             <div class='participants-list' id="approved-list">
                 @if (approved.Any())

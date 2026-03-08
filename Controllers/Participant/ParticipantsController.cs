@@ -40,6 +40,8 @@ public class ParticipantsController : Controller
         if (p == null)
             return NotFound();
 
+        var rejectedIds = new List<int>();
+
         var activity = p.Activity;
         
         var approvedCount = _context.Participants
@@ -73,6 +75,7 @@ public class ParticipantsController : Controller
                 foreach (var pending in pendingList)
                 {
                     pending.Status = "Rejected";
+                    rejectedIds.Add(pending.Id); // เก็บ id ไว้
                     var rejectnotification = new Notification
                     {
                         Content = "Rejected",
@@ -89,7 +92,7 @@ public class ParticipantsController : Controller
             _context.SaveChanges();
             Console.WriteLine("Done");
         }
-        return Json(new { success = true });
+        return Json(new { success = true, rejectedIds = rejectedIds });
         
     }
 
