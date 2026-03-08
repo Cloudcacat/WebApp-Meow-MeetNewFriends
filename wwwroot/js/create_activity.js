@@ -98,13 +98,11 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
     e.preventDefault(); 
     let isValid = true;
 
-    console.log("--- 🚀 เริ่มเช็คข้อมูล Form ---");
 
     function checkEmpty(inputId, starId, errorMsgId) {
         const inputEl = document.getElementById(inputId);
         const errorMsgEl = document.getElementById(errorMsgId);
         if (!inputEl) {
-            console.log(`⚠️ หาช่องกรอกไม่เจอ: ID = ${inputId}`);
             return;
         }
         
@@ -112,11 +110,11 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
             inputEl.classList.add('error_border');
             if (errorMsgEl) errorMsgEl.style.display = 'block';
             isValid = false; 
-            console.log(`❌ ไม่ผ่าน: ช่อง [${inputId}] ปล่อยว่างไว้`);
+          
         } else {
             inputEl.classList.remove('error_border'); 
             if (errorMsgEl) errorMsgEl.style.display = 'none';
-            console.log(`✅ ผ่าน: ช่อง [${inputId}] มีข้อมูลคือ "${inputEl.value}"`);
+
         }
     }
     
@@ -167,10 +165,10 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
                 errDeadlineMsg.style.display = 'block'; 
             }
             isValid = false;
-            console.log(`❌ ไม่ผ่าน: ปิดรับสมัครกระชั้นชิดไป (ห่างแค่ ${diffDays} วัน)`);
+        
             
         } else {
-            console.log(`✅ ผ่าน: ตรรกะวันเวลาถูกต้อง (ห่างกัน ${diffDays} วัน)`);
+
           
             document.getElementById('activity_date').classList.remove('error_border');
             document.getElementById('signup_deadline').classList.remove('error_border');
@@ -209,12 +207,12 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
     }
     
     if (!isValid) {
-        console.log("🛑 สรุป: ข้อมูลไม่ผ่าน! โค้ดหยุดการทำงาน ไม่ยอมให้ Submit");
+        
     } else {
-        console.log("🟢 สรุป: ข้อมูลถูกต้อง 100%! กำลังส่งข้อมูลไปบันทึก...");
+       
         document.getElementById('activity_form').submit();
     }
-    console.log("----------------------------");
+   
 });
 
 const groupSizeInput = document.getElementById('group_size');

@@ -40,13 +40,12 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateActivityViewModel model)
         {
-            Console.WriteLine("\n==================================");
-            Console.WriteLine("📥 หน้าเว็บส่งข้อมูลมาให้ Create แล้ว!");
+            
 
             if (!ModelState.IsValid)
             {
                 var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
-                Console.WriteLine("❌ เซฟไม่ได้! เพราะติด Error หลังบ้านตรงนี้: " + string.Join(", ", errors));
+             
                 return View(model);
             }
 
