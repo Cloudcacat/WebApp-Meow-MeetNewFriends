@@ -84,7 +84,6 @@ public class FeedController : Controller
             .AsQueryable();
         if (user != null)
         {
-            query = query.Where(a => a.CreatorId != user.Id);
             var age = today.Year - user.BirthDay.Year;
                 if (user.BirthDay > today.AddYears(-age))
                     age--;
@@ -132,7 +131,6 @@ public class FeedController : Controller
             .AsQueryable();
         if (user != null)
         {
-            query = query.Where(a => a.CreatorId != user.Id);
             var age = today.Year - user.BirthDay.Year;
                 if (user.BirthDay> today.AddYears(-age))
                     age--;
