@@ -24,7 +24,6 @@ a {
 .card-post {
     width: 100%;
     height: fit-content;
-    /* min-height: 20rem; */
     background-color: white;
     border-radius: 20px;
     display: flex;
@@ -39,6 +38,7 @@ a {
     gap: 4rem;
     align-items: center;
 }
+
 
 .card-post.read{
     background-color: #EFEAFF;
@@ -72,7 +72,6 @@ a {
 
     
 }
-
 .status {
     border-radius: 20px;
     flex:1 ;
@@ -94,10 +93,10 @@ a {
     align-items: flex-start;
     gap: 0.5rem;
     padding-top:1rem; 
+    min-width: 0;
 }
 
 .right-detail {
-    /* flex: 1 1 150px; */
     flex:1.5 ;
     display: flex;
     flex-direction: column;
@@ -105,6 +104,7 @@ a {
     gap: 1rem;
     /* padding-top:2rem; */
     margin-left: 2rem;
+    min-width: 0;
 }
 
 
@@ -112,10 +112,37 @@ p,
 div,
 h2 {
     margin: 0;
+    
 }
 
 p {
     color: #2C1E6F;
+    
+}
+.group-size,
+.date,
+.place,
+.deadline,
+.event-header {
+    min-width: 0;
+    width: 100%;
+}
+.group-size p,
+.date p,
+.place p,
+.deadline p,
+.description p,
+.description2 p{
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+h2.event-header {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 100%;
+    min-width: 0;
 }
 
 .empty-circle {
@@ -125,19 +152,23 @@ p {
     
 }
 
-.empty-circle.Open{
+.empty-circle.Open,.empty-circle.Approved{
     background-color: var(--success-default);
 }
 
-.empty-circle.Closed{
+.empty-circle.Closed,.empty-circle.Rejected{
     background-color: var(--error-default);
 }
 
+.empty-circle.Pending{
+    background-color: var(--warning-default);
+}
 
 
 .description {
     display: flex;
-    width: fit-content;
+    width: 100%;
+    min-width: 0;
     height: fit-content;
     flex-direction: column;
     gap: 1rem;
@@ -156,7 +187,7 @@ p {
     display: flex;
     align-items: center;
     width: fit-content;
-    background-color: #DAD0FF;
+    background-color: var(--primary-subtle);
     padding: 0.4rem 0.8rem;
 }
 
@@ -175,7 +206,8 @@ p {
 
 .description2 {
     display: flex;
-    width: fit-content;
+    width: 100%;
+    min-width: 0;
     height: fit-content;
     flex-direction: column;
     gap: 1rem;
@@ -184,7 +216,6 @@ p {
 
 .description2 img{
     height: 1.5rem;
-    width: auto;
 }
 
 .group-size {
@@ -221,6 +252,11 @@ p {
     margin: 1rem 2rem;
 }
 
+.location {
+    color :#8158D4;
+}
+
+
 .see-detail-text {
     color: #0B0B0B;
     text-decoration: none;
@@ -233,9 +269,17 @@ p {
         gap: 0.5rem;
         align-items: center;
         flex-wrap: wrap;
+    }
+    .right-detail {
+        padding:0;
+        margin:0;
+    }
 }
+@media (max-width:800px){
+    .profile-card{
+        
+    }
 }
-
 @media (max-width: 768px) {
 
     .card-post {
@@ -249,8 +293,11 @@ p {
     .left-detail
     .left-detail-noti
 
-    .middle-detail,
-    .right-detail 
+    .middle-detail
+    .right-detail {
+        padding:0;
+        margin:0;
+    }
 
     .filter {
         padding: 0;

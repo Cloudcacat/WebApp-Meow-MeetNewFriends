@@ -45,6 +45,18 @@ body {
     margin: 0px;
 }
 
+p {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+}
+
+button {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+}
+
+input {
+    font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
+}
+
 /* Headings */
 h1, h2, h3 {
     font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
@@ -72,10 +84,6 @@ h1, h2, h3 {
     display: flex;
     align-items: center;
     column-gap: 0.5rem;
-}
-
-.navbar-brand a{
-    font-family: 'Lilita One', cursive;
     text-decoration: none;
     color: #FAF8FF;
     font-size: 1.5em;

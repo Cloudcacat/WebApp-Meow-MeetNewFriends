@@ -56,19 +56,20 @@
                         <option value="Movie">Movie</option>
                         <option value="Education">Education</option>
                         <option value="Drama">Drama</option>
-                        <option value="Travel">Travel</option>
+                        <option value="Traveling">Traveling</option>
                         <option value="Photography">Photography</option>
                         <option value="Food & Cafe">Food & Cafe</option>
-                        <option value="Health & Fitness">Health & Fitness</option>
+                        <option value="Health">Health</option>
                         <option value="Make Friend">Make Friend</option>
-                        <option value="Venting & Mental healing">Venting & Mental healing</option>
+                        <option value="Mental Healing">Mental Healing</option>
+                        <option value="etc.">etc.</option>
                     </select>
                     <small id="er_activity_category" class="error_text">Please enter activity category.</small>
                 </div>
 
                 <div style="flex: 1;">
                     <label>Group size</label>
-                    <input type="number" id="group_size" asp-for="MaxParticipants" class="form_control" min="1">
+                    <input type="number" id="group_size" asp-for="MaxParticipants" class="form_control" min="1" max="9999">
                 </div>
             </div>
 
@@ -112,16 +113,17 @@
                     Close sign-ups automatically when participants reach the limit
                 </label>
             </div>
+<div class="full_width checkbox_section" style="margin-top: 15px ;margin-left: 5px; align-items: center; ">
+    <input type="checkbox" id="age_check" value="true" @(Model.MinAge > 0 ? "checked" : "")>
+    <label for="age_check" style="display: inline-block; margin-left: 5px; align-items: center; ">Require Minimum Age</label>
+</div>
 
-            <div class="full_width checkbox_section" style="margin-top: 15px ;margin-left: 5px; align-items: center; ">
-                <input type="checkbox" id="age_check" value="true" @(Model.MinAge > 0 ? "checked" : "")>
-                <label for="age_check" style="display: inline-block; margin-left: 5px; align-items: center; ">Require Minimum Age</label>
-            </div>
-
-            <div id="age_input_container" class="half-width" style="display: @(Model.MinAge > 0 ? "block" : "none"); margin-top: 15px ;margin-bottom: 10px;">
-                <label>Minimum Age</label>
-                <input type="number" style="margin-top: 5px"id="min_age_input" asp-for="MinAge" value="@(Model.MinAge > 0 ? Model.MinAge : 18)" class="form_control" min="1" max="99">
-            </div>
+<div id="age_input_container" class="half-width" style="display: @(Model.MinAge > 0 ? "block" : "none"); margin-top: 15px ;margin-bottom: 10px;">
+    <label>Minimum Age</label>
+    
+    <input type="number" style="margin-top: 5px" id="min_age_input" name="MinAge" class="form_control" 
+           value="@(Model.MinAge > 0 ? Model.MinAge : 18)" min="1" max="99">
+</div>
 
             <div class="full_width" style="margin-top: 15px ;">
                 <label>Description</label>

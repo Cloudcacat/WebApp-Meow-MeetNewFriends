@@ -20,7 +20,7 @@
             transform: scale(1.02); 
         }
         
-        /* ตกแต่งปุ่มลบรูปนิดนึงให้สวยงาม */
+    
         #removeImage {
             position: absolute;
             top: 10px;
@@ -33,7 +33,7 @@
             height: 30px;
             cursor: pointer;
             font-weight: bold;
-            display: none; /* ซ่อนไว้ก่อน จะโชว์ตอนมีรูป */
+            display: none;
         }
     </style>
 }
@@ -50,7 +50,7 @@
             <h2 class="upload_title" style="text-align: center; margin-bottom: 20px; color: var(--primary-text-header);">Upload your activity picture</h2>
             
             <label for="file_upload" class="upload_box" id="drop_zone">
-                <img id="image_preview" src="" alt="Image Preview" style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: 10px;">
+                <img id="image_preview" src="" alt="Image Preview" style="display: none; width: 250px; height: 250px; object-fit: cover; border-radius: 10px;">
                 
                 <div id="upload_text_area" style="text-align: center;">
                     <p class="upload_text">Drag & Drop or <span class="highlight_text">Choose file</span> to upload</p>
@@ -120,7 +120,7 @@
 
         dropZone.addEventListener('drop', (e) => {
             e.preventDefault();
-            dropZone.classList.remove('drag-over'); // เอาสีไฮไลท์ออก
+            dropZone.classList.remove('drag-over'); 
 
             // เช็คว่ามีไฟล์ติดมากับเมาส์ไหม
             if (e.dataTransfer.files.length > 0) {

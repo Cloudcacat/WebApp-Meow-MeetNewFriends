@@ -319,6 +319,7 @@
     justify-content: center;
     width: stretch;
     padding: 0px 30px;
+    justify-content: center;
 }
 .show-answer {
     cursor: pointer;

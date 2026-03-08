@@ -51,6 +51,7 @@ public class CommentController : Controller
 
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var currentUserName = User.Identity?.Name;
+        var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var activity = await _context.Activities.FindAsync(activityId);
 
         var comment = new Comment
@@ -61,19 +62,22 @@ public class CommentController : Controller
             Activity = _context.Activities.Find(activityId)!,
             User = _context.Users.Find(User.FindFirstValue(ClaimTypes.NameIdentifier)!)!
         };
-
-        var notification = new Notification
-        {
-            Content = $"{currentUserName} commented on '{activity.Name}'",
-            ActivityId = activityId,
-            Activity = activity,
-            ApplicationUserId = activity.CreatorId,
-            StatusRead = false,
-            Timestamp = DateTime.UtcNow
-        };
-
         _context.Comments.Add(comment);
-        _context.Notifications.Add(notification);
+
+        if (currentUserId != activity!.CreatorId)
+        {
+            var notification = new Notification
+            {
+                Content = $"{currentUserName} commented on '{activity.Name}'",
+                ActivityId = activityId,
+                Activity = activity,
+                ApplicationUserId = activity.CreatorId,
+                StatusRead = false,
+                Timestamp = DateTime.UtcNow
+            };
+            _context.Notifications.Add(notification);
+        }
+
         await _context.SaveChangesAsync();
 
         return Json(new { id = comment.Id });

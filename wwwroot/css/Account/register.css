@@ -90,6 +90,11 @@ input.input-validation-error {
     user-select: none;
 }
 
+::placeholder {
+    color: var(--text-caption);
+    opacity: 1;
+}
+
 .custom-select__trigger {
     display: flex;
     justify-content: space-between;
@@ -100,12 +105,12 @@ input.input-validation-error {
     background: #fff;
     cursor: pointer;
     font-size: 1em;
-    color: #aaa;
+    color: var(--text-caption);
     transition: border-color 0.2s;
 }
 
 .custom-select__trigger.has-value {
-    color: #3a3a6e;
+    color: var(--text-header);
 }
 
 .custom-select.open .custom-select__trigger {

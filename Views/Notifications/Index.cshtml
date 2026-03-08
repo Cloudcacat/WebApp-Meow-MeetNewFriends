@@ -15,20 +15,24 @@
 }
 
 <div class="page">
-    <div class="header">
-        <h1>Notifications</h1>
+    <div class="feed-container">
+        <div class="header">
+            <h1>Notifications</h1>
+            <button class="readall" onclick="readall(event)">read all</button>
+        </div>
+        <div class="feed-post">
+            @foreach (var item in @Model.CardNotifications)
+            {
+                <a href="@Url.Action("Detail", "Activity", new { id = item.ActivityId })"
+                       onclick="goread(event, @item.Id, this.href)">
+                    <div class="card-post @(item.StatusRead ? "read" : "unread")" id="noti-@item.Id">
+                        <partial name="_NotificationCard" model="item" />
+                    </div>
+                </a>
+            }
+        </div>
     </div>
-    <div class="feed-post">
-        @foreach (var item in @Model.CardNotifications)
-        {
-            <a href="@Url.Action("Detail", "Activity", new { id = item.ActivityId })"
-                   onclick="goread(event, @item.Id, this.href)">
-                <div class="card-post @(item.StatusRead ? "read" : "unread")" id="noti-@item.Id">
-                    <partial name="_NotificationCard" model="item" />
-                </div>
-            </a>
-        }
-    </div>
+
 </div>
 @section Scripts {
     <script src="~/js/noticardread.js" asp-append-version="true"></script>

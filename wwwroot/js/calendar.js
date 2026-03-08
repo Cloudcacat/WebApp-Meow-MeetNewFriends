@@ -21,8 +21,6 @@ function createDatePicker(options) {
     let yearRangeStart = Math.floor(currentDate.getFullYear() / 12) * 12;
     let isOpen = false;
 
-
-
     function parseDate(str) {
         if (!str) return null;
         if (str instanceof Date) return new Date(str.getFullYear(), str.getMonth(), str.getDate());
@@ -229,6 +227,16 @@ function createDatePicker(options) {
             grid.appendChild(btn);
         }
         calendar.appendChild(grid);
+    }
+
+    const hiddenVal = hiddenInput.value;
+    if (hiddenVal) {
+        const parts = hiddenVal.split('/');
+        if (parts.length === 3) {
+            selectedDate = new Date(+parts[2], +parts[1] - 1, +parts[0]);
+            currentDate = new Date(selectedDate);
+            input.value = formatDisplay(selectedDate);
+        }
     }
 
     input.addEventListener('click', (e) => {

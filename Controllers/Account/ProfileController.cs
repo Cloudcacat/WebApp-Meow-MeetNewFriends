@@ -22,7 +22,7 @@ public class ProfileController : Controller
 
     [Authorize]
     public async Task<IActionResult> Index(string? username)
-    {   
+    {
         Console.WriteLine(username);
         var currentUser = await _userManager.GetUserAsync(User);
 
@@ -40,18 +40,23 @@ public class ProfileController : Controller
             .AsNoTracking()
             .Include(a => a.Creator)
             .Include(a => a.Participants)
+            .AsSplitQuery()
             .Where(a => a.Participants.Any(p => p.UserId == user.Id)
                      || a.CreatorId == user.Id)
             .AsQueryable();
-        var activities = await query.ToListAsync();
+        var activities = await query
+            .OrderByDescending(a => a.Status == "Open" ? 1 : 0)
+            .ThenByDescending(a => a.Timestamp)
+            .ToListAsync();
 
-        var viewModel = new ViewUserModelActivity
+        var viewModel = new ViewProfileActivity
         {
             User = user,
-            ActivityCardModel = activities.Select(a => new ActivityCardModel
+            MyActivityCardProfile = activities.Select(a => new MyActivityCardProfile
             {
                 Creator = a.Creator,
-                Activity = a
+                Activity = a,
+                Participant = a.Participants?.FirstOrDefault(p => p.UserId == user.Id)
             }).ToList(),
             Isowner = iscurrentOwner
         };
@@ -62,11 +67,11 @@ public class ProfileController : Controller
     public async Task<IActionResult> LoadActivities(string type = "Myactivity", string? username = null)
     {
         var activities = await FilteredActivities(type, username);
-        return PartialView("_ActivityFilter", activities);
+        return PartialView("_ProfileActivityFilter", activities);
     }
 
     [Authorize]
-    public async Task<ViewUserModelActivity> FilteredActivities(string type, string? username = null)
+    public async Task<ViewProfileActivity> FilteredActivities(string type, string? username = null)
     {
         ApplicationUser? user = username == null
             ? await _userManager.GetUserAsync(User)
@@ -80,30 +85,52 @@ public class ProfileController : Controller
 
         var query = _context.Activities
             .AsNoTracking()
-            .Include(a => a.Creator)
-            .Include(a => a.Participants)
             .AsQueryable();
 
         if (type == "Othersactivity")
-            query = query
-                .Where(a => a.Participants.Any(p => p.User.Id == user.Id  && p.Status == "Approved"));
+            if (isOwner)
+            {
+                query = query
+                .Include(a => a.Creator)
+                .Include(a => a.Participants)
+                    .ThenInclude(p => p.User)
+                .AsSplitQuery()
+                .Where(a => a.Participants.Any(p => p.UserId == user.Id));
+            }
+            else
+            {
+                query = query
+                .Include(a => a.Creator)
+                .Include(a => a.Participants)
+                    .ThenInclude(p => p.User)
+                .AsSplitQuery()
+                .Where(a => a.Participants.Any(p => p.UserId == user.Id && p.Status == "Approved"));
+            }
         else
-            query = query.Where(a => a.Creator.Id == user.Id);
+            query = query
+                .Include(a => a.Creator)
+                .Include(a => a.Participants)
+                .AsSplitQuery()
+                .Where(a => a.CreatorId == user.Id);
 
-        var activities = await query.ToListAsync();
+        var activities = await query
+            .OrderByDescending(a => a.Status == "Open" ? 1 : 0)
+            .ThenByDescending(a => a.Timestamp)
+            .ToListAsync();
 
-        var model = activities.Select(a => new ActivityCardModel
-        {
-            Creator = a.Creator,
-            Activity = a
-        }).ToList();
-
-        return new ViewUserModelActivity
+        var viewModel = new ViewProfileActivity
         {
             User = user,
-            ActivityCardModel = model,
+            MyActivityCardProfile = activities.Select(a => new MyActivityCardProfile
+            {
+                Creator = a.Creator,
+                Activity = a,
+                Participant = a.Participants?.FirstOrDefault(p => p.UserId == user.Id)
+            }).ToList(),
             Isowner = isOwner
         };
+
+        return viewModel;
     }
 
     [HttpGet]
