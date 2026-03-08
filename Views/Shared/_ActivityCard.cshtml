@@ -33,7 +33,7 @@
 
                 <div class="group-size">
                     <img src="~/assets/icon/Group-size.svg" />
-                    <p>Group size</p>
+                    <p class="desctiption-header">Group size</p>
                     <p class="size-require">
                         @(Model.Activity?.Participants?.Count(p => p.Status == "Approved") ?? 0)/@Model.Activity?.MaxParticipants
                     </p>
@@ -41,7 +41,7 @@
 
                 <div class="date">
                     <img src="~/assets/icon/date.svg" />
-                    <p>Activity Date</p>
+                    <p class="desctiption-header">Activity Date</p>
                     <p class="activity-date">
                         @Model.Activity?.ActivityDate.ToString("dd/MM/yyyy")
                     </p>
@@ -49,7 +49,7 @@
 
                 <div class="place">
                     <img src="~/assets/icon/location.svg" />
-                    <p>Place</p>
+                    <p class="desctiption-header">Place</p>
                     <p class="location">@Model.Activity?.Place</p>
                 </div>
             </div>
