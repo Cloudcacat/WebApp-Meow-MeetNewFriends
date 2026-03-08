@@ -167,7 +167,6 @@ public class ProfileController : Controller
         var user = await _userManager.GetUserAsync(User);
         if (user == null)
             return RedirectToAction("Login", "Account");
-
         if (user.UserName != model.Username)
         {
             var existingUser = await _userManager.FindByNameAsync(model.Username);

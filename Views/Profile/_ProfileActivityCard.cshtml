@@ -7,6 +7,7 @@
                 <div class="status">
                     <div class="empty-circle @Model.Participant?.Status"></div>
                     <p>@Model.Participant?.Status</p>
+
                 </div>
             }
             else
@@ -14,6 +15,7 @@
                 <div class="status">
                     <div class="empty-circle @Model.Activity?.Status"></div>
                     <p>@Model.Activity?.Status</p>
+
                 </div>
             }
             <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />

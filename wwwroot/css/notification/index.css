@@ -40,9 +40,8 @@
     display: flex;
     flex-direction: row;
     gap: 0.5rem;
-
     color: var(--primary-text);
-}
+    }
 
 .notify-msg {
     min-width: 0;
