@@ -55,7 +55,6 @@ if (ageCheck) {
         }
     });
 }
-///แก้อายุตอน edit
 
 if (ageCheck && ageContainer && ageInput) {
    
