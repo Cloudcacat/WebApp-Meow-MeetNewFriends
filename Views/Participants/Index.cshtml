@@ -98,6 +98,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     const groupSize = document.getElementById("group-size");
                     groupSize.textContent = parseInt(groupSize.textContent) + 1;
+
+                    const statusBar = document.getElementById("activity-status");
+                    const statusText = document.getElementById("activity-status-text");
+                    statusText.textContent = data.activityStatus;
+                    statusBar.classList.remove("open", "closed");
+                    statusBar.classList.add(data.activityStatus.toLowerCase());
                 }
             });
         });
@@ -142,9 +148,9 @@ document.addEventListener("DOMContentLoaded", function () {
     <h3 class='text-head'>Activity Detail</h3>
     <div class='activity-detail-container'>
         <div class='activity-detail-top'>
-        <div class="status-bar @(Model.Status?.ToLower())">
+        <div id="activity-status" class="status-bar @(Model.Status?.ToLower())">
             <div class="empty-circle"></div>
-            <p class="text-p2">@Model.Status</p>
+            <p class="text-p2" id="activity-status-text">@Model.Status</p>
         </div>
            
         <a asp-controller="Activity" 
@@ -189,7 +195,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 <p class='text-p2'>@Model.ActivityDate</p>
                             </div>
                         </div>
-                        <div class='info-container'>
+                        <div class='info-container-place'>
                             <div class="banner">
                                 <img class='info-icon'src="~/assets/icon/place.svg" alt="place-icon" />
                                 <p class='text-p1'>Place</p>

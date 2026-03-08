@@ -92,7 +92,7 @@ public class ParticipantsController : Controller
             _context.SaveChanges();
             Console.WriteLine("Done");
         }
-        return Json(new { success = true, rejectedIds = rejectedIds });
+        return Json(new { success = true, rejectedIds = rejectedIds, activityStatus = activity.Status});
         
     }
 
