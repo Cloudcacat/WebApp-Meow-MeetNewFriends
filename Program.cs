@@ -67,11 +67,6 @@ public partial class Program
 
         //notificationtestservice
         builder.Services.AddHostedService<ActivityNotificationService>();
-        builder.Services.AddScoped<NotificationCountFilter>();
-        builder.Services.AddControllersWithViews(options =>
-        {
-            options.Filters.AddService<NotificationCountFilter>();
-        });
 
         var app = builder.Build();
 

@@ -23,7 +23,6 @@ public class ProfileController : Controller
     [Authorize]
     public async Task<IActionResult> Index(string? username)
     {
-        Console.WriteLine(username);
         var currentUser = await _userManager.GetUserAsync(User);
 
         if (string.IsNullOrEmpty(username))
@@ -168,8 +167,6 @@ public class ProfileController : Controller
         var user = await _userManager.GetUserAsync(User);
         if (user == null)
             return RedirectToAction("Login", "Account");
-
-        // Check if username is taken by another user
         if (user.UserName != model.Username)
         {
             var existingUser = await _userManager.FindByNameAsync(model.Username);
@@ -180,7 +177,6 @@ public class ProfileController : Controller
             }
         }
 
-        // Check if email is taken by another user
         if (user.Email != model.Email)
         {
             var existingEmail = await _userManager.FindByEmailAsync(model.Email);

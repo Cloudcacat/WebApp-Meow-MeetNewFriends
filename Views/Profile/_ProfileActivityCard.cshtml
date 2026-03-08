@@ -7,9 +7,7 @@
                 <div class="status">
                     <div class="empty-circle @Model.Participant?.Status"></div>
                     <p>@Model.Participant?.Status</p>
-                    @{
-                        Console.WriteLine(@Model.Participant?.Status);
-                    }
+
                 </div>
             }
             else
@@ -17,9 +15,7 @@
                 <div class="status">
                     <div class="empty-circle @Model.Activity?.Status"></div>
                     <p>@Model.Activity?.Status</p>
-                    @{
-                        Console.WriteLine(@Model.Activity?.Status);
-                    }
+
                 </div>
             }
             <img src="@(Model.Activity?.CoverImageUrl ?? "/assets/icon/activity-default.svg")" alt="post-pic" />
