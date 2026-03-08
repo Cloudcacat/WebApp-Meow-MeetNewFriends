@@ -78,11 +78,18 @@ if (ageCheck && ageContainer && ageInput) {
     });
 }
 
-
 if (ageInput) {
     ageInput.addEventListener('input', function() {
-        if (this.value !== '' && parseFloat(this.value) < 1) {
-            this.value = 1; 
+        if (this.value !== '') {
+            let num = parseFloat(this.value);
+            
+            if (num < 1) {
+                
+                this.value = 1; 
+            } else if (num > 99) {
+               
+                this.value = 99; 
+            }
         }
     });
 }

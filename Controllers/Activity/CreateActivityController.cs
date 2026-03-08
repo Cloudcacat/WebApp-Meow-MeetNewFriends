@@ -30,9 +30,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             _userManager = userManager;
         }
 
-        // ==========================================
-        // ส่วนของ Create 
-        // ==========================================
+       
         [HttpGet]
         public IActionResult Create()
         {
@@ -88,9 +86,6 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             return RedirectToAction("UploadPicture", new { id = newActivity.Id });
         }
 
-        // ==========================================
-        // ส่วนของ Edit 
-        // ==========================================
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -167,9 +162,7 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             return RedirectToAction("Detail","Activity", new { id = model.Id });
         }
 
-        // ==========================================
-        //  ส่วนของ UploadPicture
-        // ==========================================
+
         [HttpGet]
         public async Task<IActionResult> UploadPicture(int id)
         {
