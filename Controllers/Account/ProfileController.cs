@@ -44,7 +44,10 @@ public class ProfileController : Controller
             .Where(a => a.Participants.Any(p => p.UserId == user.Id)
                      || a.CreatorId == user.Id)
             .AsQueryable();
-        var activities = await query.ToListAsync();
+        var activities = await query
+            .OrderByDescending(a => a.Status == "Open" ? 1 : 0)
+            .ThenByDescending(a => a.Timestamp)
+            .ToListAsync();
 
         var viewModel = new ViewProfileActivity
         {
@@ -85,12 +88,24 @@ public class ProfileController : Controller
             .AsQueryable();
 
         if (type == "Othersactivity")
-            query = query
+            if (isOwner)
+            {
+                query = query
+                .Include(a => a.Creator)
+                .Include(a => a.Participants)
+                    .ThenInclude(p => p.User)
+                .AsSplitQuery()
+                .Where(a => a.Participants.Any(p => p.UserId == user.Id));
+            }
+            else
+            {
+                query = query
                 .Include(a => a.Creator)
                 .Include(a => a.Participants)
                     .ThenInclude(p => p.User)
                 .AsSplitQuery()
                 .Where(a => a.Participants.Any(p => p.UserId == user.Id && p.Status == "Approved"));
+            }
         else
             query = query
                 .Include(a => a.Creator)
@@ -98,7 +113,10 @@ public class ProfileController : Controller
                 .AsSplitQuery()
                 .Where(a => a.CreatorId == user.Id);
 
-        var activities = await query.ToListAsync();
+        var activities = await query
+            .OrderByDescending(a => a.Status == "Open" ? 1 : 0)
+            .ThenByDescending(a => a.Timestamp)
+            .ToListAsync();
 
         var viewModel = new ViewProfileActivity
         {
