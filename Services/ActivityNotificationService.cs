@@ -101,7 +101,7 @@ public class ActivityNotificationService : BackgroundService
 
         }
         var notifications = activities
-    .Where(p => p.CloseDate == today)
+    .Where(p => p.ActivityDate == today && p.Participants.Any(part => part.Status == "Approved"))
     .SelectMany(a => a.Participants.Select(part => new { Activity = a, Participant = part }))
     .Where(x => !db.Notifications.Any(n =>
         n.ActivityId == x.Activity.Id &&

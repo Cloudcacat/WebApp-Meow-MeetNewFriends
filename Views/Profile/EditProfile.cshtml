@@ -17,7 +17,7 @@
         <form asp-controller="Profile" asp-action="EditProfile" method="post">
 
             <div class="form-group">
-                <label asp-for="Username">Username</label>
+                <label asp-for="Username" maxlength="20">Username</label>
                 <input asp-for="Username" class="form-input" placeholder="Username" />
                 <span asp-validation-for="Username" class="field-error"></span>
             </div>
