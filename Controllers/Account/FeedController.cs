@@ -43,7 +43,8 @@ public class FeedController : Controller
                 query = query.Where(a => a.MinAge <= age);
         }
         var activities = await query
-            .OrderByDescending(a => a.Timestamp)
+            .OrderByDescending(a => a.Status == "Open" ? 1 : 0)
+            .ThenByDescending(a => a.Timestamp)
             .ToListAsync();
         if (user != null)
         {

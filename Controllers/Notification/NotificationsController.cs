@@ -62,5 +62,23 @@ public class NotificationsController : Controller
         return Ok();
     }
 
+    public async Task<IActionResult> ReadAll()
+{
+    var user = await _userManager.GetUserAsync(HttpContext.User);
 
+    if (user == null) return Unauthorized();
+
+    var notifications = await _context.Notifications
+        .Where(n => n.ApplicationUser.Id == user.Id && !n.StatusRead)  
+        .ToListAsync();                                                 
+
+    foreach (var notification in notifications)
+    {
+        notification.StatusRead = true;
+    }
+
+    await _context.SaveChangesAsync();  
+
+    return Ok();
+}
 }
