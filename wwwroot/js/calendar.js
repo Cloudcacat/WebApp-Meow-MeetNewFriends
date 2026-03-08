@@ -233,7 +233,7 @@ function createDatePicker(options) {
     if (hiddenVal) {
         const parts = hiddenVal.split('/');
         if (parts.length === 3) {
-            selectedDate = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+            selectedDate = new Date(+parts[2], +parts[1] - 1, +parts[0]);
             currentDate = new Date(selectedDate);
             input.value = formatDisplay(selectedDate);
         }

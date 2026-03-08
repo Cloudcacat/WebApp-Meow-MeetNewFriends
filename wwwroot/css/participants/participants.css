@@ -318,6 +318,7 @@
     align-items: flex-end;
     width: stretch;
     padding: 0px 30px;
+    justify-content: center;
 }
 .show-answer {
     cursor: pointer;
