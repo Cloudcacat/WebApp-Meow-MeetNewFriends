@@ -36,7 +36,7 @@ public class NotificationsController : Controller
             {
                 User = user,
                 CardNotifications = notifications
-            .OrderBy(n => n.StatusRead)         
+            .OrderBy(n => n.StatusRead)
         .ThenByDescending(n => n.Timestamp),
 
             };
@@ -63,22 +63,36 @@ public class NotificationsController : Controller
     }
 
     public async Task<IActionResult> ReadAll()
-{
-    var user = await _userManager.GetUserAsync(HttpContext.User);
-
-    if (user == null) return Unauthorized();
-
-    var notifications = await _context.Notifications
-        .Where(n => n.ApplicationUser.Id == user.Id && !n.StatusRead)  
-        .ToListAsync();                                                 
-
-    foreach (var notification in notifications)
     {
-        notification.StatusRead = true;
+        var user = await _userManager.GetUserAsync(HttpContext.User);
+
+        if (user == null) return Unauthorized();
+
+        var notifications = await _context.Notifications
+            .Where(n => n.ApplicationUser.Id == user.Id && !n.StatusRead)
+            .ToListAsync();
+
+        foreach (var notification in notifications)
+        {
+            notification.StatusRead = true;
+        }
+
+        await _context.SaveChangesAsync();
+
+        return Ok();
     }
 
-    await _context.SaveChangesAsync();  
+    public async Task<IActionResult> UnreadCount()
+    {
+        var user = await _userManager.GetUserAsync(HttpContext.User);
+        if (user == null) return Unauthorized();
 
-    return Ok();
-}
+        var count = await _context.Notifications
+            .CountAsync(n => n.ApplicationUser.Id == user.Id && !n.StatusRead);
+
+        return Ok(new { count });
+    }
+
+
+
 }
