@@ -302,7 +302,7 @@ public class AccountController : Controller
 
         if (signInResult.Succeeded)
         {
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Feed");
         }
 
         var email = info.Principal.FindFirstValue(ClaimTypes.Email);
