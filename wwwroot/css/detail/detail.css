@@ -352,7 +352,7 @@
 }
 
   /* ===== MOBILE ===== */
-  @media (max-width: 768px) {
+  @media (max-width: 912px) {
     .container {
       padding: 4rem 8rem 1.5rem 8rem;
     }
@@ -374,7 +374,7 @@
   
     .activity-top {
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       justify-content: space-between;
     }
 
