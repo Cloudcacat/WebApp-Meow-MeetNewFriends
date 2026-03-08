@@ -36,9 +36,9 @@ document.addEventListener('click', async function (e) {
                     <div class="comment-box" data-userid="${comment.userId}">
                         <img src="${comment.profilePicture ?? '/assets/image/profile-default.svg'}" class="avatar"/>
                         <div class="detail">
-                            <p class="label">${comment.userName}</p>
+                            <p class="acc-name">${comment.userName}</p>
                             <p class="comment-text">${comment.content}</p>
-                            <p class="label reply-btn">Reply</p>
+                            <p class="label reply-btn">reply</p>
                             ${showRepliesHtml}
                         </div>
                     </div>
@@ -66,7 +66,7 @@ document.addEventListener('click', async function (e) {
         document.querySelectorAll('.reply-input-container').forEach(el => el.remove());
     
         const commentBox = btn.closest('.comment-box');
-        const nameElement = commentBox.querySelector('.label, .username-text');
+        const nameElement = commentBox.querySelector('.acc-name, .username-text');
         const username = nameElement ? nameElement.innerText.trim() : '';
         const mentionedUserId = commentBox.dataset.userid || "";
         const tagPrefix = username ? `@${username} ` : '';
@@ -118,10 +118,10 @@ document.addEventListener('click', async function (e) {
                         </a>  
                         <div class="detail">
                             <a style="text-decoration:none;" href="/Profile/Index?username=${r.userName}">
-                                <p class="label username-text">${r.userName}</p>
+                                <p class="acc-name">${r.userName}</p>
                             </a>
                             <p class="comment-text">${r.content}</p>
-                            <p class="label reply-btn reply">Reply</p> 
+                            <p class="label reply-btn reply">reply</p> 
                         </div>
                     </div>
                 `);
@@ -183,9 +183,9 @@ document.addEventListener("keypress", function (e) {
                     <div class="comment-box reply" data-userid="${globalUserId}">
                         <img src="${globalUserAvatar}" class="avatar" />
                         <div class="detail">
-                            <p class="label username-text">${globalUserName}</p>
+                            <p class="acc-name">${globalUserName}</p>
                             <p class="comment-text">${data.formattedContent}</p>
-                            <p class="label reply-btn reply">Reply</p> 
+                            <p class="label reply-btn reply">reply</p> 
                         </div>
                     </div>
                 `;
@@ -239,9 +239,9 @@ document.addEventListener("keypress", function (e) {
                             <div class="comment-box" data-userid="${globalUserId}"> 
                                 <img src="${globalUserAvatar}" class="avatar" />
                                 <div class="detail">
-                                    <p class="label">${globalUserName}</p>
+                                    <p class="acc-name">${globalUserName}</p>
                                     <p class="comment-text">${content}</p>
-                                    <p class="label reply-btn">Reply</p>
+                                    <p class="label reply-btn">reply</p>
                                 </div>
                             </div>
                             <div class="replies hidden"></div>
