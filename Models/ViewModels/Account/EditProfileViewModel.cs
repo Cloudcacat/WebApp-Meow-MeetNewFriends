@@ -13,7 +13,9 @@ public class EditProfileViewModel
     public string LastName { get; set; }
 
     public string? Gender { get; set; }
-    public DateOnly? BirthDay { get; set; }
+
+    [Required]
+    public DateOnly BirthDay { get; set; }
     public string? PhoneNumber { get; set; }
 
     [Required]

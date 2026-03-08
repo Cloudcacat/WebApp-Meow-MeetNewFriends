@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+namespace WebApp_Meow_MeetNewFriends.Models;
 
 public class RegisterViewModel
 {

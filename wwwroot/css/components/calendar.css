@@ -10,6 +10,10 @@
     box-shadow: 0 0 0 1px var(--primary-lighter);
 }
 
+.date-picker-wrapper.input-error {
+    border-color: var(--error-default) !important;
+}
+
 #birthDay {
     border: none !important;
     outline: none !important;

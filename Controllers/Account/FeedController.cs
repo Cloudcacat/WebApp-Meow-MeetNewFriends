@@ -36,15 +36,19 @@ public class FeedController : Controller
         
         if (user != null)
         {
-            if (user.BirthDay.HasValue)
-            {
-                var age = today.Year - user.BirthDay.Value.Year;
+            // if (user.BirthDay.HasValue)
+            // {
+            //     var age = today.Year - user.BirthDay.Value.Year;
 
-                if (user.BirthDay.Value > today.AddYears(-age))
+            //     if (user.BirthDay.Value > today.AddYears(-age))
+            //         age--;
+            //     query = query.Where(a => a.MinAge <= age);
+            // }
+            var age = today.Year - user.BirthDay.Year;
+
+                if (user.BirthDay > today.AddYears(-age))
                     age--;
                 query = query.Where(a => a.MinAge <= age);
-            }
-
             
         }
         var activities = await query
@@ -90,14 +94,17 @@ public class FeedController : Controller
         if (user != null)
         {
             query = query.Where(a => a.CreatorId != user.Id);
-            if (user.BirthDay.HasValue)
-            {
-                var age = today.Year - user.BirthDay.Value.Year;
-                if (user.BirthDay.Value > today.AddYears(-age))
+            // if (user.BirthDay.HasValue)
+            // {
+            //     var age = today.Year - user.BirthDay.Value.Year;
+            //     if (user.BirthDay.Value > today.AddYears(-age))
+            //         age--;
+            //     query = query.Where(a => a.MinAge <= age);
+            // }
+            var age = today.Year - user.BirthDay.Year;
+                if (user.BirthDay > today.AddYears(-age))
                     age--;
                 query = query.Where(a => a.MinAge <= age);
-            }
-
         }
 
         if (category != null && category.Count > 0 && !category.Contains("All"))
@@ -142,14 +149,17 @@ public class FeedController : Controller
         if (user != null)
         {
             query = query.Where(a => a.CreatorId != user.Id);
-            if (user.BirthDay.HasValue)
-            {
-                var age = today.Year - user.BirthDay.Value.Year;
-                if (user.BirthDay.Value > today.AddYears(-age))
+            // if (user.BirthDay.HasValue)
+            // {
+            //     var age = today.Year - user.BirthDay.Value.Year;
+            //     if (user.BirthDay.Value > today.AddYears(-age))
+            //         age--;
+            //     query = query.Where(a => a.MinAge <= age);
+            // }
+            var age = today.Year - user.BirthDay.Year;
+                if (user.BirthDay> today.AddYears(-age))
                     age--;
                 query = query.Where(a => a.MinAge <= age);
-            }
-
         }
 
         if (!string.IsNullOrEmpty(search_input))

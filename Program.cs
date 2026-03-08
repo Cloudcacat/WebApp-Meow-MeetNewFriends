@@ -30,6 +30,7 @@ public partial class Program
         .AddDefaultTokenProviders();
 
         // External Authentication (Google)
+
         builder.Services.AddAuthentication()
             .AddGoogle(options =>
             {
@@ -39,11 +40,24 @@ public partial class Program
                 options.ClientSecret = builder.Configuration["Google_ClientSecret"]
                     ?? throw new InvalidOperationException("Google ClientSecret not found.");
             });
+        builder.Services.AddSession(options =>
+        {
+            options.Cookie.SameSite = SameSiteMode.None;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        });
 
         builder.Services.ConfigureApplicationCookie(options =>
-            {
-                options.Cookie.SameSite = SameSiteMode.Lax;
-            });
+        {
+            // options.Cookie.SameSite = SameSiteMode.Lax;
+            options.Cookie.SameSite = SameSiteMode.None;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        });
+
+        builder.Services.Configure<CookiePolicyOptions>(options =>
+        {
+            options.MinimumSameSitePolicy = SameSiteMode.None;
+            options.Secure = CookieSecurePolicy.Always;
+        });
 
         // MVC
         builder.Services.AddControllersWithViews();
@@ -75,7 +89,8 @@ public partial class Program
 
         app.UseStaticFiles();
         app.UseRouting();
-
+        
+        app.UseCookiePolicy(); 
         app.UseAuthentication();
         app.UseAuthorization();
 
