@@ -55,6 +55,29 @@ if (ageCheck) {
         }
     });
 }
+///แก้อายุตอน edit
+
+if (ageCheck && ageContainer && ageInput) {
+   
+    ageInput.disabled = !ageCheck.checked;
+
+
+    ageCheck.addEventListener('change', function() {
+        if (this.checked) {
+            ageContainer.style.display = 'block';
+            ageInput.disabled = false; 
+            
+
+            if (!ageInput.value || ageInput.value < 1) {
+                ageInput.value = 15;
+            }
+        } else {
+            ageContainer.style.display = 'none';
+            ageInput.disabled = true; 
+        }
+    });
+}
+
 
 if (ageInput) {
     ageInput.addEventListener('input', function() {
