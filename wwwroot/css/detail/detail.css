@@ -287,12 +287,12 @@
 
   .alert-center-box {
     position: fixed;
-    top: 50%;
+    top: 12%;
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 9999;
     
-    background-color: var(--primary-default);
+    background-color: var(--error-default);
     border-radius: 12px;
     padding: 20px 30px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);

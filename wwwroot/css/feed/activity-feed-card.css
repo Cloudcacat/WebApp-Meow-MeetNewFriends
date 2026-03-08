@@ -191,6 +191,10 @@ h2.event-header {
     padding: 0.4rem 0.8rem;
 }
 
+.tag {
+    color: var(--primary-text-body);
+}
+
 .deadline {
     display: flex;
     flex-direction: row;
