@@ -75,7 +75,7 @@ public class ParticipantsController : Controller
                 foreach (var pending in pendingList)
                 {
                     pending.Status = "Rejected";
-                    rejectedIds.Add(pending.Id); // เก็บ id ไว้
+                    rejectedIds.Add(pending.Id);
                     var rejectnotification = new Notification
                     {
                         Content = "Rejected",

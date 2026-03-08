@@ -78,9 +78,6 @@
                     <span asp-validation-for="Email" class="field-error"></span>
                 </div>
 
-                @* Hide password fields for OAuth users *@
-                @* @if (!Model.IsOAuth) *@
-                @* { *@
                 <div class="form-group">
                     <label asp-for="Password">Password<span style="color: var(--error-default);"> *</span></label>
                     <div class="password-wrapper">
@@ -106,10 +103,6 @@
                         </div>
                         <span asp-validation-for="ConfirmPassword" class="field-error"></span>
                     </div>
-                    @* } *@
-
-                    @* Hidden flag so the POST knows it's OAuth *@
-                    @* <input type="hidden" asp-for="IsOAuth" /> *@
 
                     <div class="form-group">
                         <label>Pick your interest</label>
@@ -140,14 +133,14 @@
             <script src="~/js/custom-select.js" asp-append-version="true"></script>
             <script src="~/js/calendar.js" asp-append-version="true"></script>
             <script>
-                                var maxAllowedDate = '@DateTime.Now.AddYears(-15).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
-                                createDatePicker({
-                                    inputId: 'birthDay',
-                                    hiddenId: 'birthDayHidden',
-                                    calendarId: 'calendar',
-                                    minDate: '1900-01-01',
-                                    iconId: 'birthDayIcon',
-                                    maxDate: maxAllowedDate
-                                });
+                var maxAllowedDate = '@DateTime.Now.AddYears(-15).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
+                createDatePicker({
+                    inputId: 'birthDay',
+                    hiddenId: 'birthDayHidden',
+                    calendarId: 'calendar',
+                    minDate: '1900-01-01',
+                    iconId: 'birthDayIcon',
+                    maxDate: maxAllowedDate
+                });
             </script>
         }
