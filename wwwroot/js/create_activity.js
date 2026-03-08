@@ -48,13 +48,36 @@ if (ageCheck) {
     ageCheck.addEventListener('change', function() {
         if (this.checked) {
             ageContainer.style.display = 'block';
-            ageInput.value = 18; 
+            ageInput.value = 15; 
         } else {
             ageContainer.style.display = 'none';
             ageInput.value = 0; 
         }
     });
 }
+///แก้อายุตอน edit
+
+if (ageCheck && ageContainer && ageInput) {
+   
+    ageInput.disabled = !ageCheck.checked;
+
+
+    ageCheck.addEventListener('change', function() {
+        if (this.checked) {
+            ageContainer.style.display = 'block';
+            ageInput.disabled = false; 
+            
+
+            if (!ageInput.value || ageInput.value < 1) {
+                ageInput.value = 15;
+            }
+        } else {
+            ageContainer.style.display = 'none';
+            ageInput.disabled = true; 
+        }
+    });
+}
+
 
 if (ageInput) {
     ageInput.addEventListener('input', function() {
@@ -97,19 +120,26 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
     checkEmpty('place', 'star_place','er_activity_place');
     checkEmpty('signup_deadline', 'star_deadline','er_sign_up_deadline');
 
-    const activityDateInput = document.getElementById('activity_date').value;
-    const deadlineInput = document.getElementById('signup_deadline').value;
+  
+    const activityDateInput = document.getElementById('activityDateHidden').value;
+    const deadlineInput = document.getElementById('closeDateHidden').value;
 
     if (activityDateInput && deadlineInput) {
         const actDate = new Date(activityDateInput);
+        actDate.setHours(0, 0, 0, 0); 
+
         const closeDate = new Date(deadlineInput);
+        closeDate.setHours(0, 0, 0, 0); 
+
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
-       
         const errDateMsg = document.getElementById('er_activity_date');
         const errDeadlineMsg = document.getElementById('er_sign_up_deadline');
-
+        
+     
+        const diffTime = actDate.getTime() - closeDate.getTime(); 
+        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
         
         if (errDateMsg) errDateMsg.innerText = 'Please enter activity date.';
         if (errDeadlineMsg) errDeadlineMsg.innerText = 'Please enter sign-up deadline.';
@@ -121,40 +151,24 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
                 errDateMsg.style.display = 'block';
             } 
             isValid = false;
-            // console.log(`❌ ไม่ผ่าน: วันที่จัดกิจกรรมย้อนอดีต`);
             
-/*        } else if (closeDate > actDate || closeDate < today) {
-           document.getElementById('signup_deadline').classList.add('error_border');
+        } else if (diffDays < 2) {
+            
+            document.getElementById('signup_deadline').classList.add('error_border');
             if (errDeadlineMsg) {
-                if (closeDate < today) {
-                    errDeadlineMsg.innerText = 'The sign-up deadline cannot be in the past.';
-                } else {
-                    errDeadlineMsg.innerText = 'The sign-up deadline cannot be after the activity date.';
-                }
+                errDeadlineMsg.innerText = 'The sign-up deadline must be at least 2 days before the activity date.';
                 errDeadlineMsg.style.display = 'block'; 
             }
             isValid = false;
-            console.log(`❌ ไม่ผ่าน: ปิดรับสมัครช้ากว่าวันจัดกิจกรรม`);
+            console.log(`❌ ไม่ผ่าน: ปิดรับสมัครกระชั้นชิดไป (ห่างแค่ ${diffDays} วัน)`);
             
         } else {
-            console.log(`✅ ผ่าน: ตรรกะวันเวลาถูกต้อง`);
-        }
-    }*/
-          } else if (closeDate > actDate ) {
-           document.getElementById('signup_deadline').classList.add('error_border');
-            if (errDeadlineMsg) {
-                if (closeDate < today) {
-                    errDeadlineMsg.innerText = 'The sign-up deadline cannot be in the past.';
-                } else {
-                    errDeadlineMsg.innerText = 'The sign-up deadline cannot be after the activity date.';
-                }
-                errDeadlineMsg.style.display = 'block'; 
-            }
-            isValid = false;
-            console.log(`❌ ไม่ผ่าน: ปิดรับสมัครช้ากว่าวันจัดกิจกรรม`);
-            
-        } else {
-            console.log(`✅ ผ่าน: ตรรกะวันเวลาถูกต้อง`);
+            console.log(`✅ ผ่าน: ตรรกะวันเวลาถูกต้อง (ห่างกัน ${diffDays} วัน)`);
+          
+            document.getElementById('activity_date').classList.remove('error_border');
+            document.getElementById('signup_deadline').classList.remove('error_border');
+            if (errDateMsg) errDateMsg.style.display = 'none';
+            if (errDeadlineMsg) errDeadlineMsg.style.display = 'none';
         }
     }
 
@@ -199,9 +213,14 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
 const groupSizeInput = document.getElementById('group_size');
 
 if (groupSizeInput) {
-    groupSizeInput.addEventListener('input', function() {
-        if (this.value !== '' && parseFloat(this.value) < 1) {
-            this.value = 1; 
-        }
-    });
-}
+        groupSizeInput.addEventListener('input', function() {
+            if (this.value !== '') {
+                let num = parseFloat(this.value);
+                if (num < 1) {
+                    this.value = 1; 
+                } else if (num > 9999) {
+                    this.value = 9999; 
+                }
+            }
+        });
+    }
