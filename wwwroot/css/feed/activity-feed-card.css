@@ -23,13 +23,14 @@ a {
 
 .card-post {
     width: 100%;
+    overflow: hidden;
     height: fit-content;
     background-color: white;
     border-radius: 20px;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    overflow-x: auto;
+    overflow-x: hidden;
     overflow-y: hidden;
     background: var(--grey-subtle);
     box-shadow: 0 0 8px var(--primary-default);
@@ -40,16 +41,18 @@ a {
 }
 
 
-.card-post.read{
+.card-post.read {
     background-color: #EFEAFF;
     box-shadow: 0 0 8px var(--primary-default);
 }
+
 .card-post.unread:hover {
     box-shadow: 0 0 8px var(--primary-darker);
     background: var(--grey-default);
     transform: translateY(-2px);
     cursor: pointer;
 }
+
 .card-post.read:hover {
     background: #DFD5FF;
     transform: translateY(-2px);
@@ -65,19 +68,19 @@ a {
 }
 
 .left-detail img {
-    width: 10rem; 
-    height: 10rem; 
+    width: 10rem;
+    height: 10rem;
     object-fit: cover;
     border-radius: 10px;
 
-    
+
 }
+
 .status {
     border-radius: 20px;
-    flex:1 ;
+    flex: 1;
     display: flex;
     align-items: center;
-    /* margin: 2rem 2rem 0 2rem; */
     gap: 0.5rem;
     width: fit-content;
     border: 2px solid #0B0B0B;
@@ -86,23 +89,21 @@ a {
 
 
 .middle-detail {
-    /* flex: 2 1 200px; */
-    flex:2 ;
+    flex: 2;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
-    padding-top:1rem; 
+    padding-top: 1rem;
     min-width: 0;
 }
 
 .right-detail {
-    flex:1.5 ;
+    flex: 1.5;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
-    /* padding-top:2rem; */
     margin-left: 2rem;
     min-width: 0;
 }
@@ -112,13 +113,14 @@ p,
 div,
 h2 {
     margin: 0;
-    
+
 }
 
 p {
     color: #2C1E6F;
-    
+
 }
+
 .group-size,
 .date,
 .place,
@@ -126,16 +128,21 @@ p {
 .event-header {
     min-width: 0;
     width: 100%;
+    overflow: hidden;
 }
+
 .group-size p,
 .date p,
-.place p,
+.location,
 .deadline p,
 .description p,
-.description2 p{
+.description2 p {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+.desctiption-header{
+    overflow: visible !important;
 }
 h2.event-header {
     overflow: hidden;
@@ -149,18 +156,20 @@ h2.event-header {
     width: 0.75rem;
     height: 0.75rem;
     border-radius: 50%;
-    
+
 }
 
-.empty-circle.Open,.empty-circle.Approved{
+.empty-circle.Open,
+.empty-circle.Approved {
     background-color: var(--success-default);
 }
 
-.empty-circle.Closed,.empty-circle.Rejected{
+.empty-circle.Closed,
+.empty-circle.Rejected {
     background-color: var(--error-default);
 }
 
-.empty-circle.Pending{
+.empty-circle.Pending {
     background-color: var(--warning-default);
 }
 
@@ -172,7 +181,6 @@ h2.event-header {
     height: fit-content;
     flex-direction: column;
     gap: 1rem;
-    /* margin: 0 0 0 2rem; */
 }
 
 .size-require,
@@ -215,10 +223,10 @@ h2.event-header {
     height: fit-content;
     flex-direction: column;
     gap: 1rem;
-    flex-wrap:wrap;
+    flex-wrap: wrap;
 }
 
-.description2 img{
+.description2 img {
     height: 1.5rem;
 }
 
@@ -234,15 +242,15 @@ h2.event-header {
     flex-direction: row;
     gap: 0.5rem;
     align-items: center;
-    flex-wrap:wrap;
+    flex-wrap: wrap;
 }
 
 .place {
     display: flex;
     flex-direction: row;
-    gap: 0.5rem;
+    gap: 1rem;
     align-items: center;
-    flex-wrap:wrap;
+    flex-wrap: wrap;
 }
 
 .see-detail {
@@ -257,7 +265,7 @@ h2.event-header {
 }
 
 .location {
-    color :#8158D4;
+    color: #8158D4;
 }
 
 
@@ -266,7 +274,7 @@ h2.event-header {
     text-decoration: none;
 }
 
-@media (max-width:1100px){
+@media (max-width:1100px) {
     .group-size {
         display: flex;
         flex-direction: row;
@@ -274,33 +282,54 @@ h2.event-header {
         align-items: center;
         flex-wrap: wrap;
     }
+
     .right-detail {
-        padding:0;
-        margin:0;
+        padding: 0;
+        margin: 0;
     }
 }
-@media (max-width:800px){
-    .profile-card{
-        
-    }
-}
+
 @media (max-width: 768px) {
 
+    .middle-detail,
+    .right-detail,
+    .left-detail,
+    .description,
+    .description2,
+    .group-size,
+    .date,
+    .place,
+    .deadline{
+        min-width:0;
+        overflow:hidden;
+        width:100%;
+    }
     .card-post {
-        display:flex;
+        display: flex;
         flex-direction: column;
-        gap:2rem;
+        gap: 2rem;
         padding: 3rem 2rem;
-        align-items:flex-start;
+        align-items: flex-start;
+        overflow-x: hidden;
+        width: 100%;
+    }
+    .date,
+    .place,
+    .group-size{
+        flex-wrap: nowrap;
+    }
+    .left-detail,
+    .middle-detail,
+    .right-detail {
+        padding: 0;
+        margin: 0;
+        justify-content: flex-start;
     }
 
-    .left-detail
-    .left-detail-noti
-
-    .middle-detail
+    .middle-detail,
     .right-detail {
-        padding:0;
-        margin:0;
+        min-width: 0;
+        overflow: hidden;
     }
 
     .filter {

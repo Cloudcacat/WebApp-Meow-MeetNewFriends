@@ -16,13 +16,6 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Test()
-    {
-
-        var model = new HomeViewModel();
-        model.RandomColor(); /// method ของ model : Homeviewmodel ///
-        return View("Index", model);
-    }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

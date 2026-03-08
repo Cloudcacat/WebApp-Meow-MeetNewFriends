@@ -58,9 +58,8 @@ button {
 
 .profile-detail {
     flex: 1;  
-    /* ← prevent shrinking below content */
     min-width: 0;
-    max-width: 100%;    /* ← add this */
+    max-width: 100%; 
     overflow: hidden; 
     display: flex;
     padding-left:1.5rem;
@@ -87,7 +86,6 @@ button {
     justify-content: space-between;
     align-items: flex-end;
     gap: 0.5rem;
-    /* padding: 0.5rem 0.75rem 0.5rem 0; */
     flex: 0 1 auto;
     width: auto;
     margin-left: auto;

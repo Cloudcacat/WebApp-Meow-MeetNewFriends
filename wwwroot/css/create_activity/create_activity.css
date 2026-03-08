@@ -90,7 +90,6 @@ form {
     width: 100%;
 }
 
-
 .half_width {
     width: calc(50% - 10px);
 }
@@ -103,6 +102,11 @@ form {
 label {
     display: block;
     margin-bottom: 8px;
+    color: var(--primary-text-body);
+}
+.label-checkbox {
+    display: block;
+    margin-bottom: 0%;
     color: var(--primary-text-body);
 }
 

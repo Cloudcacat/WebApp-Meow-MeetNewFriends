@@ -23,7 +23,6 @@ public class ProfileController : Controller
     [Authorize]
     public async Task<IActionResult> Index(string? username)
     {
-        Console.WriteLine(username);
         var currentUser = await _userManager.GetUserAsync(User);
 
         if (string.IsNullOrEmpty(username))
@@ -95,10 +94,10 @@ public class ProfileController : Controller
                 .Include(a => a.Participants)
                     .ThenInclude(p => p.User)
                 .Where(a => a.Participants.Any(p => p.UserId == user.Id))
-                .OrderByDescending(a => a.Participants.Any(p => p.UserId == user.Id && p.Status == "Approved" ) ? 1 : 0)
+                .OrderByDescending(a => a.Participants.Any(p => p.UserId == user.Id && p.Status == "Approved") ? 1 : 0)
                         .ThenByDescending(a => a.ActivityDate)
                 .AsSplitQuery();
-                
+
             }
             else
             {
@@ -119,7 +118,7 @@ public class ProfileController : Controller
                 .AsSplitQuery()
                 .Where(a => a.CreatorId == user.Id);
 
-        var activities = await query 
+        var activities = await query
             .ToListAsync();
 
         var viewModel = new ViewProfileActivity
@@ -169,7 +168,6 @@ public class ProfileController : Controller
         if (user == null)
             return RedirectToAction("Login", "Account");
 
-        // Check if username is taken by another user
         if (user.UserName != model.Username)
         {
             var existingUser = await _userManager.FindByNameAsync(model.Username);
@@ -180,7 +178,6 @@ public class ProfileController : Controller
             }
         }
 
-        // Check if email is taken by another user
         if (user.Email != model.Email)
         {
             var existingEmail = await _userManager.FindByEmailAsync(model.Email);

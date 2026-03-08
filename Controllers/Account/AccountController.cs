@@ -20,8 +20,6 @@ public class AccountController : Controller
         _s3Service = s3Service;
     }
 
-    // Register
-
     public IActionResult Register()
     {
         return View();
@@ -103,88 +101,6 @@ public class AccountController : Controller
         return View(model);
     }
 
-    // [HttpPost]
-    // [AllowAnonymous]
-    // [ValidateAntiForgeryToken]
-    // public async Task<IActionResult> Register(RegisterViewModel vm, string? returnUrl = null)
-    // {
-    //     returnUrl ??= Url.Content("~/");
-
-    //     // Manual validations before ModelState check
-    //     if (!vm.IsOAuth)
-    //     {
-    //         if (string.IsNullOrEmpty(vm.Password))
-    //             ModelState.AddModelError(nameof(vm.Password), "Password is required.");
-    //         if (vm.Password != vm.ConfirmPassword)
-    //             ModelState.AddModelError(nameof(vm.ConfirmPassword), "Passwords do not match.");
-    //     }
-
-    //     if (vm.BirthDay == null)
-    //         ModelState.AddModelError(nameof(vm.BirthDay), "Birth date is required.");
-
-    //     if (!ModelState.IsValid)
-    //         return View(vm);
-
-    //     if (await _userManager.FindByNameAsync(vm.Username) != null)
-    //     {
-    //         ModelState.AddModelError(nameof(vm.Username), "Username is already taken.");
-    //         return View(vm);
-    //     }
-
-    //     if (await _userManager.FindByEmailAsync(vm.Email) != null)
-    //     {
-    //         ModelState.AddModelError(nameof(vm.Email), "Email is already registered.");
-    //         return View(vm);
-    //     }
-
-    //     var user = new ApplicationUser
-    //     {
-    //         UserName = vm.Username,
-    //         Email = vm.Email,
-    //         FirstName = vm.FirstName,
-    //         LastName = vm.LastName,
-    //         BirthDay = vm.BirthDay!.Value,  // safe — validated above
-    //         Gender = vm.Gender,
-    //         PhoneNumber = vm.PhoneNumber,
-    //         EmailConfirmed = vm.IsOAuth
-    //     };
-
-    //     IdentityResult createResult;
-
-    //     if (vm.IsOAuth)
-    //     {
-    //         createResult = await _userManager.CreateAsync(user);
-
-    //         if (!createResult.Succeeded)
-    //         {
-    //             foreach (var e in createResult.Errors)
-    //                 ModelState.AddModelError(string.Empty, e.Description);
-    //             return View(vm);
-    //         }
-
-    //         var info = await _signInManager.GetExternalLoginInfoAsync();
-    //         if (info == null)
-    //             return RedirectToAction(nameof(Login));
-
-    //         await _userManager.AddLoginAsync(user, info);
-    //     }
-    //     else
-    //     {
-    //         createResult = await _userManager.CreateAsync(user, vm.Password!);
-
-    //         if (!createResult.Succeeded)
-    //         {
-    //             foreach (var e in createResult.Errors)
-    //                 ModelState.AddModelError(string.Empty, e.Description);
-    //             return View(vm);
-    //         }
-    //     }
-
-    //     await _signInManager.SignInAsync(user, isPersistent: false);
-    //     return LocalRedirect(returnUrl);
-    // }
-
-    // log out
     [HttpPost]
     public async Task<IActionResult> Logout()
     {
@@ -334,20 +250,9 @@ public class AccountController : Controller
                 FirstName = givenName ?? "",
                 LastName = surname ?? "",
                 Username = username,
-                // BirthDay = DateOnly.FromDateTime(DateTime.Now).AddYears(-15)
-                // IsOAuth = true
             };
 
             return View("CompleteProfile", vm);
-            // user = new ApplicationUser
-            // {
-            //     UserName = username,
-            //     Email = email
-            // };
-
-            // var createResult = await _userManager.CreateAsync(user);
-            // if (!createResult.Succeeded)
-            //     return RedirectToAction(nameof(Login));
         }
 
         await _userManager.AddLoginAsync(user, info);
@@ -503,7 +408,5 @@ public class AccountController : Controller
 
         return RedirectToAction("Login");
     }
-
-    
 
 }

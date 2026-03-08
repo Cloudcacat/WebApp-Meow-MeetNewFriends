@@ -4,7 +4,6 @@ document.getElementById("search-input").addEventListener("keypress", async funct
         event.preventDefault();
 
         const search = this.value;
-        console.log(search);
         const response = await fetch(`/Feed/Search?search_input=${encodeURIComponent(search)}`);
 
         if (response.ok) {
