@@ -21,20 +21,24 @@
         }
         
     
-        #removeImage {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: var(--primary-text-body);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            cursor: pointer;
-            font-weight: bold;
-            display: none;
-        }
+      .btn_remove_image {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--primary-default);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 0.85em;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
     </style>
 }
 
@@ -59,7 +63,7 @@
 
                 <input type="file" id="file_upload" name="CoverImage" class="hidden_file_input" accept="image/png, image/jpeg" style="display: none;">
                 
-                <button type="button" id="removeImage">✕</button>
+                <button type="button" class="btn_remove_image">X</button>
             </label>
             
             <div class="action_buttons" style="margin-top: 20px;">
@@ -77,12 +81,12 @@
         const imagePreview = document.getElementById('image_preview');
         const uploadTextArea = document.getElementById('upload_text_area');
         const dropZone = document.getElementById('drop_zone'); 
-        const removeImage = document.getElementById('removeImage'); 
+        const removeBtn = document.querySelector('.btn_remove_image');
 
-        // 🌟 ฟังก์ชันจัดการการแสดงผลรูปภาพ
+       
         function handleFilePreview(file) {
             if (file) {
-                // เช็คว่าเป็นไฟล์รูปภาพไหม
+             
                 if (!file.type.match('image.*')) {
                     alert('Please upload only PNG or JPEG files.');
                     return;
@@ -92,22 +96,22 @@
                 imagePreview.src = imageUrl;
                 imagePreview.style.display = 'block';
                 uploadTextArea.style.display = 'none';
-                removeImage.style.display = 'block'; // โชว์ปุ่มกากบาท
+                removeBtn.style.display = 'flex'; 
             } else {
                 imagePreview.src = '';
                 imagePreview.style.display = 'none';
                 uploadTextArea.style.display = 'block';
-                removeImage.style.display = 'none'; // ซ่อนปุ่มกากบาท
+                removeBtn.style.display = 'none';
             }
         }
 
-        // 1. ระบบเดิม: กรณีคนคลิกเลือกไฟล์ผ่านหน้าต่างปกติ
+        
         fileUpload.addEventListener('change', function(event) {
             const file = event.target.files[0]; 
             handleFilePreview(file);
         });
 
-        // 2. ระบบลากวาง (Drag & Drop)
+      
         dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
             dropZone.classList.add('drag-over');
@@ -122,11 +126,11 @@
             e.preventDefault();
             dropZone.classList.remove('drag-over'); 
 
-            // เช็คว่ามีไฟล์ติดมากับเมาส์ไหม
+           
             if (e.dataTransfer.files.length > 0) {
                 const droppedFile = e.dataTransfer.files[0];
                 
-                // ยัดไฟล์ที่ลากมา ใส่ลงไปในช่อง input file
+               
                 const dataTransfer = new DataTransfer();
                 dataTransfer.items.add(droppedFile);
                 fileUpload.files = dataTransfer.files;
@@ -135,11 +139,11 @@
             }
         });
 
-        // 3. ระบบลบรูป (กรณีกดกากบาท)
-        removeImage.addEventListener('click', (e) => {
-            e.preventDefault(); // ป้องกันไม่ให้คลิกแล้วเด้งหน้าต่างเลือกไฟล์ซ้ำ
-            fileUpload.value = ""; // เคลียร์ไฟล์ทิ้ง
-            handleFilePreview(null); // ซ่อนรูปลง
+       
+        removeBtn.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            fileUpload.value = "";
+            handleFilePreview(null); 
         });
 
     </script>
