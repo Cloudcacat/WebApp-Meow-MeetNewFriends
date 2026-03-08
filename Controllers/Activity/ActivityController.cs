@@ -100,17 +100,17 @@ public class ActivityController : Controller
             return RedirectToAction("Detail", new { id = activityId });
         }
 
-        if (!currentUser.BirthDay.HasValue)
-        {
-            TempData["ErrorMessage"] = "Please update your birthday in your profile to join this activity.";
-            TempData["MissingBirthDay"] = true;
-            return RedirectToAction("Detail", new { id = activityId });
-        }
+        // if (!currentUser.BirthDay)
+        // {
+        //     TempData["ErrorMessage"] = "Please update your birthday in your profile to join this activity.";
+        //     TempData["MissingBirthDay"] = true;
+        //     return RedirectToAction("Detail", new { id = activityId });
+        // }
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
-        var age = today.Year - currentUser.BirthDay.Value.Year;
+        var age = today.Year - currentUser.BirthDay.Year;
         
-        if (currentUser.BirthDay.Value > today.AddYears(-age)) 
+        if (currentUser.BirthDay > today.AddYears(-age)) 
         {
             age--;
         }
