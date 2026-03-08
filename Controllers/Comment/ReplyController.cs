@@ -72,19 +72,20 @@ public class ReplyController : Controller
             UserId = userId,
             User = await _context.Users.FindAsync(userId)
         };
-
-        var notification = new Notification
-        {
-            Content = $"{currentUserName} replied to your comment on '{activity.Name}'",
-            ActivityId = activityId,
-            Activity = activity,
-            ApplicationUserId = mentionedUserId,
-            StatusRead = false,
-            Timestamp = DateTime.UtcNow
-        };
-
         _context.Replies.Add(reply);
-        _context.Notifications.Add(notification);
+
+        if (mentionedUserId != userId) {
+            var notification = new Notification
+            {
+                Content = $"{currentUserName} replied to your comment on '{activity.Name}'",
+                ActivityId = activityId,
+                Activity = activity,
+                ApplicationUserId = mentionedUserId,
+                StatusRead = false,
+                Timestamp = DateTime.UtcNow
+            };
+            _context.Notifications.Add(notification);
+        }
         await _context.SaveChangesAsync();
 
         var formattedContent = await FormatMentions(reply.Content);
