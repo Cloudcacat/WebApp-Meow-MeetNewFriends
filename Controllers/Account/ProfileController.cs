@@ -94,8 +94,11 @@ public class ProfileController : Controller
                 .Include(a => a.Creator)
                 .Include(a => a.Participants)
                     .ThenInclude(p => p.User)
-                .AsSplitQuery()
-                .Where(a => a.Participants.Any(p => p.UserId == user.Id));
+                .Where(a => a.Participants.Any(p => p.UserId == user.Id))
+                .OrderByDescending(a => a.Participants.Any(p => p.UserId == user.Id && p.Status == "Approved" ) ? 1 : 0)
+                        .ThenByDescending(a => a.ActivityDate)
+                .AsSplitQuery();
+                
             }
             else
             {
@@ -104,18 +107,19 @@ public class ProfileController : Controller
                 .Include(a => a.Participants)
                     .ThenInclude(p => p.User)
                 .AsSplitQuery()
-                .Where(a => a.Participants.Any(p => p.UserId == user.Id && p.Status == "Approved"));
+                .Where(a => a.Participants.Any(p => p.UserId == user.Id && p.Status == "Approved"))
+                .OrderByDescending(a => a.ActivityDate);
             }
         else
             query = query
                 .Include(a => a.Creator)
                 .Include(a => a.Participants)
+                .OrderByDescending(a => a.Status == "Open" ? 1 : 0)
+                    .ThenByDescending(a => a.Timestamp)
                 .AsSplitQuery()
                 .Where(a => a.CreatorId == user.Id);
 
-        var activities = await query
-            .OrderByDescending(a => a.Status == "Open" ? 1 : 0)
-            .ThenByDescending(a => a.Timestamp)
+        var activities = await query 
             .ToListAsync();
 
         var viewModel = new ViewProfileActivity

@@ -170,6 +170,7 @@ button {
     background-color: #ffffff;
     color: #614EB2;
     font-weight: 600;
+    cursor: pointer;
 }
 
 .filter-tag.selected {
