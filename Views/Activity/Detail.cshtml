@@ -213,13 +213,6 @@
                 <span class="message">@TempData["ErrorMessage"]</span>
                 <button class="close-btn" onclick="document.getElementById('error-alert').style.display='none'">&times;</button>
             </div>
-                
-            @if (TempData["MissingBirthDay"] != null && (bool)TempData["MissingBirthDay"] == true)
-                {
-                    <a asp-controller="Profile" asp-action="EditProfile" asp-route-username="@Model.CurrentUserId" class="update-profile-btn">
-                        Update Profile
-                    </a>
-                }
         </div>
     }
     @if (isOwner)

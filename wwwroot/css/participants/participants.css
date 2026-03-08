@@ -123,11 +123,13 @@
     align-items: center;
     width: stretch;
     gap: 30px;
+    padding-bottom: 20px;
 }
 
 /* ข้อมูลActivity แบ่งเป็นครึ่งบน+detail*/
 .activity-detail-ii {
     display: flex;
+    flex: 1;
     flex-direction: column;
     width: stretch;
     gap: 40px;
