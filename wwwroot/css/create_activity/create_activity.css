@@ -62,6 +62,11 @@ label {
     margin-bottom: 8px;
     color: var(--primary-text-body);
 }
+.label-checkbox {
+    display: block;
+    margin-bottom: 0%;
+    color: var(--primary-text-body);
+}
 
 .form_control {
     width: 100%;
