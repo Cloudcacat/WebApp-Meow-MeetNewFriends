@@ -127,7 +127,7 @@ public class ActivityNotificationService : BackgroundService
         n.Content.Contains("will be on")))
     .Select(x => new Notification
     {
-        Content = $"{x.Activity.Name} will be on {x.Activity.ActivityDate}",
+        Content = $"{x.Activity.Name} will be on {x.Activity.ActivityDate.ToString("dd/MM/yyyy")}",
         ActivityId = x.Activity.Id,
         Activity = x.Activity,
         ApplicationUserId = x.Participant.UserId,
