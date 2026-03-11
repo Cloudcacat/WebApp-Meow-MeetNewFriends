@@ -203,11 +203,9 @@
 
 @section Scripts {
     <script src="~/js/create_activity.js" asp-append-version="true"></script>
-   
     <link rel="stylesheet" href="~/css/Components/time-picker.css" asp-append-version="true" /> }
-    
     <script src="~/js/custom-select.js" asp-append-version="true"></script>
- <script src="~/js/calendar.js" asp-append-version="true"></script>
+    <script src="~/js/calendar.js" asp-append-version="true"></script>
     <script>
         var Start = '@DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
         var End = '@DateTime.Now.AddYears(100).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
