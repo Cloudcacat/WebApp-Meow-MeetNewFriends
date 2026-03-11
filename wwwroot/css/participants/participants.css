@@ -3,7 +3,7 @@
 
 .text-head {
     color: var(--Text-header, #201163);
-    font-family: "Lexend Deca";
+    /* font-family: "Lexend Deca"; */
     font-size: 24px;
     font-style: normal;
     font-weight: 600;
@@ -14,7 +14,7 @@
 }
 .text-p0 {
     color: var(--Text-header, #201163);
-    font-family: "Lexend Deca";
+    /* font-family: "Lexend Deca"; */
     font-size: 20px;
     font-style: normal;
     font-weight: 530;
@@ -24,8 +24,8 @@
     
 }
 .text-p1 {
-    color: var(--Text-header, #201163);
-    font-family: "Lexend Deca";
+    color: var(--Text-header, hsl(251, 71%, 23%));
+    /* font-family: "Lexend Deca"; */
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -36,7 +36,7 @@
 }
 .text-p2 {
     color: #8158D4;
-    font-family: "Lexend Deca";
+    /* font-family: "Lexend Deca"; */
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -389,7 +389,7 @@
     border: none;
 
     color: #FAF8FF;
-    font-family: "Lexend Deca";
+    /* font-family: "Lexend Deca"; */
     font-size: 16px;
     font-style: normal;
     font-weight: 600;
@@ -407,7 +407,7 @@
     background: #FAF8FF;
 
     color: #614EB2;
-    font-family: "Lexend Deca";
+    /* font-family: "Lexend Deca"; */
     font-size: 16px;
     font-style: normal;
     font-weight: 600;
@@ -424,7 +424,7 @@
     
 
     color: #614EB2;
-    font-family: "Lexend Deca";
+    /* font-family: "Lexend Deca"; */
     font-size: 16px;
     font-style: normal;
     font-weight: 600;
@@ -447,7 +447,7 @@
     background: #FAF8FF;
 
     color: #614EB2;
-    font-family: "Lexend Deca";
+    /* font-family: "Lexend Deca"; */
     font-size: 20px;
     font-style: normal;
     font-weight: 600;
