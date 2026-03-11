@@ -74,7 +74,7 @@
     flex-direction: column;
     align-items: self-end;
     width: stretch;
-    padding: 20px 40px;
+    padding: 20px 30px;
     gap: 20px;
 
     border-radius: 20px;
@@ -122,9 +122,8 @@
     display: flex;
     align-items: center;
     width: stretch;
-    gap: 30px;
+    gap: 20px;
     padding-bottom: 20px;
-    padding-left: 20px;
 }
 
 /* ข้อมูลActivity แบ่งเป็นครึ่งบน+detail*/
@@ -141,13 +140,13 @@
     display: flex;
     width: stretch;
     justify-content: space-between;
-    gap: 20px;
+    gap: 10px;
 }
 .activity-detail-info-left {
     display: flex;
     flex-direction: column;
     /* max-width: 360px; */
-    flex: 2;
+    flex: 1;
     width: 100%;
 
     gap: 10px;
@@ -170,7 +169,7 @@
 .activity-detail-info-right {
     display: flex;
     flex-direction: column;
-    flex: 3;
+    flex: 1;
   
     min-width: 0;
     /* max-width: 250px; */
@@ -199,13 +198,13 @@
 
 .value {
     flex: 1;
-    min-width: 0;
+    min-width: 170px;
     padding-top: 3px;
 }
 .value .text-p2{
     overflow-wrap: anywhere;
     word-break: break-word;
-    min-width: 150px;
+    /* flex: 1; */
 }
 
 .info-icon {
@@ -481,6 +480,13 @@
     flex-direction: column;
     align-items: center;
     width: stretch;
+    gap: 15px;
+    }
+    .activity-detail-info {
+        gap: 15px;
+    }
+    .activity-detail-info-right {
+        gap: 15px;
     }
     .activity-detail-info-left {
     display: flex;
@@ -488,7 +494,7 @@
     max-width: 370px;
     width: fit-content;
     
-    gap: 10px;
+    gap: 15px;
     }
    
     .ap-rj {

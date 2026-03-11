@@ -8,7 +8,6 @@ html, body {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
     padding: 0px 0px 0px 0px;
     background-color: var(--primary-subtle);
 
@@ -132,7 +131,6 @@ label {
     background-color: white;
     border: 1px solid var(--primary-default);
     border-radius: 12px;
-    font-family: 'Inter', sans-serif;
     font-size: 1rem;
     outline: none;
 }
@@ -275,7 +273,6 @@ textarea.form_control {
 .btn {
     padding: 12px 32px;
     border-radius: 12px; 
-    font-family: 'Inter', sans-serif;
     font-weight: 600;
     font-size: 1rem;
 
