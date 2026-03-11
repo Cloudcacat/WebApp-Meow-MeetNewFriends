@@ -59,7 +59,13 @@
                         @Model.Activity?.ActivityDate.ToString("dd/MM/yyyy")
                     </p>
                 </div>
-
+                <div class="date">
+                    <img src="~/assets/icon/clock.svg" />
+                    <p class="desctiption-header">Activity Time</p>
+                    <p class="activity-date">
+                        @Model.Activity?.TimeStart.ToString("hh:mm tt") - @Model.Activity?.TimeEnd.ToString("hh:mm tt")
+                    </p>
+                </div>
                 <div class="place">
                     <img src="~/assets/icon/location.svg" />
                     <p class="desctiption-header">Place</p>
