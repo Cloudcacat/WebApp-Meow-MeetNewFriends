@@ -118,9 +118,13 @@
                 <textarea class="form_control" name="Description" placeholder="Describe the activity..." style="min-height: 100px; margin-top: 5px "></textarea>
             </div>
 
-            <div class="full_width checkbox_section" style=" margin-top: 15px; display: flex; "> 
-                <input type="checkbox" id="q_check" name="HasQuestion" value="true">
-                <label class='label-checkbox'for="q_check" style="display: inline-block; margin-left: 5px; margin-buttom: 10px">Ask a question to applicants (Max 5)</label>
+        <div class="full_width checkbox_section" style=" margin-top: 15px; display: flex; flex-direction: column; "> 
+                <div style="display: flex; align-items: center;">
+        <input type="checkbox" id="q_check" name="HasQuestion" value="true">
+        <label class="label-checkbox" for="q_check" style="margin-left: 5px;">
+            Ask a question to applicants (Max 5)
+        </label>
+       </div>
                 <div id="err_msg_no_question" class="error_text" style="margin-left: 25px;">Please add at least one question.</div>
                 
                 <div id="questions_container" class="full_width" style="margin-top: 15px; display: none">
