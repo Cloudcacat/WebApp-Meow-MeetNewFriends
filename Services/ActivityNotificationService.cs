@@ -91,6 +91,23 @@ public class ActivityNotificationService : BackgroundService
                         if (pending.Status == "Pending")
                         {
                             pending.Status = "Rejected";
+                            bool exists = await db.Notifications.AnyAsync(n =>
+                                          n.ActivityId == activity.Id &&
+                                          n.Content.Contains("Rejected") &&
+                                          n.ApplicationUserId == pending.UserId);
+                            if (!exists)
+                            {
+                                await db.Notifications.AddAsync(new Notification
+                                {
+                                    Content = $"Rejected",
+                                    ActivityId = activity.Id,
+                                    Activity = activity,
+                                    ApplicationUserId = pending.UserId,
+                                    StatusRead = false,
+                                    Timestamp = DateTime.UtcNow
+                                }); 
+                            }
+                            
                         }
 
                     }
@@ -100,8 +117,10 @@ public class ActivityNotificationService : BackgroundService
 
         }
         var notifications = activities
-    .Where(p => p.ActivityDate == today && p.Participants.Any(part => part.Status == "Approved"))
-    .SelectMany(a => a.Participants.Select(part => new { Activity = a, Participant = part }))
+  
+    .SelectMany(a => a.Participants
+        .Where(part => part.Status == "Approved")  
+        .Select(part => new { Activity = a, Participant = part }))
     .Where(x => !db.Notifications.Any(n =>
         n.ActivityId == x.Activity.Id &&
         n.ApplicationUserId == x.Participant.UserId &&
