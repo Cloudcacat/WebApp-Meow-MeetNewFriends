@@ -38,7 +38,7 @@ public class ActivityNotificationService : BackgroundService
 
         Console.WriteLine($"[{DateTime.UtcNow}] CheckActivitiesAsync started");
         Console.WriteLine($"Activities found: {activities.Count}");
-        foreach (var activity in activities.Where(p => (p.CloseDate == today.AddDays(-1) && p.Status != "Closed") || (p.CloseDate == today.AddDays(-2) && p.Status == "Closed")))
+        foreach (var activity in activities.Where(p => (p.CloseDate == today.AddDays(-1) && p.Status != "Closed") || (p.CloseDate == today.AddDays(-2) && p.Status == "Closed") || (p.ActivityDate == today && p.Participants.Any(a => a.Status == "Approved"))))
         {
             if (activity.CloseDate == today.AddDays(-1))
             {
@@ -114,29 +114,33 @@ public class ActivityNotificationService : BackgroundService
                     }
                 }
             }
+            else if (activity.ActivityDate == today && activity.Participants.Any(a => a.Status == "Approved"))
+            {
+                foreach (var participant in activity.Participants.Where(p => p.Status == "Approved"))
+                {
+                    bool exists = await db.Notifications.AnyAsync(n =>
+                        n.ActivityId == activity.Id &&
+                        n.ApplicationUserId == participant.UserId &&
+                        n.Content.Contains("will be on"));
+
+                    if (!exists)
+                    {
+                        Console.WriteLine($"notice will on: {activity.Name}");
+                        await db.Notifications.AddAsync(new Notification
+                        {
+                            Content = $"{activity.Name} will be on {activity.ActivityDate.ToString("dd/MM/yyyy")}",
+                            ActivityId = activity.Id,
+                            Activity = activity,
+                            ApplicationUserId = participant.UserId,
+                            StatusRead = false,
+                            Timestamp = DateTime.UtcNow
+                        });
+                    }
+                }
+            }
 
 
         }
-        var notifications = await db.Activities
-    .Where(a => a.ActivityDate == today)
-    .SelectMany(a => a.Participants
-        .Where(part => part.Status == "Approved")
-        .Select(part => new { Activity = a, Participant = part }))
-    .Where(x => !db.Notifications.Any(n =>
-        n.ActivityId == x.Activity.Id &&
-        n.ApplicationUserId == x.Participant.UserId &&
-        n.Content.Contains("will be on")))
-    .Select(x => new Notification
-    {
-        Content = $"{x.Activity.Name} will be on {x.Activity.ActivityDate.ToString("dd/MM/yyyy")}",
-        ActivityId = x.Activity.Id,
-        Activity = x.Activity,
-        ApplicationUserId = x.Participant.UserId,
-        StatusRead = false,
-        Timestamp = DateTime.UtcNow
-    })
-    .ToListAsync();
-        await db.Notifications.AddRangeAsync(notifications);
         await db.SaveChangesAsync();
     }
 
