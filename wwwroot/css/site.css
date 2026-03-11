@@ -45,7 +45,7 @@ body {
     margin: 0px;
 }
 
-p,button,input,label,span{
+p,button,input,label,span,textarea{
     font-family: 'Lexend Deca','Noto Sans Thai', sans-serif;
 }
 

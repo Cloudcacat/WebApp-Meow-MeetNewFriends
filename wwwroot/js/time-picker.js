@@ -31,28 +31,21 @@
     }
 
     function buildTimePicker(config) {
-        /*
-            config = {
-                pickerId   : 'picker_start',       // id of .picker-popup div
-                hiddenId   : 'StartTime',           // id of hidden input (name="StartTime")
-                triggerId  : 'trigger_start',       // id of <span> inside .time-trigger
-                colHourId  : 'col-hour-start',
-                colMinId   : 'col-min-start',
-                colAmpmId  : 'col-ampm-start',
-                initHour   : 8,
-                initMin    : 0,
-                initAmpm   : 'AM'
-            }
-        */
+        // Parse initHour and initMin as integers (Razor may pass strings like "08")
+        const parsedHour = parseInt(config.initHour) || 8;
+        const parsedMin  = config.initMin != null ? parseInt(config.initMin) : 0;
+        // Strip quotes if Razor passes 'AM' or 'PM' as a string with extra whitespace
+        const parsedAmpm = (config.initAmpm || 'AM').toString().trim().toUpperCase();
+
         const state = {
-            hour   : config.initHour  || 8,
-            min    : config.initMin   || 0,
-            ampm   : config.initAmpm  || 'AM',
-            hiddenId  : config.hiddenId,
-            triggerId : config.triggerId
+            hour     : parsedHour,
+            min      : parsedMin,
+            ampm     : parsedAmpm,
+            hiddenId : config.hiddenId,
+            triggerId: config.triggerId
         };
 
-        const hours = [1,2,3,4,5,6,7,8,9,10,11,12];
+        const hours = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
         const mins  = Array.from({ length: 60 }, (_, i) => i);
 
         // Hour column
@@ -76,8 +69,9 @@
         });
         document.getElementById(config.colAmpmId).appendChild(ampmScroll);
 
-        // Scroll to initial positions
+        // Scroll to initial positions after render
         setTimeout(() => {
+            // hours array is [1..12], so index = hour - 1
             hourScroll.scrollTop = (state.hour - 1) * 44;
             minScroll.scrollTop  = state.min * 44;
             ampmScroll.scrollTop = (state.ampm === 'PM' ? 1 : 0) * 44;

@@ -48,14 +48,6 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
              
                 return View(model);
             }
-
-            var correctActivityDate = model.ActivityDate;
-            if (correctActivityDate.Year < 2000) correctActivityDate = correctActivityDate.AddYears(543);
-            else if (correctActivityDate.Year > 2500) correctActivityDate = correctActivityDate.AddYears(-543);
-
-            var correctCloseDate = model.CloseDate;
-            if (correctCloseDate.Year < 2000) correctCloseDate = correctCloseDate.AddYears(543);
-            else if (correctCloseDate.Year > 2500) correctCloseDate = correctCloseDate.AddYears(-543);
             
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return Unauthorized(); 
@@ -64,12 +56,12 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
             {
                 Name = model.Name,
                 Category = model.Category,
-                ActivityDate = correctActivityDate,
+                ActivityDate = model.ActivityDate,
                 MaxParticipants = model.MaxParticipants,
                 Place = model.Place,
                 MinAge = model.MinAge,
                 optionCloseByMax = model.optionCloseByMax,
-                CloseDate = correctCloseDate,
+                CloseDate = model.CloseDate,
                 Description = model.Description,
                 Status ="Open",
                 Question = (model.QuestionTexts != null && model.QuestionTexts.Any()) 
@@ -138,22 +130,16 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
                  return Redirect("/Feed"); 
             }
 
-            var correctActivityDate = model.ActivityDate;
-            if (correctActivityDate.Year < 2000) correctActivityDate = correctActivityDate.AddYears(543);
-            else if (correctActivityDate.Year > 2500) correctActivityDate = correctActivityDate.AddYears(-543);
-
-            var correctCloseDate = model.CloseDate;
-            if (correctCloseDate.Year < 2000) correctCloseDate = correctCloseDate.AddYears(543);
-            else if (correctCloseDate.Year > 2500) correctCloseDate = correctCloseDate.AddYears(-543);
-
             activity.Name = model.Name;
             activity.Category = model.Category;
-            activity.ActivityDate = correctActivityDate;
+            activity.ActivityDate = model.ActivityDate;
             activity.MaxParticipants = model.MaxParticipants;
             activity.Place = model.Place;
             activity.MinAge = model.MinAge;
+            activity.TimeStart = model.StartTime;
+            activity.TimeEnd = model.EndTime;
             activity.optionCloseByMax = model.optionCloseByMax;
-            activity.CloseDate = correctCloseDate;
+            activity.CloseDate = model.CloseDate;
             activity.Description = model.Description;
             
             activity.Question = (model.QuestionTexts != null && model.QuestionTexts.Any()) 

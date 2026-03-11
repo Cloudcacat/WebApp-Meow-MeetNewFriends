@@ -234,34 +234,32 @@
         });
     </script>
 
-      <script src="~/js/time-picker.js" asp-append-version="true"></script>
+    <script src="~/js/time-picker.js" asp-append-version="true"></script>
+    <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                buildTimePicker({
+                    pickerId: 'picker_start',
+                    hiddenId: 'StartTime',
+                    triggerId: 'trigger_start',
+                    colHourId: 'col-hour-start',
+                    colMinId: 'col-min-start',
+                    colAmpmId: 'col-ampm-start',
+                    initHour: '@Model.StartTime.ToString("hh")',
+                    initMin: '@Model.StartTime.ToString("mm")',
+                    initAmpm: '@Model.StartTime.ToString("tt")'
+                });
 
-                <script>
-                        document.addEventListener('DOMContentLoaded', function () {
-                            buildTimePicker({
-                                pickerId: 'picker_start',
-                                hiddenId: 'StartTime',
-                                triggerId: 'trigger_start',
-                                colHourId: 'col-hour-start',
-                                colMinId: 'col-min-start',
-                                colAmpmId: 'col-ampm-start',
-                                initHour: @Model.StartTime.ToString("hh"),
-                                initMin: @Model.StartTime.ToString("mm"),
-                                initAmpm: @Model.StartTime.ToString("tt")
-                            });
-
-                            buildTimePicker({
-                                pickerId: 'picker_end',
-                                hiddenId: 'EndTime',
-                                triggerId: 'trigger_end',
-                                colHourId: 'col-hour-end',
-                                colMinId: 'col-min-end',
-                                colAmpmId: 'col-ampm-end',
-                                initHour: @Model.EndTime.ToString("hh"),
-                                initMin: @Model.EndTime.ToString("mm"),
-                                initAmpm: @Model.EndTime.ToString("tt")
-                            });
-                        });
-                </script>
-
+                buildTimePicker({
+                    pickerId: 'picker_end',
+                    hiddenId: 'EndTime',
+                    triggerId: 'trigger_end',
+                    colHourId: 'col-hour-end',
+                    colMinId: 'col-min-end',
+                    colAmpmId: 'col-ampm-end',
+                    initHour: '@Model.EndTime.ToString("hh")',
+                    initMin: '@Model.EndTime.ToString("mm")',
+                    initAmpm: '@Model.EndTime.ToString("tt")'
+                });
+            });
+    </script>
 }
