@@ -245,9 +245,9 @@
                                 colHourId: 'col-hour-start',
                                 colMinId: 'col-min-start',
                                 colAmpmId: 'col-ampm-start',
-                                initHour: 8,
-                                initMin: 0,
-                                initAmpm: 'AM'
+                                initHour: @Model.StartTime.ToString("hh"),
+                                initMin: @Model.StartTime.ToString("mm"),
+                                initAmpm: @Model.StartTime.ToString("tt")
                             });
 
                             buildTimePicker({
@@ -257,9 +257,9 @@
                                 colHourId: 'col-hour-end',
                                 colMinId: 'col-min-end',
                                 colAmpmId: 'col-ampm-end',
-                                initHour: 5,
-                                initMin: 0,
-                                initAmpm: 'PM'
+                                initHour: @Model.EndTime.ToString("hh"),
+                                initMin: @Model.EndTime.ToString("mm"),
+                                initAmpm: @Model.EndTime.ToString("tt")
                             });
                         });
                 </script>
