@@ -81,6 +81,55 @@
                 </div>
             </div>
 
+
+
+             <div style="display: flex; gap: 20px; margin-bottom: 15px; width: 100%;">
+
+                  <div style="display: flex; gap: 20px; margin-bottom: 15px; width: 100%;">
+
+    <div style="flex: 1;">
+        <label>Activity Start Time <span class="error_star" id="star_start_time">*</span></label>
+        <input type="hidden" id="StartTime" name="StartTime" value="@Model.StartTime.ToString("HH:mm:ss")" />
+        
+        <div class="picker-container">
+            <div class="time-trigger form_control" onclick="toggleTimePicker('picker_start')" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                <span id="trigger_start">@Model.StartTime.ToString("hh:mm tt", CultureInfo.InvariantCulture)</span>
+                <img src="~/assets/icon/clock.svg" alt="clock"/>
+            </div>
+            <div class="picker-popup" id="picker_start">
+                <div class="scroll-time-picker">
+                    <div class="picker-col" id="col-hour-start"></div>
+                    <div class="picker-col" id="col-min-start"></div>
+                    <div class="picker-col" id="col-ampm-start"></div>
+                </div>
+            </div>
+        </div>
+        <small id="er_start_time" class="error_text">Please select start time.</small>
+    </div>
+
+    <div style="flex: 1;">
+        <label>Activity End Time <span class="error_star" id="star_end_time">*</span></label>
+        <input type="hidden" id="EndTime" name="EndTime" value="@Model.EndTime.ToString("HH:mm:ss")" />
+        
+        <div class="picker-container">
+            <div class="time-trigger form_control" onclick="toggleTimePicker('picker_end')" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                <span id="trigger_end">@Model.EndTime.ToString("hh:mm tt", CultureInfo.InvariantCulture)</span>
+                <img src="~/assets/icon/clock.svg" alt="clock"/>
+            </div>
+            <div class="picker-popup" id="picker_end">
+                <div class="scroll-time-picker">
+                    <div class="picker-col" id="col-hour-end"></div>
+                    <div class="picker-col" id="col-min-end"></div>
+                    <div class="picker-col" id="col-ampm-end"></div>
+                </div>
+            </div>
+        </div>
+        <small id="er_end_time" class="error_text">Please select end time.</small>
+    </div>
+
+</div>
+                </div>
+
             <div class="full_width" style="margin-bottom: 15px;">
                 <label>Place<span class="error_star" id="star_place">*</span></label>
                 <input type="text" id="place" asp-for="Place" class="form_control" placeholder="Place">
@@ -150,6 +199,7 @@
 @section Scripts {
     <script src="~/js/create_activity.js" asp-append-version="true"></script>
     <script src="~/js/calendar.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/css/Components/time-picker.css" asp-append-version="true" /> }
     
     <script src="~/js/custom-select.js" asp-append-version="true"></script>
 
@@ -180,4 +230,35 @@
             });
         });
     </script>
+
+      <script src="~/js/time-picker.js" asp-append-version="true"></script>
+
+                <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            buildTimePicker({
+                                pickerId: 'picker_start',
+                                hiddenId: 'StartTime',
+                                triggerId: 'trigger_start',
+                                colHourId: 'col-hour-start',
+                                colMinId: 'col-min-start',
+                                colAmpmId: 'col-ampm-start',
+                                initHour: 8,
+                                initMin: 0,
+                                initAmpm: 'AM'
+                            });
+
+                            buildTimePicker({
+                                pickerId: 'picker_end',
+                                hiddenId: 'EndTime',
+                                triggerId: 'trigger_end',
+                                colHourId: 'col-hour-end',
+                                colMinId: 'col-min-end',
+                                colAmpmId: 'col-ampm-end',
+                                initHour: 5,
+                                initMin: 0,
+                                initAmpm: 'PM'
+                            });
+                        });
+                </script>
+
 }

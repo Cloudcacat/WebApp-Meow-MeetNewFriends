@@ -121,7 +121,12 @@ label {
     outline: none;
     
 }
-
+.form_control.error_border,
+.custom-select__trigger.error_border,
+.date-picker-wrapper.error_border,
+.time-trigger.error_border {
+    border-color: var(--error-default) !important;
+}
 .time-trigger{
  width: 100%;
     padding: 12px 16px;
