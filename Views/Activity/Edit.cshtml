@@ -146,7 +146,7 @@
                 </label>
             </div>
            
-            <div class="full_width checkbox_section" style="margin-top: 15px ;margin-left: 5px; align-items: center; display:flex; flex-direction: column;">
+            <div class="full_width checkbox_section" style="margin-top: 15px ;margin-left: 5px; align-items: center; display:flex;">
                   
                 <input type="checkbox" id="age_check" value="true" @(Model.MinAge > 0 ? "checked" : "")>
                 <label class='label-checkbox'for="age_check" style="display: inline-block; margin-left: 5px; align-items: center; ">Require Minimum Age</label>
@@ -164,11 +164,12 @@
                 <textarea class="form_control" asp-for="Description" placeholder="Describe the activity..." style="min-height: 100px; margin-top: 5px "></textarea>
             </div>
 
-            <div class="full_width checkbox_section" style=" margin-top: 15px; display:flex;"> 
+            <div class="full_width checkbox_section" style=" margin-top: 15px; display:flex; flex-direction:column"> 
                 <div style="display: flex; align-items: center;">
                 <input type="checkbox" id="q_check" name="HasQuestion" value="true" @(Model.QuestionTexts != null && Model.QuestionTexts.Any() ? "checked" : "")>
                 <label class='label-checkbox'for="q_check" style="display: inline-block; margin-left: 5px; margin-buttom: 10px">Ask a question to applicants (Max 5)</label>
-                </div>
+                
+            </div>
                 <div id="err_msg_no_question" class="error_text" style="margin-left: 25px;">Please add at least one question.</div>
                 
                 <div id="questions_container" class="full_width" style="margin-top: 15px; display: @(Model.QuestionTexts != null && Model.QuestionTexts.Any() ? "block" : "none");">
@@ -202,11 +203,11 @@
 
 @section Scripts {
     <script src="~/js/create_activity.js" asp-append-version="true"></script>
-    <script src="~/js/calendar.js" asp-append-version="true"></script>
+   
     <link rel="stylesheet" href="~/css/Components/time-picker.css" asp-append-version="true" /> }
     
     <script src="~/js/custom-select.js" asp-append-version="true"></script>
-
+ <script src="~/js/calendar.js" asp-append-version="true"></script>
     <script>
         var Start = '@DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
         var End = '@DateTime.Now.AddYears(100).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)';
