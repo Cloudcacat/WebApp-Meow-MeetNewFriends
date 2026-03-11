@@ -109,6 +109,8 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
                 MaxParticipants = activity.MaxParticipants,
                 Place = activity.Place,
                 MinAge = activity.MinAge,
+                StartTime = activity.TimeStart,
+                EndTime = activity.TimeEnd,
                 optionCloseByMax = activity.optionCloseByMax,
                 CloseDate = activity.CloseDate,
                 Description = activity.Description ?? "", 
