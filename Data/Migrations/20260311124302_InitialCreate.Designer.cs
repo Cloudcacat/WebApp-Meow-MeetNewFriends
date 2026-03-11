@@ -13,7 +13,7 @@ using WebApp_Meow_MeetNewFriends.Data;
 namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260311065311_InitialCreate")]
+    [Migration("20260311124302_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
