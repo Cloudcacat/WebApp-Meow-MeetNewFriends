@@ -14,6 +14,12 @@ namespace WebApp_Meow_MeetNewFriends.Models.ViewModels
         public string Category { get; set; } = null!;
 
         [Required]
+        public TimeOnly StartTime { get; set; }
+
+        [Required]
+        public TimeOnly EndTime { get; set; }
+
+        [Required]
         public DateOnly ActivityDate { get; set; }
 
         [Required]

@@ -13,7 +13,7 @@ using WebApp_Meow_MeetNewFriends.Data;
 namespace WebApp_Meow_MeetNewFriends.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260228182935_InitialCreate")]
+    [Migration("20260311065311_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -77,6 +77,12 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     b.Property<string>("Status")
                         .HasColumnType("text");
 
+                    b.Property<TimeOnly>("TimeEnd")
+                        .HasColumnType("time without time zone");
+
+                    b.Property<TimeOnly>("TimeStart")
+                        .HasColumnType("time without time zone");
+
                     b.Property<DateTime>("Timestamp")
                         .HasColumnType("timestamp with time zone");
 
@@ -100,7 +106,7 @@ namespace WebApp_Meow_MeetNewFriends.Data.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("integer");
 
-                    b.Property<DateOnly?>("BirthDay")
+                    b.Property<DateOnly>("BirthDay")
                         .HasColumnType("date");
 
                     b.Property<string>("ConcurrencyStamp")

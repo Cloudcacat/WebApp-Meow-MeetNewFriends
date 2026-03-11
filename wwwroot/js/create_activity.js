@@ -5,6 +5,8 @@ const btnAddQ = document.getElementById('btn_add_question');
 const ageCheck = document.getElementById('age_check');
 const ageContainer = document.getElementById('age_input_container');
 const ageInput = document.getElementById('min_age_input');
+const startTime = document.getElementById('StartTime')
+const endTime = document.getElementById('EndTime')
 
 
 if (qCheck) {
@@ -188,6 +190,14 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
             if (errDateMsg) errDateMsg.style.display = 'none';
             if (errDeadlineMsg) errDeadlineMsg.style.display = 'none';
         }
+    }
+
+    if(startTime>endTime) {
+        const errEndTime = document.getElementById('er_end_time')
+        errEndTime.style.display = 'block'; 
+    } else {
+        const errEndTime = document.getElementById('er_end_time')
+        errEndTime.style.display = 'none'; 
     }
 
 

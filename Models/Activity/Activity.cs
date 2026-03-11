@@ -5,6 +5,8 @@ public class Activity
     public required string CreatorId { get; set; }  = null!;
     public required ApplicationUser Creator { get; set; }  = null!;
     public required string Category { get; set; }
+    public required TimeOnly TimeStart {get;set;}
+    public required TimeOnly TimeEnd {get;set;}
     public DateOnly ActivityDate { get; set; }
     public required int MaxParticipants { get; set; }
     public required string Place { get; set; }
