@@ -162,7 +162,11 @@ document.addEventListener("DOMContentLoaded", function () {
         </a>
         </div>
         <div class='activity-detail-i'>
-            <img class="act-pic"src="@(Model.CoverImageUrl ??Url.Content("~/assets/image/act-default.png"))"alt="activity image" />
+            <a asp-controller="Activity" asp-action="UploadPicture" asp-route-id="@Model.Id">
+                <img class="act-pic" 
+                        src="@(Model?.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))" 
+                        alt="activity pic" />
+            </a>
             <div class='activity-detail-ii'>
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
@@ -195,7 +199,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 <p class='text-p2'>@Model.ActivityDate</p>
                             </div>
                         </div>
-                        <div class="info-container-place">
+                        <div class="info-container">
                             <div class="banner">
                                 <img class='info-icon' src="~/assets/icon/clock.svg" />
                                 <p class="text-p1">Activity Time</p>
