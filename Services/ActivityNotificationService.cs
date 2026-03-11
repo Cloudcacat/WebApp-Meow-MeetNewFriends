@@ -116,10 +116,10 @@ public class ActivityNotificationService : BackgroundService
 
 
         }
-        var notifications = activities
-  
+        var notifications = await db.Activities
+    .Where(a => a.ActivityDate == today)
     .SelectMany(a => a.Participants
-        .Where(part => part.Status == "Approved")  
+        .Where(part => part.Status == "Approved")
         .Select(part => new { Activity = a, Participant = part }))
     .Where(x => !db.Notifications.Any(n =>
         n.ActivityId == x.Activity.Id &&
@@ -133,7 +133,8 @@ public class ActivityNotificationService : BackgroundService
         ApplicationUserId = x.Participant.UserId,
         StatusRead = false,
         Timestamp = DateTime.UtcNow
-    });
+    })
+    .ToListAsync();
         await db.Notifications.AddRangeAsync(notifications);
         await db.SaveChangesAsync();
     }
