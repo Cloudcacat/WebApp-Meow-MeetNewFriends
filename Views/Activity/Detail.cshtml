@@ -122,6 +122,12 @@
             </p>
 
             <p class="meta">
+            <img src="/assets/icon/clock.svg" alt="clock"/>
+            <span class="label">Activity Time</span>
+            <span class="value">@Model.Activity.TimeStart.ToString("hh:mm tt") - @Model.Activity.TimeEnd.ToString("hh:mm tt")</span>
+            </p>
+
+            <p class="meta">
             <img src="/assets/icon/place.svg" alt="Location"/>
             <span class="label">Place</span>
             <span class="value">@Model.Activity.Place</span>

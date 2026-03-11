@@ -5,6 +5,8 @@ const btnAddQ = document.getElementById('btn_add_question');
 const ageCheck = document.getElementById('age_check');
 const ageContainer = document.getElementById('age_input_container');
 const ageInput = document.getElementById('min_age_input');
+const startTime = document.getElementById('StartTime')
+const endTime = document.getElementById('EndTime')
 
 
 if (qCheck) {
@@ -190,6 +192,34 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         }
     }
 
+    if (startTime && endTime) {
+    const startVal = startTime.value; 
+    const endVal = endTime.value;
+
+    const errEndTimeMsg = document.getElementById('er_end_time');
+
+    if (startVal && endVal) {
+        if (startVal >= endVal) {
+
+            endTime.classList.add('error_border');
+            if (errEndTimeMsg) {
+                errEndTimeMsg.innerText = 'End time must be after start time.';
+                errEndTimeMsg.style.display = 'block';
+            }
+            isValid = false;
+        } else {
+          
+            endTime.classList.remove('error_border');
+            if (errEndTimeMsg) errEndTimeMsg.style.display = 'none';
+        }
+    } else {
+        
+        if (!endVal) {
+            endTime.classList.add('error_border');
+            isValid = false;
+        }
+    }
+}
 
    if (qCheck && qCheck.checked) {
         const qItems = document.querySelectorAll('.question_item');

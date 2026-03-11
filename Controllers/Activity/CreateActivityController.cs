@@ -76,7 +76,9 @@ namespace WebApp_Meow_MeetNewFriends.Controllers
                            ? model.QuestionTexts.Where(q => !string.IsNullOrWhiteSpace(q)).ToList() 
                            : null,
                 CreatorId = user.Id, 
-                Creator = user 
+                Creator = user,
+                TimeStart = model.StartTime,
+                TimeEnd = model.EndTime
             };
 
             _context.Activities.Add(newActivity);
