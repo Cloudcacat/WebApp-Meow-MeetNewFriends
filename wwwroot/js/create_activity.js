@@ -5,8 +5,8 @@ const btnAddQ = document.getElementById('btn_add_question');
 const ageCheck = document.getElementById('age_check');
 const ageContainer = document.getElementById('age_input_container');
 const ageInput = document.getElementById('min_age_input');
-const startTime = document.getElementById('StartTime')
-const endTime = document.getElementById('EndTime')
+const startTime = document.getElementById('StartTime');
+const endTime = document.getElementById('EndTime');
 
 
 if (qCheck) {
@@ -47,7 +47,6 @@ if (btnAddQ) {
     });
 }
 
-
 if (ageCheck && ageContainer && ageInput) {
     ageInput.disabled = !ageCheck.checked;
 
@@ -81,7 +80,6 @@ if (ageInput) {
     });
 }
 
-
 const groupSizeInput = document.getElementById('group_size');
 if (groupSizeInput) {
     groupSizeInput.addEventListener('input', function() {
@@ -110,15 +108,24 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         
         let targetBorderEl = inputEl;
 
-       if (inputId === 'category') {
-     
+       
+        if (inputId === 'category') {
             const triggerEl = inputEl.parentElement.querySelector('.custom-select__trigger');
             if (triggerEl) {
                 targetBorderEl = triggerEl;
             }
         }
         
+    
+        if (inputId === 'StartTime' || inputId === 'EndTime') {
+            const container = inputEl.nextElementSibling;
+            if (container && container.classList.contains('picker-container')) {
+                const timeTrigger = container.querySelector('.time-trigger');
+                if (timeTrigger) targetBorderEl = timeTrigger;
+            }
+        }
         
+
         if (inputEl.closest('.date-picker-wrapper')) {
             targetBorderEl = inputEl.closest('.date-picker-wrapper');
         }
@@ -133,15 +140,16 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         }
     }
     
-  
+   
     checkEmpty('activity_name', 'star_activity_name','er_activity_name');
     checkEmpty('category', 'star_category','er_activity_category'); 
     checkEmpty('activity_date', 'star_date','er_activity_date');
     checkEmpty('group_size', 'star_group_size', null);
     checkEmpty('place', 'star_place','er_activity_place');
     checkEmpty('signup_deadline', 'star_deadline','er_sign_up_deadline');
+    checkEmpty('StartTime', 'star_start_time', 'er_start_time');
+    checkEmpty('EndTime', 'star_end_time', 'er_end_time');
 
- 
     const activityDateInput = document.getElementById('activityDateHidden').value;
     const deadlineInput = document.getElementById('closeDateHidden').value;
 
@@ -164,7 +172,6 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         if (errDateMsg) errDateMsg.innerText = 'Please enter activity date.';
         if (errDeadlineMsg) errDeadlineMsg.innerText = 'Please enter sign-up deadline.';
 
-      
         const actDateWrapper = document.getElementById('activity_date').closest('.date-picker-wrapper');
         const deadlineWrapper = document.getElementById('signup_deadline').closest('.date-picker-wrapper');
 
@@ -192,36 +199,44 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         }
     }
 
+   
     if (startTime && endTime) {
-    const startVal = startTime.value; 
-    const endVal = endTime.value;
+        const startVal = startTime.value; 
+        const endVal = endTime.value;
+        const errEndTimeMsg = document.getElementById('er_end_time');
 
-    const errEndTimeMsg = document.getElementById('er_end_time');
-
-    if (startVal && endVal) {
-        if (startVal >= endVal) {
-
-            endTime.classList.add('error_border');
-            if (errEndTimeMsg) {
-                errEndTimeMsg.innerText = 'End time must be after start time.';
-                errEndTimeMsg.style.display = 'block';
-            }
-            isValid = false;
-        } else {
-          
-            endTime.classList.remove('error_border');
-            if (errEndTimeMsg) errEndTimeMsg.style.display = 'none';
+     
+        let targetEndTimeBorder = endTime;
+        const container = endTime.nextElementSibling;
+        if (container && container.classList.contains('picker-container')) {
+            const timeTrigger = container.querySelector('.time-trigger');
+            if (timeTrigger) targetEndTimeBorder = timeTrigger;
         }
-    } else {
-        
-        if (!endVal) {
-            endTime.classList.add('error_border');
-            isValid = false;
+
+        if (startVal && endVal) {
+            if (startVal >= endVal) { 
+                targetEndTimeBorder.classList.add('error_border');
+                if (errEndTimeMsg) {
+                    errEndTimeMsg.innerText = 'End time must be after start time.';
+                    errEndTimeMsg.style.display = 'block';
+                }
+                isValid = false;
+            } else {
+                targetEndTimeBorder.classList.remove('error_border');
+                if (errEndTimeMsg) errEndTimeMsg.style.display = 'none';
+            }
+        } else {
+            if (!endVal) {
+                targetEndTimeBorder.classList.add('error_border');
+                isValid = false;
+
+
+                
+            }
         }
     }
-}
 
-   if (qCheck && qCheck.checked) {
+    if (qCheck && qCheck.checked) {
         const qItems = document.querySelectorAll('.question_item');
         const errNoQuestion = document.getElementById('err_msg_no_question'); 
 
@@ -250,7 +265,7 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         if (errNoQuestion) errNoQuestion.style.display = 'none';
     }
     
-  
+    
     if (isValid) {
         document.getElementById('activity_form').submit();
     }

@@ -5,7 +5,7 @@
 .time-trigger {
     width: 100%;
     padding: 11px 16px;
-    border: 1.5px solid #e0d9f5;
+    border: 1.5px solid var(--primary-default);
     border-radius: 12px;
     font-size: 15px;
     color: #3d2d7a;
