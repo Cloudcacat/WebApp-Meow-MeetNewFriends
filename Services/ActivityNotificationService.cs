@@ -1,3 +1,4 @@
+using Humanizer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using WebApp_Meow_MeetNewFriends.Data;
@@ -105,9 +106,9 @@ public class ActivityNotificationService : BackgroundService
                                     ApplicationUserId = pending.UserId,
                                     StatusRead = false,
                                     Timestamp = DateTime.UtcNow
-                                }); 
+                                });
                             }
-                            
+
                         }
 
                     }
