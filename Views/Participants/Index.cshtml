@@ -195,6 +195,17 @@ document.addEventListener("DOMContentLoaded", function () {
                                 <p class='text-p2'>@Model.ActivityDate</p>
                             </div>
                         </div>
+                        <div class="info-container-place">
+                            <div class="banner">
+                                <img class='info-icon' src="~/assets/icon/clock.svg" />
+                                <p class="text-p1">Activity Time</p>
+                            </div>
+                            <div class='value'>
+                            <p class="text-p2">
+                                @Model.TimeStart.ToString("hh:mm tt") - @Model.TimeEnd.ToString("hh:mm tt")
+                            </p>
+                            </div>
+                        </div>
                         <div class='info-container-place'>
                             <div class="banner">
                                 <img class='info-icon'src="~/assets/icon/place.svg" alt="place-icon" />
