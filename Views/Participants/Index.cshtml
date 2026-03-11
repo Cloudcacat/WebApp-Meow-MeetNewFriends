@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="empty-circle"></div>
             <p class="text-p2" id="activity-status-text">@Model.Status</p>
         </div>
-           
+        @if (@Model.Status!="Closed"){
         <a asp-controller="Activity" 
         asp-action="Edit" 
         asp-route-id="@Model.Id">
@@ -160,13 +160,20 @@ document.addEventListener("DOMContentLoaded", function () {
             src="~/assets/icon/parti-edit-icon.svg" 
             alt="edit" />
         </a>
+        }
         </div>
         <div class='activity-detail-i'>
+            @if (@Model.Status!="Closed"){
             <a asp-controller="Activity" asp-action="UploadPicture" asp-route-id="@Model.Id">
                 <img class="act-pic" 
                         src="@(Model?.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))" 
                         alt="activity pic" />
-            </a>
+            </a>}
+            else{
+                <img class="act-pic" 
+                        src="@(Model?.CoverImageUrl ?? Url.Content("/assets/image/act-default.svg"))" 
+                        alt="activity pic" />
+            }
             <div class='activity-detail-ii'>
                 <div class='activity-detail-info'>
                     <div class='activity-detail-info-left'>
