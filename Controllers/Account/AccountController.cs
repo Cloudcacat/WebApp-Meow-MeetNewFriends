@@ -123,7 +123,7 @@ public class AccountController : Controller
         var user = await _userManager.GetUserAsync(User);
 
         if (user == null)
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "Login");
 
         if (file == null)
             return RedirectToAction("Index", "Profile");
@@ -144,7 +144,7 @@ public class AccountController : Controller
         user.ProfilePicture = imageUrl;
         await _userManager.UpdateAsync(user);
 
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Profile");
     }
 
     // login
