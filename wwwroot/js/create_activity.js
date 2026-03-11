@@ -192,14 +192,34 @@ document.getElementById('btn_next').addEventListener('click', function(e) {
         }
     }
 
-    if(startTime>endTime) {
-        const errEndTime = document.getElementById('er_end_time')
-        errEndTime.style.display = 'block'; 
-    } else {
-        const errEndTime = document.getElementById('er_end_time')
-        errEndTime.style.display = 'none'; 
-    }
+    if (startTime && endTime) {
+    const startVal = startTime.value; 
+    const endVal = endTime.value;
 
+    const errEndTimeMsg = document.getElementById('er_end_time');
+
+    if (startVal && endVal) {
+        if (startVal >= endVal) {
+
+            endTime.classList.add('error_border');
+            if (errEndTimeMsg) {
+                errEndTimeMsg.innerText = 'End time must be after start time.';
+                errEndTimeMsg.style.display = 'block';
+            }
+            isValid = false;
+        } else {
+          
+            endTime.classList.remove('error_border');
+            if (errEndTimeMsg) errEndTimeMsg.style.display = 'none';
+        }
+    } else {
+        
+        if (!endVal) {
+            endTime.classList.add('error_border');
+            isValid = false;
+        }
+    }
+}
 
    if (qCheck && qCheck.checked) {
         const qItems = document.querySelectorAll('.question_item');
