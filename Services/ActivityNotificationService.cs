@@ -1,3 +1,4 @@
+using Humanizer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using WebApp_Meow_MeetNewFriends.Data;
@@ -105,9 +106,9 @@ public class ActivityNotificationService : BackgroundService
                                     ApplicationUserId = pending.UserId,
                                     StatusRead = false,
                                     Timestamp = DateTime.UtcNow
-                                }); 
+                                });
                             }
-                            
+
                         }
 
                     }
@@ -117,9 +118,9 @@ public class ActivityNotificationService : BackgroundService
 
         }
         var notifications = activities
-  
+        .Where(p => p.ActivityDate == today)
     .SelectMany(a => a.Participants
-        .Where(part => part.Status == "Approved")  
+        .Where(part => part.Status == "Approved")
         .Select(part => new { Activity = a, Participant = part }))
     .Where(x => !db.Notifications.Any(n =>
         n.ActivityId == x.Activity.Id &&
