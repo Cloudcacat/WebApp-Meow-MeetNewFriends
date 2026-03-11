@@ -61,8 +61,8 @@
                 <div style="flex: 1;">
                     <label>Sign-up deadline <span class="error_star" id="star_deadline">*</span></label>
                     <div class="date-picker-wrapper form_control">
-                        <input type="hidden" asp-for="CloseDate" id="closeDateHidden" />
-                        <input type="text" name="CloseDate" id="signup_deadline" placeholder="dd/mm/yyyy" readonly />
+<input type="hidden" id="closeDateHidden" name="CloseDate" value="@Model.CloseDate.ToString("yyyy-MM-dd")" />
+<input type="text" id="signup_deadline" placeholder="dd/mm/yyyy" readonly value="@Model.CloseDate.ToString("dd/MM/yyyy")" />
                         <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
                         <div class="calendar" id="calendarCloseDate"></div>
                     </div>
@@ -72,8 +72,8 @@
                 <div style="flex: 1;">
                     <label>Activity date <span class="error_star" id="star_date">*</span></label>
                     <div class="date-picker-wrapper form_control">
-                        <input type="hidden" asp-for="ActivityDate" id="activityDateHidden" />
-                        <input type="text" name="ActivityDate" id="activity_date" placeholder="dd/mm/yyyy" readonly />
+<input type="hidden" id="activityDateHidden" name="ActivityDate" value="@Model.ActivityDate.ToString("yyyy-MM-dd")" />
+<input type="text" id="activity_date" placeholder="dd/mm/yyyy" readonly value="@Model.ActivityDate.ToString("dd/MM/yyyy")" />
                         <span class="input-icon"><img src="~/assets/icon/calendar.svg" alt="calendar" /></span>
                         <div class="calendar" id="calendarActivityDate"></div>
                     </div>
